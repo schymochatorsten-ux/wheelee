@@ -1,6 +1,6 @@
 # Automatische Aktualisierung
 
-Stand: 2026-12-03
+Stand: 2026-12-04
 
 Erzeugt von `npm run data:update`. Nicht von Hand bearbeiten; die Geschichte steht in den Commits.
 
@@ -8,7 +8,8 @@ Erzeugt von `npm run data:update`. Nicht von Hand bearbeiten; die Geschichte ste
 
 | Stadt | Befund | Standorte vorher → nachher | Hinweis |
 | --- | --- | --- | --- |
-| Berlin | = unverändert | 924 → unverändert | Quelle neu geholt, Standorte unverändert |
-| Frankfurt am Main | = unverändert | 444 → unverändert | Quelle neu geholt, Standorte unverändert |
-| Düsseldorf | ✅ übernommen | 340 → 340 | Quelle vom 2026-12-03, Import vom 2026-12-02 |
-| Bielefeld | = unverändert | 122 → unverändert | Quelle neu geholt, Standorte unverändert |
+| Dortmund | = unverändert | 368 → unverändert | Quelle neu geholt, Standorte unverändert |
+| Neuss | = unverändert | 38 → unverändert | Quelle neu geholt, Standorte unverändert |
+| Dresden | ✅ übernommen | 480 → 480 | Quelle vom 2026-12-03, Import vom 2026-11-29 |
+| Gelsenkirchen | = unverändert | 219 → unverändert | Quelle neu geholt, Standorte unverändert |
+| Köln | = unverändert | 445 → unverändert | Quelle neu geholt, Standorte unverändert |
