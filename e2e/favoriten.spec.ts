@@ -38,6 +38,59 @@ test.describe("Gespeicherte Parkplätze", () => {
     expect((await request.delete(`/api/spots/${spotId}/favorite`)).status()).toBe(401);
   });
 
+  test("ein ausgeblendeter Platz nennt den richtigen Grund (ToDo 8.15)", async ({ page }) => {
+    /*
+     * Wie bei den Bewertungen (8.14): Ein selbst gemeldeter Platz gehört
+     * niemandem sonst, eine einzige Meldung blendet ihn aus (Schwelle 1).
+     * Gespeichert wird **vorher** – ein ausgeblendeter Platz lässt sich nicht
+     * mehr speichern.
+     */
+    const konto = {
+      email: `favoriten-ausgeblendet-${Date.now()}@example.de`,
+      password: "ein gutes langes Passwort",
+    };
+    // `page.request` teilt die Cookies mit der Seite: danach ist sie angemeldet.
+    expect(
+      (
+        await page.request.post("/api/auth/register", { data: konto, headers: herkunft() })
+      ).status(),
+    ).toBe(200);
+
+    const gemeldet = await page.request.post("/api/spots/melden", {
+      data: { label: "Favoriten-Ausblendstraße 1", lat: 50.9382, lng: 6.9553 },
+      headers: herkunft(),
+    });
+    expect(gemeldet.status()).toBe(201);
+    const platz = ((await gemeldet.json()) as { spotId: string }).spotId;
+
+    expect((await page.request.put(`/api/spots/${platz}/favorite`)).status()).toBe(200);
+    expect(
+      (await page.request.post(`/api/spots/${platz}/ratings`, { data: { vote: "gone" } })).status(),
+    ).toBe(200);
+
+    const liste = (await (await page.request.get("/api/account/favorites")).json()) as {
+      favorites: {
+        spotId: string;
+        spot: unknown;
+        hidden: { name: string; reason: string } | null;
+      }[];
+    };
+    const eintrag = liste.favorites.find((f) => f.spotId === platz);
+    expect(eintrag?.spot).toBeNull();
+    expect(eintrag?.hidden?.reason).toBe("votes");
+    expect(eintrag?.hidden?.name).toContain("Favoriten-Ausblendstraße");
+
+    // Und so steht es in der Oberfläche: Name und Grund, nicht „Nicht mehr im Bestand“.
+    await page.goto("/");
+    await page.addStyleTag({ content: "nextjs-portal { pointer-events: none; }" });
+    await ansicht(page, "Konto");
+    await page.getByRole("button", { name: "Gespeicherte Parkplätze", exact: true }).click();
+    const bereich = page.locator("#meine-favoriten-liste");
+    await expect(bereich.getByText(/Favoriten-Ausblendstraße/u)).toBeVisible();
+    await expect(bereich.getByText(/Derzeit ausgeblendet/u)).toBeVisible();
+    await expect(bereich.getByText("Nicht mehr im Bestand")).toHaveCount(0);
+  });
+
   test("der Knopf ist ohne Konto abgeschaltet und nennt den Grund", async ({ page, context }) => {
     await context.grantPermissions(["geolocation"]);
     await context.setGeolocation(KOELN);

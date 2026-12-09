@@ -322,6 +322,10 @@ export const it: Messages = {
   "myFavorites.distance": "a {distance}",
   "myFavorites.notInStock": "Non più nei dati",
   "myFavorites.notInStockNote": "Non incluso nell’ultima importazione. Puoi rimuovere la voce.",
+  "myFavorites.hidden": "Al momento nascosto",
+  "myFavorites.hiddenNoteVotes":
+    "Segnalato come non più esistente e quindi nascosto. Non è stato eliminato nulla: il parcheggio può ricomparire. Puoi tenere o rimuovere la voce.",
+  "myFavorites.hiddenNoteAdmin": "Nascosto dall’amministrazione. Puoi tenere o rimuovere la voce.",
   "myFavorites.showOnMap": "Mostra sulla mappa",
   "myFavorites.showLabel": "Mostra {name} sulla mappa",
   "myFavorites.remove": "Rimuovi",
@@ -476,9 +480,9 @@ export const it: Messages = {
   "reported.spotGone": "Il parcheggio {id} non è più nei dati.",
   "reported.title": "Segnalati: “non esiste più”",
   "reported.introOne":
-    "Parcheggi con almeno {count} segnalazione da account diversi. Le valutazioni non modificano i dati – è un elenco da controllare.",
+    "Parcheggi con almeno {count} segnalazione da account diversi. Se le segnalazioni superano abbastanza le conferme, l’app nasconde il parcheggio da sola – qui puoi controllarlo, nasconderlo a mano o ripristinarlo.",
   "reported.introMany":
-    "Parcheggi con almeno {count} segnalazioni da account diversi. Le valutazioni non modificano i dati – è un elenco da controllare.",
+    "Parcheggi con almeno {count} segnalazioni da account diversi. Se le segnalazioni superano abbastanza le conferme, l’app nasconde il parcheggio da sola – qui puoi controllarlo, nasconderlo a mano o ripristinarlo.",
   "reported.minimum": "A partire da quante segnalazioni",
   "reported.minimumAll": "1 (tutti)",
   "reported.none": "Nessun parcheggio è stato segnalato così spesso. È una buona notizia.",

@@ -331,6 +331,11 @@ export const fr: Messages = {
   "myFavorites.notInStock": "Plus dans la base",
   "myFavorites.notInStockNote":
     "N'était plus incluse lors du dernier import. Vous pouvez supprimer l'entrée.",
+  "myFavorites.hidden": "Masquée pour l’instant",
+  "myFavorites.hiddenNoteVotes":
+    "Signalée comme n’existant plus et donc masquée. Rien n’est supprimé : la place peut réapparaître. Vous pouvez garder ou retirer l’entrée.",
+  "myFavorites.hiddenNoteAdmin":
+    "Masquée par l’administration. Vous pouvez garder ou retirer l’entrée.",
   "myFavorites.showOnMap": "Afficher sur la carte",
   "myFavorites.showLabel": "Afficher {name} sur la carte",
   "myFavorites.remove": "Retirer",
@@ -487,9 +492,9 @@ export const fr: Messages = {
   "reported.spotGone": "La place {id} n'existe plus dans la base.",
   "reported.title": "Signalé : « n'existe plus »",
   "reported.introOne":
-    "Places avec au moins {count} signalement de comptes différents. Les évaluations ne modifient pas les données – c'est une liste à vérifier.",
+    "Places avec au moins {count} signalement de comptes différents. Si les signalements l’emportent suffisamment sur les confirmations, l’application masque la place d’elle-même – ici, vous pouvez la vérifier, la masquer manuellement ou la rétablir.",
   "reported.introMany":
-    "Places avec au moins {count} signalements de comptes différents. Les évaluations ne modifient pas les données – c'est une liste à vérifier.",
+    "Places avec au moins {count} signalements de comptes différents. Si les signalements l’emportent suffisamment sur les confirmations, l’application masque la place d’elle-même – ici, vous pouvez la vérifier, la masquer manuellement ou la rétablir.",
   "reported.minimum": "À partir de combien de signalements",
   "reported.minimumAll": "1 (tous)",
   "reported.none": "Aucune place n'est signalée aussi souvent. C'est la bonne nouvelle.",

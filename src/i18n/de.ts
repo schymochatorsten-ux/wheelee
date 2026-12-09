@@ -311,6 +311,11 @@ export const de = {
   "myFavorites.notInStock": "Nicht mehr im Bestand",
   "myFavorites.notInStockNote":
     "Beim letzten Import nicht mehr enthalten. Du kannst den Eintrag entfernen.",
+  "myFavorites.hidden": "Derzeit ausgeblendet",
+  "myFavorites.hiddenNoteVotes":
+    "Als nicht mehr vorhanden gemeldet und deshalb ausgeblendet. Gelöscht ist nichts, der Platz kann wieder erscheinen. Du kannst den Eintrag behalten oder entfernen.",
+  "myFavorites.hiddenNoteAdmin":
+    "Von der Verwaltung ausgeblendet. Du kannst den Eintrag behalten oder entfernen.",
   "myFavorites.showOnMap": "Auf der Karte zeigen",
   "myFavorites.showLabel": "{name} auf der Karte zeigen",
   "myFavorites.remove": "Entfernen",
@@ -466,9 +471,9 @@ export const de = {
   "reported.spotGone": "Den Parkplatz {id} gibt es nicht mehr im Bestand.",
   "reported.title": "Gemeldet: „existiert nicht mehr“",
   "reported.introOne":
-    "Parkplätze mit mindestens {count} Meldung aus verschiedenen Konten. Die Bewertungen ändern die Daten nicht – das ist eine Liste zum Nachsehen.",
+    "Parkplätze mit mindestens {count} Meldung aus verschiedenen Konten. Überwiegen die Meldungen genug, blendet die App den Platz von selbst aus – hier lässt er sich nachsehen, von Hand ausblenden oder zurückholen.",
   "reported.introMany":
-    "Parkplätze mit mindestens {count} Meldungen aus verschiedenen Konten. Die Bewertungen ändern die Daten nicht – das ist eine Liste zum Nachsehen.",
+    "Parkplätze mit mindestens {count} Meldungen aus verschiedenen Konten. Überwiegen die Meldungen genug, blendet die App den Platz von selbst aus – hier lässt er sich nachsehen, von Hand ausblenden oder zurückholen.",
   "reported.minimum": "Ab wie vielen Meldungen",
   "reported.minimumAll": "1 (alle)",
   "reported.none": "Kein Parkplatz ist so oft gemeldet. Das ist die gute Nachricht.",

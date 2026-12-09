@@ -26,6 +26,12 @@ interface FavoriteView {
     lat: number | null;
     lng: number | null;
   } | null;
+  /**
+   * Gesetzt, wenn der Platz nach Meldungen oder von der Verwaltung
+   * ausgeblendet ist (ToDo 8.15) – dann ist er im Bestand, nur nicht sichtbar,
+   * und „Beim letzten Import nicht mehr enthalten“ wäre der falsche Grund.
+   */
+  hidden: { name: string; district: string; reason: "votes" | "admin" } | null;
 }
 
 interface MyFavoritesProps {
@@ -141,7 +147,7 @@ export function MyFavorites({ onShowSpot, position }: MyFavoritesProps) {
 
           <ul className="space-y-3">
             {favorites?.map((entry) => {
-              const name = entry.spot?.name ?? entry.spotId;
+              const name = entry.spot?.name ?? entry.hidden?.name ?? entry.spotId;
               const distance =
                 position && entry.spot && entry.spot.lat !== null && entry.spot.lng !== null
                   ? formatDistance(
@@ -155,13 +161,21 @@ export function MyFavorites({ onShowSpot, position }: MyFavoritesProps) {
                   className="rounded-xl bg-neutral-100/70 p-3 dark:bg-neutral-800/40"
                 >
                   <p className="text-sm font-medium">
-                    {entry.spot ? name : t("myFavorites.notInStock")}
+                    {entry.spot || entry.hidden ? name : t("myFavorites.notInStock")}
                   </p>
                   <p className="text-xs text-neutral-500">
-                    {entry.spot ? entry.spot.district : entry.spotId}
+                    {entry.spot?.district ?? entry.hidden?.district ?? entry.spotId}
                     {distance && ` · ${t("myFavorites.distance", { distance })}`}
                   </p>
-                  {!entry.spot && (
+                  {entry.hidden && (
+                    <p className="mt-1 text-xs text-neutral-500">
+                      <strong className="font-medium">{t("myFavorites.hidden")}.</strong>{" "}
+                      {entry.hidden.reason === "admin"
+                        ? t("myFavorites.hiddenNoteAdmin")
+                        : t("myFavorites.hiddenNoteVotes")}
+                    </p>
+                  )}
+                  {!entry.spot && !entry.hidden && (
                     <p className="mt-1 text-xs text-neutral-500">
                       {t("myFavorites.notInStockNote")}
                     </p>

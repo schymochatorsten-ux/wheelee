@@ -326,6 +326,10 @@ export const pl: Messages = {
   "myFavorites.distance": "{distance} stąd",
   "myFavorites.notInStock": "Już nie ma w danych",
   "myFavorites.notInStockNote": "Nie ma w ostatnim imporcie. Możesz usunąć ten wpis.",
+  "myFavorites.hidden": "Obecnie ukryte",
+  "myFavorites.hiddenNoteVotes":
+    "Zgłoszone jako nieistniejące i dlatego ukryte. Nic nie zostało usunięte – miejsce może się znowu pojawić. Możesz zachować lub usunąć wpis.",
+  "myFavorites.hiddenNoteAdmin": "Ukryte przez administrację. Możesz zachować lub usunąć wpis.",
   "myFavorites.showOnMap": "Pokaż na mapie",
   "myFavorites.showLabel": "Pokaż {name} na mapie",
   "myFavorites.remove": "Usuń",
@@ -475,9 +479,9 @@ export const pl: Messages = {
   "reported.spotGone": "Miejsca parkingowego {id} nie ma już w danych.",
   "reported.title": "Zgłoszone: „już nie istnieje”",
   "reported.introOne":
-    "Miejsca parkingowe z co najmniej {count} zgłoszeniem z różnych kont. Oceny nie zmieniają danych – to lista do sprawdzenia.",
+    "Miejsca parkingowe z co najmniej {count} zgłoszeniem z różnych kont. Jeśli zgłoszenia wystarczająco przeważają nad potwierdzeniami, aplikacja sama ukrywa miejsce – tutaj można je sprawdzić, ukryć ręcznie lub przywrócić.",
   "reported.introMany":
-    "Miejsca parkingowe z co najmniej {count} zgłoszeniami z różnych kont. Oceny nie zmieniają danych – to lista do sprawdzenia.",
+    "Miejsca parkingowe z co najmniej {count} zgłoszeniami z różnych kont. Jeśli zgłoszenia wystarczająco przeważają nad potwierdzeniami, aplikacja sama ukrywa miejsce – tutaj można je sprawdzić, ukryć ręcznie lub przywrócić.",
   "reported.minimum": "Od ilu zgłoszeń",
   "reported.minimumAll": "1 (wszystkie)",
   "reported.none": "Żadne miejsce parkingowe nie zostało zgłoszone tak często. To dobra wiadomość.",

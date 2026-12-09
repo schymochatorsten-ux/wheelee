@@ -323,6 +323,11 @@ export const nl: Messages = {
   "myFavorites.distance": "{distance} van hier",
   "myFavorites.notInStock": "Niet meer in de gegevens",
   "myFavorites.notInStockNote": "Staat niet in de laatste import. Je kunt dit item verwijderen.",
+  "myFavorites.hidden": "Op dit moment verborgen",
+  "myFavorites.hiddenNoteVotes":
+    "Gemeld als niet meer aanwezig en daarom verborgen. Er is niets verwijderd; de plek kan terugkomen. Je kunt de vermelding houden of verwijderen.",
+  "myFavorites.hiddenNoteAdmin":
+    "Verborgen door het beheer. Je kunt de vermelding houden of verwijderen.",
   "myFavorites.showOnMap": "Op de kaart tonen",
   "myFavorites.showLabel": "{name} op de kaart tonen",
   "myFavorites.remove": "Verwijderen",
@@ -473,9 +478,9 @@ export const nl: Messages = {
   "reported.spotGone": "Parkeerplaats {id} staat niet meer in de gegevens.",
   "reported.title": "Gemeld: “bestaat niet meer”",
   "reported.introOne":
-    "Parkeerplaatsen met minstens {count} melding van verschillende accounts. Beoordelingen wijzigen de gegevens niet – dit is een lijst om te controleren.",
+    "Parkeerplaatsen met minstens {count} melding van verschillende accounts. Wegen de meldingen voldoende zwaarder dan de bevestigingen, dan verbergt de app de plek zelf – hier kun je hem controleren, handmatig verbergen of terughalen.",
   "reported.introMany":
-    "Parkeerplaatsen met minstens {count} meldingen van verschillende accounts. Beoordelingen wijzigen de gegevens niet – dit is een lijst om te controleren.",
+    "Parkeerplaatsen met minstens {count} meldingen van verschillende accounts. Wegen de meldingen voldoende zwaarder dan de bevestigingen, dan verbergt de app de plek zelf – hier kun je hem controleren, handmatig verbergen of terughalen.",
   "reported.minimum": "Vanaf hoeveel meldingen",
   "reported.minimumAll": "1 (alle)",
   "reported.none": "Geen parkeerplaats is zo vaak gemeld. Dat is goed nieuws.",

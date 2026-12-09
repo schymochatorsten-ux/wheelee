@@ -322,6 +322,10 @@ export const en: Messages = {
   "myFavorites.distance": "{distance} away",
   "myFavorites.notInStock": "No longer in the data",
   "myFavorites.notInStockNote": "Not included in the last import. You can remove the entry.",
+  "myFavorites.hidden": "Currently hidden",
+  "myFavorites.hiddenNoteVotes":
+    "Reported as no longer there and therefore hidden. Nothing is deleted; the space may reappear. You can keep or remove the entry.",
+  "myFavorites.hiddenNoteAdmin": "Hidden by the administrators. You can keep or remove the entry.",
   "myFavorites.showOnMap": "Show on map",
   "myFavorites.showLabel": "Show {name} on the map",
   "myFavorites.remove": "Remove",
@@ -471,9 +475,9 @@ export const en: Messages = {
   "reported.spotGone": "Parking space {id} is no longer in the data.",
   "reported.title": "Reported: “no longer exists”",
   "reported.introOne":
-    "Parking spaces with at least {count} report from different accounts. The ratings do not change the data – this is a list to look into.",
+    "Parking spaces with at least {count} report from different accounts. If reports outweigh confirmations by enough, the app hides the space on its own – here you can review it, hide it manually or bring it back.",
   "reported.introMany":
-    "Parking spaces with at least {count} reports from different accounts. The ratings do not change the data – this is a list to look into.",
+    "Parking spaces with at least {count} reports from different accounts. If reports outweigh confirmations by enough, the app hides the space on its own – here you can review it, hide it manually or bring it back.",
   "reported.minimum": "From how many reports",
   "reported.minimumAll": "1 (all)",
   "reported.none": "No parking space has been reported this often. That is the good news.",

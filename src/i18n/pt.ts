@@ -326,6 +326,10 @@ export const pt: Messages = {
   "myFavorites.distance": "{distance} daqui",
   "myFavorites.notInStock": "Já não consta dos dados",
   "myFavorites.notInStockNote": "Não consta da última importação. Pode remover esta entrada.",
+  "myFavorites.hidden": "Oculto de momento",
+  "myFavorites.hiddenNoteVotes":
+    "Comunicado como já não existente e por isso oculto. Nada foi apagado: o lugar pode voltar a aparecer. Pode manter ou remover a entrada.",
+  "myFavorites.hiddenNoteAdmin": "Ocultado pela administração. Pode manter ou remover a entrada.",
   "myFavorites.showOnMap": "Mostrar no mapa",
   "myFavorites.showLabel": "Mostrar {name} no mapa",
   "myFavorites.remove": "Remover",
@@ -477,9 +481,9 @@ export const pt: Messages = {
   "reported.spotGone": "O lugar de estacionamento {id} já não consta dos dados.",
   "reported.title": "Comunicações: “já não existe”",
   "reported.introOne":
-    "Lugares de estacionamento com pelo menos {count} comunicação de contas diferentes. As avaliações não alteram os dados – é uma lista para verificar.",
+    "Lugares de estacionamento com pelo menos {count} comunicação de contas diferentes. Se as comunicações superarem suficientemente as confirmações, a aplicação oculta o lugar automaticamente – aqui pode verificá-lo, ocultá-lo manualmente ou repô-lo.",
   "reported.introMany":
-    "Lugares de estacionamento com pelo menos {count} comunicações de contas diferentes. As avaliações não alteram os dados – é uma lista para verificar.",
+    "Lugares de estacionamento com pelo menos {count} comunicações de contas diferentes. Se as comunicações superarem suficientemente as confirmações, a aplicação oculta o lugar automaticamente – aqui pode verificá-lo, ocultá-lo manualmente ou repô-lo.",
   "reported.minimum": "A partir de quantas comunicações",
   "reported.minimumAll": "1 (todas)",
   "reported.none": "Nenhum lugar de estacionamento foi comunicado tantas vezes. É uma boa notícia.",

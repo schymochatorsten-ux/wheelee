@@ -325,6 +325,11 @@ export const es: Messages = {
   "myFavorites.distance": "a {distance}",
   "myFavorites.notInStock": "Ya no figura en los datos",
   "myFavorites.notInStockNote": "No estaba en la última importación. Puedes quitar la entrada.",
+  "myFavorites.hidden": "Oculta de momento",
+  "myFavorites.hiddenNoteVotes":
+    "Se ha avisado de que ya no existe y por eso está oculta. No se ha borrado nada: la plaza puede volver a aparecer. Puedes conservar o quitar la entrada.",
+  "myFavorites.hiddenNoteAdmin":
+    "Ocultada por la administración. Puedes conservar o quitar la entrada.",
   "myFavorites.showOnMap": "Mostrar en el mapa",
   "myFavorites.showLabel": "Mostrar {name} en el mapa",
   "myFavorites.remove": "Quitar",
@@ -478,9 +483,9 @@ export const es: Messages = {
   "reported.spotGone": "La plaza {id} ya no figura en los datos.",
   "reported.title": "Avisadas: «ya no existe»",
   "reported.introOne":
-    "Plazas con al menos {count} aviso de cuentas distintas. Las valoraciones no cambian los datos: es una lista para revisar.",
+    "Plazas con al menos {count} aviso de cuentas distintas. Si los avisos superan lo suficiente a las confirmaciones, la aplicación oculta la plaza por sí sola; aquí puedes revisarla, ocultarla a mano o recuperarla.",
   "reported.introMany":
-    "Plazas con al menos {count} avisos de cuentas distintas. Las valoraciones no cambian los datos: es una lista para revisar.",
+    "Plazas con al menos {count} avisos de cuentas distintas. Si los avisos superan lo suficiente a las confirmaciones, la aplicación oculta la plaza por sí sola; aquí puedes revisarla, ocultarla a mano o recuperarla.",
   "reported.minimum": "Desde cuántos avisos",
   "reported.minimumAll": "1 (todas)",
   "reported.none": "Ninguna plaza tiene tantos avisos. Esa es la buena noticia.",
