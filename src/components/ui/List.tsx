@@ -159,7 +159,7 @@ export function Switch({
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={`relative inline-flex h-[31px] w-[51px] shrink-0 items-center rounded-full focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none motion-safe:transition-colors ${
-        checked ? "bg-linear-to-b from-blue-600 to-blue-700" : "bg-neutral-300 dark:bg-white/15"
+        checked ? "bg-blue-700" : "bg-neutral-300 dark:bg-white/15"
       }`}
     >
       <span
@@ -287,7 +287,7 @@ export function Segmented<T extends string>({
     <div
       role="radiogroup"
       aria-label={label}
-      className="flex w-full gap-0.5 rounded-xl bg-neutral-200/70 p-0.5 text-[13px] font-medium dark:bg-black/30"
+      className="flex w-full gap-0.5 rounded-xl bg-neutral-100 p-0.5 text-[13px] font-medium ring-1 ring-black/[0.05] ring-inset dark:bg-black/30 dark:ring-white/[0.06]"
     >
       {options.map((option) => (
         <button
@@ -299,8 +299,8 @@ export function Segmented<T extends string>({
           className={`min-h-9 flex-1 rounded-[0.6rem] px-2 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none motion-safe:transition-colors ${
             value === option.value
               ? // Im Dunkelmodus die hellere Kachel aus der Vertiefung, wie in
-                // iOS (2026-12-09). `neutral-700` ist dort #403d86 und trägt
-                // weiße Schrift mit 9,4 : 1 (9.7 verlangt 4,5 : 1).
+                // iOS (2026-12-09). `neutral-700` ist dort #3c4043 und trägt
+                // weiße Schrift mit über 10 : 1 (9.7 verlangt 4,5 : 1).
                 "bg-white text-neutral-900 shadow-sm shadow-black/10 dark:bg-neutral-700 dark:text-white"
               : "text-neutral-700 dark:text-neutral-300"
           }`}

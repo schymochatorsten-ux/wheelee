@@ -114,7 +114,7 @@ export function SpotDetails({
       role="dialog"
       aria-modal="false"
       aria-labelledby="spot-details-title"
-      className="pointer-events-auto absolute inset-x-0 bottom-0 z-[1000] max-h-[70vh] overflow-y-auto rounded-t-[1.75rem] bg-white p-5 pt-2 pb-6 shadow-[0_-10px_40px_-8px_rgba(20,16,70,0.35)] ring-1 ring-black/[0.05] sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-96 sm:rounded-[1.75rem] sm:pt-5 sm:shadow-[0_20px_50px_-12px_rgba(20,16,70,0.45)] dark:bg-neutral-900 dark:ring-white/10"
+      className="pointer-events-auto absolute inset-x-0 bottom-0 z-[1000] max-h-[70vh] overflow-y-auto rounded-t-[1.75rem] bg-white p-5 pt-2 pb-6 shadow-[0_-10px_40px_-8px_rgba(60,64,67,0.35)] ring-1 ring-black/[0.05] sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-96 sm:rounded-[1.75rem] sm:pt-5 sm:shadow-[0_20px_50px_-12px_rgba(60,64,67,0.45)] dark:bg-neutral-900 dark:ring-white/10"
     >
       <div
         aria-hidden="true"

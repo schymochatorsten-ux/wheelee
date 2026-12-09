@@ -256,8 +256,8 @@ function AnsichtMenue({
         onClick={() => setOpen((previous) => !previous)}
         // Über der Karte dieselbe schwebende Fläche wie Suche und Leiste
         // (2026-12-09), in der Kopfzeile die gefüllte Fläche der Knöpfe.
-        className={`press flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none ${
-          floating ? floatingPanel : "bg-neutral-200/70 dark:bg-white/10"
+        className={`press flex min-h-11 min-w-11 items-center justify-center rounded-full! focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none ${
+          floating ? floatingPanel : "bg-neutral-100 dark:bg-neutral-800"
         }`}
       >
         <span aria-hidden="true">
@@ -681,6 +681,112 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
       ? { from: reference, to: { lat: lineTarget.lat, lng: lineTarget.lng } }
       : null;
 
+  /**
+   * Die Reiter der Ansichten – **an zwei Orten, aber immer nur an einem**
+   * (9.38): in der Kopfzeile der Listen-, Einstellungs- und Kontoansicht und,
+   * in der Kartenansicht, schwebend oben rechts über der Karte wie die
+   * Bedienelemente in Google Maps. Die Karte hat auf dem Rechner seitdem
+   * keine Kopfzeile mehr (auf dem Telefon schon seit 9.35). Es bleibt
+   * **eine** `tablist`, damit Screenreader und Tests nur einen Weg finden.
+   */
+  const reiter = (schwebend: boolean) => (
+    <>
+      {/*
+            **Ein Segmentschalter wie in den Systemapps von Apple** (ToDo
+            9.31): eine Fläche, darin die Stellungen, die gewählte als weißes
+            Feld. Vorher waren es vier einzelne Knöpfe mit Abstand, von denen
+            der gewählte als blauer Block heraussprang – vier Flächen für eine
+            Entscheidung. Die Mindestgröße von 44 px (9.8) und die Symbole auf
+            dem Telefon (9.28, 9.27) bleiben unverändert.
+          */}
+      <div
+        role="tablist"
+        aria-label={t("view.choose")}
+        className={`flex shrink-0 gap-1 rounded-full! p-1 text-[13px] max-sm:hidden ${
+          schwebend ? floatingPanel : "bg-neutral-100 dark:bg-neutral-800"
+        }`}
+      >
+        {views.map((option) => (
+          <button
+            key={option}
+            type="button"
+            role="tab"
+            aria-selected={view === option}
+            onClick={() => setView(option)}
+            // `min-h-11` bleibt: 44 px ist die Mindestgröße, die sich
+            // einhändig treffen lässt (ToDo 9.8). Schlanker heißt hier
+            // weniger Fläche drumherum, nicht kleinere Knöpfe.
+            className={`press inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-4 font-medium transition-colors focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none ${
+              view === option
+                ? // **Flächig, ohne Schein und ohne Verlauf** (ToDo 9.29).
+                  // `shadow-lg shadow-blue-700/30` legte einen weich
+                  // auslaufenden blauen Hof um den gewählten Reiter –
+                  // auf dem Telefon las sich der ganze Streifen dadurch
+                  // wie weichgezeichnet, und genau diesen Hof hat
+                  // Torsten am 2026-11-08 eingekringelt. Ein Schatten,
+                  // der nach Leuchten aussieht, sagt nichts; welcher
+                  // Reiter gewählt ist, sagt die Füllung.
+                  //
+                  // **Seit 9.31 weiß statt blau:** Im Segmentschalter
+                  // trägt die erhobene Fläche die Auswahl. Blau wäre hier
+                  // ein zweites Signal für dieselbe Sache und nimmt der
+                  // Kopfzeile ihre Ruhe.
+                  // Im Dunkelmodus die **dunklere** Fläche: Die Palette
+                  // dieses Projekts dreht die Grauwerte (globals.css),
+                  // ein helleres Grau trüge weiße Schrift nur mit 2,6 : 1
+                  // – WCAG AA verlangt 4,5 : 1 (9.7).
+                  //
+                  // 9.37 hatte hier einen violetten Verlauf. **Seit 9.38
+                  // die getönte Fläche aus Google Maps**: helles Blau mit
+                  // dunkelblauer Schrift (über 9 : 1), im Dunkeln ein
+                  // blauer Schimmer mit hellblauer Schrift. Weiterhin ohne
+                  // leuchtenden Hof (9.29).
+                  "bg-blue-100 text-blue-900 dark:bg-blue-200/15 dark:text-blue-100"
+                : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
+            }`}
+          >
+            {/*
+                  **Auf dem Telefon nur das Symbol** – so ausdrücklich gewollt
+                  (Torsten, 2026-11-08: „Settings bitte mobil als Zahnrad
+                  darstellen und nicht Settings schreiben“). Der Name bleibt
+                  für Screenreader stehen.
+
+                  Am selben Tag war er kurzzeitig ausgeschrieben, weil das
+                  Zahnrad für eine Helligkeitsumschaltung gehalten worden war
+                  und die Anmeldung dahinter unauffindbar schien. Das war
+                  nicht die Ursache: Die Anmeldung lag 1.978 px tief in den
+                  Einstellungen. Dagegen hilft die Sprungmarke in
+                  `SettingsPanel`, nicht ein breiterer Reiter – die Kopfzeile
+                  wuchs dadurch um 32 px, die der Karte gehören (9.15).
+
+                  **„Konto" bleibt auf jeder Breite ein Symbol** (9.27): Der
+                  Umriss ist dafür das eingeführte Zeichen, und ausgeschrieben
+                  nähme „Konto“ dem Kartenausschnitt auf dem Rechner Platz
+                  weg, ohne etwas zu erklären.
+                */}
+            {option === "account" ? (
+              <>
+                <span aria-hidden="true">
+                  <UserIcon filled={user !== null} />
+                </span>
+                <span className="sr-only">{t(VIEW_LABELS[option])}</span>
+              </>
+            ) : option === "settings" || option === "feedback" ? (
+              <>
+                <span aria-hidden="true" className="sm:hidden">
+                  {option === "settings" ? <GearIcon /> : <InboxIcon />}
+                </span>
+                <span className="max-sm:sr-only">{t(VIEW_LABELS[option])}</span>
+              </>
+            ) : (
+              t(VIEW_LABELS[option])
+            )}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+
   return (
     // Die Bildschirmhöhe setzt das Layout; hier nur den Rest ausfüllen.
     <div className="flex min-h-0 flex-1 flex-col">
@@ -719,12 +825,16 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
         weiter **ohne** Weichzeichner (9.26), denn unter ihr liegt nichts, was
         verwischt werden müsste. Eine Haarlinie trennt sie von der Karte.
       */}
-      <header
-        className={`shrink-0 border-b border-black/[0.06] bg-white/80 px-3 pt-3 pb-2 sm:px-4 dark:border-white/[0.07] dark:bg-neutral-950/60 ${
-          view === "map" ? "max-sm:hidden" : ""
-        }`}
-      >
-        {/*
+      {/*
+        **Seit 9.38 gibt es in der Kartenansicht gar keine Kopfzeile mehr**,
+        auch auf dem Rechner nicht: Wie in Google Maps gehört der ganze
+        Bildschirm der Karte, und die Reiter schweben oben rechts. In Liste,
+        Einstellungen, Konto und Verwaltung bleibt sie – weiß und deckend wie
+        die Leisten der Vorbilder.
+      */}
+      {view !== "map" && (
+        <header className="shrink-0 border-b border-neutral-200 bg-white px-3 pt-3 pb-2 sm:px-4 dark:border-neutral-800 dark:bg-neutral-900">
+          {/*
           `flex-wrap`, damit bei großer Schrift die Ansichtswahl in die
           nächste Zeile rutscht, statt die Seite breiter zu machen: Bei 200 %
           Schriftgröße brauchen Überschrift und Reiter zusammen mehr Platz,
@@ -732,17 +842,17 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
           (ToDo 9.8). `min-w-0` erlaubt der Überschrift zu schrumpfen – ohne
           das gewinnt sie den Platzstreit und schiebt die Reiter hinaus.
         */}
-        {/*
+          {/*
           `max-sm:justify-end`: Auf dem Telefon ist die Überschrift nur noch
           für Screenreader da (9.34) und nimmt keinen Platz ein – ohne diese
           Zeile rutschte das Zahnrad damit nach links. Es gehört nach rechts,
           wo der Daumen es trifft und wo es vorher stand.
         */}
-        <div className="flex flex-wrap items-center justify-between gap-2 max-sm:justify-end">
-          {/* `hyphens-auto` greift, weil <html lang="de"> gesetzt ist:
+          <div className="flex flex-wrap items-center justify-between gap-2 max-sm:justify-end">
+            {/* `hyphens-auto` greift, weil <html lang="de"> gesetzt ist:
               „Behindertenparkplätze" passt bei großer Schrift sonst in keine
               Telefonzeile und würde abgeschnitten. */}
-          {/*
+            {/*
             Nur die Überschrift, keine Bestandszahlen (auf Wunsch,
             2026-10-11). „209 Städte" darunter und „18.072 Parkplätze in 209
             Städten" in der Statuszeile beantworteten eine Frage, die niemand
@@ -752,7 +862,7 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
             kommen" und in `data/_abdeckung.md`, also dort, wo jemand sie
             wirklich nachschlägt.
           */}
-          {/*
+            {/*
             **Ohne Farbverlauf** (ToDo 9.26). `bg-clip-text` zeichnet Schrift
             als Maske über einen Verlauf; der Browser kann dabei nicht mit
             Subpixeln glätten, und genau deshalb stand die Überschrift weich
@@ -763,7 +873,7 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
             Eine Volltonfarbe ist hier nicht Geschmack, sondern Lesbarkeit:
             Die Zielgruppe liest das auf einem Telefon, oft im Auto.
           */}
-          {/*
+            {/*
             **Auf dem Telefon nur noch für Screenreader** (ToDo 9.34, Wunsch
             vom 2026-11-11: „Überschrift Behindertenparkplätze entfernen“, um
             Platz zu sparen). Sie stand über jeder Ansicht und sagte dort, was
@@ -775,133 +885,44 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
             danach springen, und für Suchmaschinen (19.12). `sr-only` hält
             beides, ohne einen Pixel zu kosten.
           */}
-          {/*
+            {/*
             Mit dem App-Symbol davor wie im Vorbild (2026-12-09). Das Bild ist
             dasselbe wie das Favicon, liegt also schon im Speicher, und ist
             nur Schmuck (`alt=""`) – die Überschrift bleibt reiner Text.
           */}
-          <h1 className="flex min-w-0 items-center gap-2 text-[17px] font-bold tracking-tight break-words hyphens-auto text-neutral-900 max-sm:sr-only dark:text-white">
-            {/* eslint-disable-next-line @next/next/no-img-element -- ein SVG von 1 KB, das als Favicon ohnehin geladen ist; `next/image` brächte nur Umweg. */}
-            <img
-              src="/icon.svg"
-              alt=""
-              width={28}
-              height={28}
-              className="h-7 w-7 shrink-0 rounded-lg shadow-sm"
-            />
-            {t("app.title")}
-          </h1>
-          {/*
-            **Ein Segmentschalter wie in den Systemapps von Apple** (ToDo
-            9.31): eine Fläche, darin die Stellungen, die gewählte als weißes
-            Feld. Vorher waren es vier einzelne Knöpfe mit Abstand, von denen
-            der gewählte als blauer Block heraussprang – vier Flächen für eine
-            Entscheidung. Die Mindestgröße von 44 px (9.8) und die Symbole auf
-            dem Telefon (9.28, 9.27) bleiben unverändert.
-          */}
-          <div
-            role="tablist"
-            aria-label={t("view.choose")}
-            className="flex shrink-0 gap-1 rounded-2xl bg-neutral-200/60 p-1 text-[13px] ring-1 ring-black/[0.04] ring-inset max-sm:hidden dark:bg-white/[0.06] dark:ring-white/[0.06]"
-          >
-            {views.map((option) => (
-              <button
-                key={option}
-                type="button"
-                role="tab"
-                aria-selected={view === option}
-                onClick={() => setView(option)}
-                // `min-h-11` bleibt: 44 px ist die Mindestgröße, die sich
-                // einhändig treffen lässt (ToDo 9.8). Schlanker heißt hier
-                // weniger Fläche drumherum, nicht kleinere Knöpfe.
-                className={`press inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-3.5 font-medium transition-colors focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none ${
-                  view === option
-                    ? // **Flächig, ohne Schein und ohne Verlauf** (ToDo 9.29).
-                      // `shadow-lg shadow-blue-700/30` legte einen weich
-                      // auslaufenden blauen Hof um den gewählten Reiter –
-                      // auf dem Telefon las sich der ganze Streifen dadurch
-                      // wie weichgezeichnet, und genau diesen Hof hat
-                      // Torsten am 2026-11-08 eingekringelt. Ein Schatten,
-                      // der nach Leuchten aussieht, sagt nichts; welcher
-                      // Reiter gewählt ist, sagt die Füllung.
-                      //
-                      // **Seit 9.31 weiß statt blau:** Im Segmentschalter
-                      // trägt die erhobene Fläche die Auswahl. Blau wäre hier
-                      // ein zweites Signal für dieselbe Sache und nimmt der
-                      // Kopfzeile ihre Ruhe.
-                      // Im Dunkelmodus die **dunklere** Fläche: Die Palette
-                      // dieses Projekts dreht die Grauwerte (globals.css),
-                      // ein helleres Grau trüge weiße Schrift nur mit 2,6 : 1
-                      // – WCAG AA verlangt 4,5 : 1 (9.7).
-                      //
-                      // **Seit 2026-12-09 der violette Verlauf** aus dem
-                      // Vorbild, das Torsten gezeigt hat („Benachrichtigungen“
-                      // dort). Weiterhin **ohne** leuchtenden Hof (9.29): nur
-                      // ein enger dunkler Schatten. Weiße Schrift steht auf
-                      // beiden Enden über 4,5 : 1 (siehe `primaryButton`).
-                      "bg-linear-to-b from-blue-600 to-blue-700 text-white shadow-sm shadow-blue-950/30"
-                    : "text-neutral-700 hover:bg-white/60 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
-                }`}
-              >
-                {/*
-                  **Auf dem Telefon nur das Symbol** – so ausdrücklich gewollt
-                  (Torsten, 2026-11-08: „Settings bitte mobil als Zahnrad
-                  darstellen und nicht Settings schreiben“). Der Name bleibt
-                  für Screenreader stehen.
+            <h1 className="flex min-w-0 items-center gap-2 text-[17px] font-bold tracking-tight break-words hyphens-auto text-neutral-900 max-sm:sr-only dark:text-white">
+              {/* eslint-disable-next-line @next/next/no-img-element -- ein SVG von 1 KB, das als Favicon ohnehin geladen ist; `next/image` brächte nur Umweg. */}
+              <img
+                src="/icon.svg"
+                alt=""
+                width={28}
+                height={28}
+                className="h-7 w-7 shrink-0 rounded-lg shadow-sm"
+              />
+              {t("app.title")}
+            </h1>
+            {reiter(false)}
 
-                  Am selben Tag war er kurzzeitig ausgeschrieben, weil das
-                  Zahnrad für eine Helligkeitsumschaltung gehalten worden war
-                  und die Anmeldung dahinter unauffindbar schien. Das war
-                  nicht die Ursache: Die Anmeldung lag 1.978 px tief in den
-                  Einstellungen. Dagegen hilft die Sprungmarke in
-                  `SettingsPanel`, nicht ein breiterer Reiter – die Kopfzeile
-                  wuchs dadurch um 32 px, die der Karte gehören (9.15).
-
-                  **„Konto" bleibt auf jeder Breite ein Symbol** (9.27): Der
-                  Umriss ist dafür das eingeführte Zeichen, und ausgeschrieben
-                  nähme „Konto“ dem Kartenausschnitt auf dem Rechner Platz
-                  weg, ohne etwas zu erklären.
-                */}
-                {option === "account" ? (
-                  <>
-                    <span aria-hidden="true">
-                      <UserIcon filled={user !== null} />
-                    </span>
-                    <span className="sr-only">{t(VIEW_LABELS[option])}</span>
-                  </>
-                ) : option === "settings" || option === "feedback" ? (
-                  <>
-                    <span aria-hidden="true" className="sm:hidden">
-                      {option === "settings" ? <GearIcon /> : <InboxIcon />}
-                    </span>
-                    <span className="max-sm:sr-only">{t(VIEW_LABELS[option])}</span>
-                  </>
-                ) : (
-                  t(VIEW_LABELS[option])
-                )}
-              </button>
-            ))}
+            {/* Auf dem Telefon steht hier das Zahnrad; in der Kartenansicht
+              schwebt es über der Karte (9.35), dort gibt es diese Kopfzeile
+              nicht. */}
+            <AnsichtMenue views={views} view={view} onChoose={setView} />
           </div>
 
-          {/* Auf dem Telefon steht hier das Zahnrad – außer in der
-              Kartenansicht, wo es über der Karte schwebt (9.35). */}
-          {view !== "map" && <AnsichtMenue views={views} view={view} onChoose={setView} />}
-        </div>
-
-        {/*
+          {/*
           In den Einstellungen bleibt diese Zeile weg (auf Wunsch, 2026-10-10).
           Sie beantwortet „wo ist der nächste Parkplatz" – eine Frage, die sich
           dort niemand stellt. Wer Darstellung oder Karten-App ändert, braucht
           keine Bestandszahlen, und die Standortsuche nebenher zu melden lenkt
           nur ab.
         */}
-        {/*
+          {/*
           Statuszeile und „erneut versuchen" stehen in **einer** Zeile. Vorher
           waren es zwei, und bei abgelehntem Standort – dem Fall, in dem die
           Karte am meisten zählt, weil es keinen Vorschlag gibt – war die
           Kopfzeile dadurch 125 px hoch statt 80.
         */}
-        {/*
+          {/*
           **Der nächste Parkplatz steht nicht mehr hier** (ToDo 9.34, Wunsch
           vom 2026-11-11: „‚nächster Parkplatz‘ oben nicht anzeigen, sondern
           nur im Parkplatz-Suchfenster“). Er stand zweimal auf demselben
@@ -915,39 +936,40 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
           jemand erführe, warum. Deshalb erscheint die Zeile jetzt **nur
           dann**, wenn es etwas zu melden gibt.
         */}
-        {/*
+          {/*
           **Nur noch in der Listenansicht** (9.35): In der Kartenansicht steht
           dieselbe Meldung über der Karte, damit sie dort ohne Kopfzeile
           auskommt. Zweimal dasselbe wäre eine Zeile zu viel – und zwei
           `aria-live`-Bereiche für eine Meldung.
         */}
-        {view === "list" && (geo.status !== "ready" || geo.message) && (
-          <div className="mt-0.5 flex items-center gap-2">
-            <p
-              aria-live="polite"
-              className="min-w-0 flex-1 truncate text-xs text-neutral-600 dark:text-neutral-400"
-            >
-              {geo.status === "locating" && t("map.locating")}
-              {geo.message}
-            </p>
-            {(geo.status === "denied" ||
-              geo.status === "timeout" ||
-              geo.status === "unavailable") && (
-              <button
-                type="button"
-                onClick={geo.request}
-                // Sichtbar steht nur „Erneut" – neben der Meldung, die den
-                // Grund nennt, ist das eindeutig. Vorgelesen fehlte der
-                // Zusammenhang, deshalb der vollständige Name.
-                aria-label={t("map.retryLocation")}
-                className="press min-h-11 shrink-0 rounded-xl bg-neutral-200/70 px-2.5 text-xs font-medium focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:bg-white/10"
+          {view === "list" && (geo.status !== "ready" || geo.message) && (
+            <div className="mt-0.5 flex items-center gap-2">
+              <p
+                aria-live="polite"
+                className="min-w-0 flex-1 truncate text-xs text-neutral-600 dark:text-neutral-400"
               >
-                {t("search.retry")}
-              </button>
-            )}
-          </div>
-        )}
-      </header>
+                {geo.status === "locating" && t("map.locating")}
+                {geo.message}
+              </p>
+              {(geo.status === "denied" ||
+                geo.status === "timeout" ||
+                geo.status === "unavailable") && (
+                <button
+                  type="button"
+                  onClick={geo.request}
+                  // Sichtbar steht nur „Erneut" – neben der Meldung, die den
+                  // Grund nennt, ist das eindeutig. Vorgelesen fehlte der
+                  // Zusammenhang, deshalb der vollständige Name.
+                  aria-label={t("map.retryLocation")}
+                  className="press min-h-11 shrink-0 rounded-xl bg-neutral-200/70 px-2.5 text-xs font-medium focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:bg-white/10"
+                >
+                  {t("search.retry")}
+                </button>
+              )}
+            </div>
+          )}
+        </header>
+      )}
 
       {/*
         `data-ansicht` ist der stabile Griff für die Tests (9.34): Welche
@@ -964,7 +986,7 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
               Seite ohne `h1` verliert ihre Gliederung – für Screenreader und
               für Suchmaschinen (19.12).
             */}
-            <h1 className="sr-only sm:hidden">{t("app.title")}</h1>
+            <h1 className="sr-only">{t("app.title")}</h1>
             <ParkingMap
               spots={hint === "city-level" ? [] : mapSpots}
               clusters={clusters}
@@ -992,139 +1014,190 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
               meistens hier und jetzt. Als kleine Schaltfläche oben links
               bleibt sie auffindbar, ohne eine volle Zeile Karte zu kosten.
             */}
-            {!selected && (
-              /*
-                **Eine umbrechende Zeile statt einer Spalte** (ToDo 9.30).
-                Zugeklappt sind das drei kleine Flächen – „Wohin willst du?",
-                die Entfernung und „zurück zu meinem Standort" –, und die
-                standen untereinander: zwei Zeilen Karte für zusammen keine
-                halbe. Jetzt stehen sie nebeneinander, die beiden Knöpfe
-                rechts.
+            {/*
+              **Eine umbrechende Zeile statt einer Spalte** (ToDo 9.30).
+              Zugeklappt sind das drei kleine Flächen – „Wohin willst du?",
+              die Entfernung und „zurück zu meinem Standort" –, und die
+              standen untereinander: zwei Zeilen Karte für zusammen keine
+              halbe. Jetzt stehen sie nebeneinander, die beiden Knöpfe
+              rechts.
 
-                **Der Umbruch ist der Trick und keine Nachlässigkeit:** Wer
-                die Suche öffnet oder den Parkplatzvorschlag aufklappt, nimmt
-                die volle Breite (`w-full` an deren Wurzel) – dann rutschen
-                die beiden Knöpfe von selbst in die nächste Zeile, genau wie
-                gewünscht. Ohne `flex-wrap` müsste dafür ein Zustand von
-                unten nach oben gereicht werden.
-              */
-              <div className="pointer-events-none absolute inset-x-0 top-0 z-[1000] flex flex-wrap items-start gap-1.5 p-2">
-                <DestinationSearch
-                  destination={destination}
-                  // Derselbe Bezugspunkt wie für die Auswahl: Ziel, wenn eines
-                  // gesetzt ist, sonst der eigene Standort. Die Ortssuche
-                  // ordnet ihre Treffer danach – wer „Bahnhofstraße" tippt,
-                  // meint die in seiner Nähe.
-                  reference={reference}
-                  onChoose={chooseDestination}
-                  onClear={() => setDestination(null)}
-                />
-                {/*
-                  **Das Zahnrad steht neben der Suche** (9.35), klein und
-                  rechts: Die Kartenansicht hat auf dem Telefon keine
-                  Kopfzeile mehr. `ml-auto` hält es am rechten Rand, auch wenn
-                  die Suche nur eine Pille breit ist.
-                */}
-                <AnsichtMenue
-                  views={views}
-                  view={view}
-                  onChoose={setView}
-                  className="pointer-events-auto ml-auto"
-                  floating
-                />
-                <NearestBar
-                  candidates={candidates}
-                  mapsTarget={mapsTarget}
-                  hasPosition={reference !== null}
-                  onBackToMe={backToMe}
-                  onShowDetails={select}
-                  onJumpTo={jumpTo}
-                  onTargetChange={onTargetChange}
-                  onExpandedChange={onExpandedChange}
-                  destinationLabel={destination?.label ?? null}
-                  inRadiusCount={inRadiusCount}
-                  radius={radius}
-                  onRadiusChange={setRadius}
-                />
+              **Der Umbruch ist der Trick und keine Nachlässigkeit:** Wer
+              die Suche öffnet oder den Parkplatzvorschlag aufklappt, nimmt
+              die volle Breite (`w-full` an deren Wurzel) – dann rutschen
+              die beiden Knöpfe von selbst in die nächste Zeile, genau wie
+              gewünscht. Ohne `flex-wrap` müsste dafür ein Zustand von
+              unten nach oben gereicht werden.
+            */}
+            {/*
+              **Seit 9.38 nach dem Vorbild Google Maps:** links die Suche als
+              breites Feld, rechts die Reiter. „Parkplatz melden“ steht auf dem
+              Rechner **direkt links neben dem Parkplatzvorschlag** (Wunsch vom
+              2026-12-09) – beide in einer eigenen Gruppe am rechten Rand.
+              Auf dem Telefon löst sich die Gruppe auf (`contents`), damit
+              Vorschlag und Knopf ihre Plätze aus 9.35 behalten: der Vorschlag
+              ganz oben, der Knopf unten in der Zeile.
 
-                {/*
-                  **Die Standortmeldung schwebt jetzt über der Karte** (9.35),
-                  weil es hier keine Kopfzeile mehr gibt, die sie tragen
-                  könnte. Sie erscheint nur, wenn es etwas zu melden gibt –
-                  sonst stünde die Karte auf der Stadtmitte, ohne dass jemand
-                  erführe, warum. `order-last` hält sie unter der Suchzeile,
-                  auch wenn die Leiste darüber nach oben rückt.
-                */}
-                {(geo.status !== "ready" || geo.message) && (
-                  <div
-                    data-testid="standort-meldung"
-                    // Auf dem Rechner begrenzt: Über 1.280 px gezogen wäre aus
-                    // der Meldung ein Balken (derselbe Grund wie bei 9.16).
-                    className={`${floatingPanel} order-last flex w-full items-center gap-2 px-3 py-1.5 sm:max-w-md`}
-                  >
-                    <p
-                      aria-live="polite"
-                      className="min-w-0 flex-1 truncate text-xs text-neutral-700 dark:text-neutral-300"
+              **Die Zeile steht immer, ihr Inhalt nur ohne Detailansicht** –
+              sonst stünden zwei Navigationsknöpfe übereinander. Die Reiter
+              bleiben, denn ohne sie gäbe es auf dem Rechner keinen Weg in die
+              Einstellungen, solange ein Parkplatz offen ist.
+            */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-[1000] flex flex-wrap items-start gap-1.5 p-2 sm:gap-2 sm:p-3">
+              {!selected && (
+                <>
+                  <DestinationSearch
+                    destination={destination}
+                    // Derselbe Bezugspunkt wie für die Auswahl: Ziel, wenn eines
+                    // gesetzt ist, sonst der eigene Standort. Die Ortssuche
+                    // ordnet ihre Treffer danach – wer „Bahnhofstraße" tippt,
+                    // meint die in seiner Nähe.
+                    reference={reference}
+                    onChoose={chooseDestination}
+                    onClear={() => setDestination(null)}
+                  />
+                  {/*
+                      **Das Zahnrad steht neben der Suche** (9.35), klein und
+                      rechts: Die Kartenansicht hat auf dem Telefon keine
+                      Kopfzeile mehr. `ml-auto` hält es am rechten Rand, auch wenn
+                      die Suche nur eine Pille breit ist.
+                    */}
+                  <AnsichtMenue
+                    views={views}
+                    view={view}
+                    onChoose={setView}
+                    className="pointer-events-auto ml-auto"
+                    floating
+                  />
+                  {/*
+                      **Die Standortmeldung schwebt jetzt über der Karte** (9.35),
+                      weil es hier keine Kopfzeile mehr gibt, die sie tragen
+                      könnte. Sie erscheint nur, wenn es etwas zu melden gibt –
+                      sonst stünde die Karte auf der Stadtmitte, ohne dass jemand
+                      erführe, warum. `order-last` hält sie unter der Suchzeile,
+                      auch wenn die Leiste darüber nach oben rückt.
+                    */}
+                  {(geo.status !== "ready" || geo.message) && (
+                    <div
+                      data-testid="standort-meldung"
+                      // Auf dem Rechner begrenzt: Über 1.280 px gezogen wäre aus
+                      // der Meldung ein Balken (derselbe Grund wie bei 9.16).
+                      className={`${floatingPanel} order-last flex w-full items-center gap-2 rounded-full! py-1.5 pr-1.5 pl-4 sm:order-none sm:w-auto sm:max-w-md sm:min-w-0 sm:flex-1`}
                     >
-                      {geo.status === "locating" && t("map.locating")}
-                      {geo.message}
-                    </p>
-                    {(geo.status === "denied" ||
-                      geo.status === "timeout" ||
-                      geo.status === "unavailable") && (
-                      <button
-                        type="button"
-                        onClick={geo.request}
-                        aria-label={t("map.retryLocation")}
-                        className={`${smallButton} shrink-0`}
+                      <p
+                        aria-live="polite"
+                        className="min-w-0 flex-1 truncate text-xs text-neutral-700 dark:text-neutral-300"
                       >
-                        {t("search.retry")}
-                      </button>
-                    )}
-                  </div>
-                )}
-                {/*
-                  **Einen fehlenden Parkplatz melden** (8.11). Der Knopf steht
-                  in derselben umbrechenden Zeile wie Suche und Zahnrad und
-                  nicht in den Einstellungen: Gemeldet wird dort, wo man steht
-                  und die Karte sieht – die Stelle ist die Kartenmitte. In den
-                  Einstellungen wäre er unauffindbar und die Mitte zufällig.
-                */}
-                <button
-                  type="button"
-                  onClick={() => setReporting(true)}
-                  className={`${floatingPanel} press order-last min-h-9 px-3.5 text-xs font-semibold`}
-                >
-                  {t("report.open")}
-                </button>
-
-                {reporting && (
-                  <div className="pointer-events-auto order-last w-full sm:max-w-md">
-                    <ReportSpotForm
-                      center={
-                        bounds
-                          ? {
-                              lat: (bounds.minLat + bounds.maxLat) / 2,
-                              lng: (bounds.minLng + bounds.maxLng) / 2,
-                            }
-                          : null
-                      }
-                      signedIn={user !== null}
-                      onClose={() => setReporting(false)}
-                      /*
-                        Nach der Meldung den Ausschnitt neu holen, damit der
-                        eigene Platz sofort auf der Karte steht. Ohne das wäre
-                        die Rückmeldung „Danke" eine Behauptung, die die Karte
-                        daneben nicht bestätigt.
-                      */
-                      onReported={() =>
-                        setBounds((current) => (current ? { ...current } : current))
-                      }
+                        {geo.status === "locating" && t("map.locating")}
+                        {geo.message}
+                      </p>
+                      {(geo.status === "denied" ||
+                        geo.status === "timeout" ||
+                        geo.status === "unavailable") && (
+                        <button
+                          type="button"
+                          onClick={geo.request}
+                          aria-label={t("map.retryLocation")}
+                          className={`${smallButton} shrink-0`}
+                        >
+                          {t("search.retry")}
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </>
+              )}
+              {/*
+                Die Reiter oben rechts, in einer Zeile mit der Suche. `ml-auto`
+                am eigenen Kasten, damit sie auch bei offener Detailansicht
+                rechts stehen, wenn sonst nichts in der Zeile ist.
+              */}
+              <div className="ml-auto max-sm:hidden">{reiter(true)}</div>
+              {/*
+                Darunter, rechtsbündig in **eigener** Zeile (`sm:w-full`):
+                „Parkplatz melden“ und direkt rechts daneben der Vorschlag.
+                Läge die Gruppe in der Zeile der Suche, rutschte sie bei
+                mittlerer Breite samt Reitern nach unten.
+              */}
+              <div className="contents sm:flex sm:w-full sm:flex-wrap sm:items-start sm:justify-end sm:gap-2">
+                {!selected && (
+                  <>
+                    {/*
+                      **Einen fehlenden Parkplatz melden** (8.11). Der Knopf steht
+                      in derselben umbrechenden Zeile wie Suche und Zahnrad und
+                      nicht in den Einstellungen: Gemeldet wird dort, wo man steht
+                      und die Karte sieht – die Stelle ist die Kartenmitte. In den
+                      Einstellungen wäre er unauffindbar und die Mitte zufällig.
+                    */}
+                    <button
+                      type="button"
+                      onClick={() => setReporting(true)}
+                      // Wie die Kategorie-Chips in Google Maps: Pille mit
+                      // Symbol. Auf dem Telefon unten in der Zeile (9.35),
+                      // auf dem Rechner links neben dem Vorschlag.
+                      className={`${floatingPanel} press flex min-h-9 items-center gap-1.5 rounded-full! px-3.5 text-xs font-semibold max-sm:order-last sm:min-h-11 sm:px-4 sm:text-sm`}
+                    >
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        className="h-4 w-4 text-blue-700 dark:text-blue-300"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                      >
+                        <path d="M12 5v14M5 12h14" />
+                      </svg>
+                      {t("report.open")}
+                    </button>
+                    <NearestBar
+                      candidates={candidates}
+                      mapsTarget={mapsTarget}
+                      hasPosition={reference !== null}
+                      onBackToMe={backToMe}
+                      onShowDetails={select}
+                      onJumpTo={jumpTo}
+                      onTargetChange={onTargetChange}
+                      onExpandedChange={onExpandedChange}
+                      destinationLabel={destination?.label ?? null}
+                      inRadiusCount={inRadiusCount}
+                      radius={radius}
+                      onRadiusChange={setRadius}
                     />
-                  </div>
+                  </>
                 )}
               </div>
-            )}
+
+              {!selected && (
+                <>
+                  {reporting && (
+                    <div className="pointer-events-auto order-last w-full sm:max-w-md">
+                      <ReportSpotForm
+                        center={
+                          bounds
+                            ? {
+                                lat: (bounds.minLat + bounds.maxLat) / 2,
+                                lng: (bounds.minLng + bounds.maxLng) / 2,
+                              }
+                            : null
+                        }
+                        signedIn={user !== null}
+                        onClose={() => setReporting(false)}
+                        /*
+                            Nach der Meldung den Ausschnitt neu holen, damit der
+                            eigene Platz sofort auf der Karte steht. Ohne das wäre
+                            die Rückmeldung „Danke" eine Behauptung, die die Karte
+                            daneben nicht bestätigt.
+                          */
+                        onReported={() =>
+                          setBounds((current) => (current ? { ...current } : current))
+                        }
+                      />
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
             {/*
               Wenn der Ausschnitt mehr Parkplätze enthält, als geladen werden,
               muss das dastehen. Eine Karte, die stillschweigend die Hälfte

@@ -10,54 +10,68 @@
 
 :root,
 :root[data-theme="light"] {
-  --background: #f6f5ff;
-  --foreground: #1a1840;
+  --background: #f4f6f9;
+  --foreground: #1f1f1f;
   /*
-   * Farbwelt (2026-11-01, nach dem Vorbild jarlsaufgaben.nfhub.de): Blau wird
-   * Violett, Grau bekommt einen Stich ins Indigo. **Die Paletten von Tailwind
-   * werden hier überschrieben**, nicht jede Komponente einzeln: Alle
-   * `blue-*`- und `neutral-*`-Klassen der App ziehen so mit, ohne dass ein
-   * Test oder ein Kontrastwert aus den Augen gerät (Kontrast ist in
-   * `e2e/zugaenglichkeit.spec.ts` festgehalten).
+   * **Farbwelt seit 2026-12-09 (9.38): klares Blau und neutrales Grau, nach
+   * Google Maps und den Apple-Systemapps** (Wunsch: „Farbschema moderner,
+   * eher wie Google Maps oder Apple“). Bis dahin Violett mit Indigo-Grau nach
+   * dem Vorbild jarlsaufgaben.nfhub.de (2026-11-01).
+   *
+   * **Die Paletten von Tailwind werden hier überschrieben**, nicht jede
+   * Komponente einzeln: Alle `blue-*`- und `neutral-*`-Klassen der App ziehen
+   * so mit, ohne dass ein Test oder ein Kontrastwert aus den Augen gerät
+   * (Kontrast ist in `e2e/zugaenglichkeit.spec.ts` festgehalten).
+   *
+   * Nachgerechnet: Weiß auf `blue-700` (#0b57d0) 6,4 : 1, `neutral-500`
+   * (#5f6368) auf Weiß 6,0 : 1 – beides über den 4,5 : 1 aus 9.7.
    */
-  --color-blue-950: #1d1560;
-  --color-blue-900: #2a1f86;
-  --color-blue-800: #4b36c9;
-  --color-blue-700: #5b45e0;
-  --color-blue-600: #6d57f2;
-  --color-blue-300: #a99cff;
-  --color-blue-200: #cdc5ff;
-  --color-blue-100: #e6e1ff;
-  --color-blue-50: #f1eeff;
-  --color-neutral-950: #0e0c2e;
-  --color-neutral-900: #1a1848;
-  --color-neutral-800: #2e2b66;
-  --color-neutral-700: #403d80;
-  --color-neutral-600: #55527f;
-  --color-neutral-500: #6b6892;
-  --color-neutral-400: #9a97c4;
-  --color-neutral-300: #cbc9e6;
-  --color-neutral-200: #e0def3;
-  --color-neutral-100: #eeedfa;
-  --color-neutral-50: #f7f6fe;
+  --color-blue-950: #041e49;
+  --color-blue-900: #062e6f;
+  --color-blue-800: #0842a0;
+  --color-blue-700: #0b57d0;
+  --color-blue-600: #1a73e8;
+  --color-blue-400: #669df6;
+  --color-blue-300: #7cacf8;
+  --color-blue-200: #a8c7fa;
+  --color-blue-100: #d3e3fd;
+  --color-blue-50: #ecf3fe;
+  --color-neutral-950: #131314;
+  --color-neutral-900: #1f1f1f;
+  --color-neutral-800: #2d2f31;
+  --color-neutral-700: #3c4043;
+  --color-neutral-600: #4d5156;
+  --color-neutral-500: #5f6368;
+  --color-neutral-400: #9aa0a6;
+  --color-neutral-300: #dadce0;
+  --color-neutral-200: #e8eaed;
+  --color-neutral-100: #f1f3f4;
+  --color-neutral-50: #f8f9fa;
 }
 
+/*
+ * Dunkel wie Google Maps und iOS: fast schwarz, Flächen in abgestuftem Grau,
+ * kein Farbstich. Die Grauwerte für Schrift sind wie bisher **gedreht** (600
+ * und abwärts werden heller), damit `text-neutral-600` ohne `dark:` lesbar
+ * bleibt. `blue-800` und `blue-300` werden helles Blau, weil sie als
+ * Schriftfarbe benutzt werden – **weiße Schrift gehört nie auf `blue-800`**.
+ */
 :root[data-theme="dark"] {
-  --background: #09081f;
-  --foreground: #ecebff;
-  --color-blue-800: #8d7bff;
-  --color-blue-300: #b9afff;
-  --color-neutral-950: #0a0928;
-  --color-neutral-900: #16144a;
-  --color-neutral-800: #2c2a6a;
-  --color-neutral-700: #403d86;
-  --color-neutral-600: #8d8ac4;
-  --color-neutral-500: #a5a3d6;
-  --color-neutral-400: #b8b6e2;
-  --color-neutral-300: #d3d2f0;
-  --color-neutral-200: #e4e3f8;
-  --color-neutral-100: #f0effc;
-  --color-neutral-50: #f8f8ff;
+  --background: #131314;
+  --foreground: #e3e3e3;
+  --color-blue-800: #a8c7fa;
+  --color-blue-300: #a8c7fa;
+  --color-neutral-950: #131314;
+  --color-neutral-900: #1e1f20;
+  --color-neutral-800: #2d2f31;
+  --color-neutral-700: #3c4043;
+  --color-neutral-600: #9aa0a6;
+  --color-neutral-500: #b1b5b9;
+  --color-neutral-400: #c4c7c5;
+  --color-neutral-300: #dadce0;
+  --color-neutral-200: #e3e3e3;
+  --color-neutral-100: #f1f3f4;
+  --color-neutral-50: #f8f9fa;
 }
 
 @theme inline {
@@ -74,17 +88,13 @@
 }
 
 body {
-  background: var(--background);
   /*
-   * Der Hintergrund trägt die Farbwelt: ein violetter Schein oben links, ein
-   * türkiser unten rechts, dazwischen Ruhe. Nur Verläufe, keine Bilder – das
-   * kostet keinen Abruf.
+   * Ein ruhiger, flacher Grund wie in Google Maps und den Systemapps (9.38).
+   * Die farbigen Scheine von 9.37 sind raus: Auf weißen Flächen mit Schatten
+   * wirkte der Verlauf unruhig, und „modern“ heißt in beiden Vorbildern
+   * zurückhaltend.
    */
-  background-image:
-    radial-gradient(1100px 700px at -10% -10%, rgba(109, 87, 242, 0.22), transparent 65%),
-    radial-gradient(800px 600px at 110% 0%, rgba(160, 120, 255, 0.12), transparent 60%),
-    radial-gradient(1000px 800px at 110% 110%, rgba(20, 160, 180, 0.16), transparent 65%);
-  background-attachment: fixed;
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   /* Apple setzt Text etwas enger; bei Geist sieht das genauso ruhig aus. */
@@ -102,9 +112,9 @@ body {
   overflow-x: hidden;
 }
 
-/* Markierter Text in der Farbe der App statt im Systemblau. */
+/* Markierter Text im Blau der App. */
 ::selection {
-  background: rgba(109, 87, 242, 0.28);
+  background: rgba(26, 115, 232, 0.25);
 }
 
 /*
@@ -114,11 +124,11 @@ body {
  */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(85, 82, 127, 0.35) transparent;
+  scrollbar-color: rgba(95, 99, 104, 0.35) transparent;
 }
 
 :root[data-theme="dark"] * {
-  scrollbar-color: rgba(184, 182, 226, 0.25) transparent;
+  scrollbar-color: rgba(196, 199, 197, 0.25) transparent;
 }
 
 /*
@@ -200,16 +210,16 @@ body {
   border-radius: 50%;
   /*
    * Ein leichter Verlauf von oben nach unten gibt dem Kreis Tiefe wie den
-   * Bündeln in Apple Karten. Beide Enden tragen weiße Schrift mit mehr als
-   * 4,5 : 1 (#6d57f2 4,9 : 1, #4b36c9 7,9 : 1) – die Messung aus 9.7 gilt
-   * weiter. Der weiße Rand ersetzt den hellen Hof: Er trennt zwei Bündel
-   * schärfer und steht auf jedem Kartenuntergrund.
+   * Bündeln in Google und Apple Karten. Beide Enden tragen weiße Schrift mit
+   * mehr als 4,5 : 1 (#1967d2 5,4 : 1, #0b57d0 6,4 : 1) – die Messung aus 9.7
+   * gilt weiter. Der weiße Rand trennt zwei Bündel scharf und steht auf jedem
+   * Kartenuntergrund. Seit 9.38 Blau statt Violett.
    */
-  background: linear-gradient(180deg, #6d57f2 0%, #4b36c9 100%);
+  background: linear-gradient(180deg, #1967d2 0%, #0b57d0 100%);
   border: 2px solid #fff;
   box-shadow:
-    0 0 0 3px rgba(91, 69, 224, 0.25),
-    0 4px 10px rgba(20, 12, 70, 0.35);
+    0 0 0 3px rgba(11, 87, 208, 0.22),
+    0 2px 6px rgba(60, 64, 67, 0.35);
   color: #fff;
   font-weight: 650;
   font-size: 14px;
@@ -232,24 +242,24 @@ body {
 
 .leaflet-container .leaflet-control-attribution {
   font-size: 11px;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   /* Als kleine Pille in der Ecke statt als kantiger Streifen. */
   border-top-left-radius: 10px;
   padding: 2px 8px;
 }
 
-/* Verweise im App-Violett statt im Leaflet-Türkis (6,2 : 1 auf Weiß). */
+/* Verweise im Blau der App statt im Leaflet-Türkis (6,4 : 1 auf Weiß). */
 .leaflet-container .leaflet-control-attribution a {
-  color: #5b45e0;
+  color: #0b57d0;
 }
 
 :root[data-theme="dark"] .leaflet-container .leaflet-control-attribution {
-  background: rgba(14, 12, 46, 0.9);
+  background: rgba(30, 31, 32, 0.92);
   color: #d4d4d4;
 }
 
 :root[data-theme="dark"] .leaflet-container .leaflet-control-attribution a {
-  color: #93c5fd;
+  color: #a8c7fa;
 }
 
 @media (prefers-reduced-motion: reduce) {

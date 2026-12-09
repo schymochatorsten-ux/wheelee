@@ -69,8 +69,8 @@ export const viewport: Viewport = {
   // Die Grundfarben aus `globals.css` (2026-12-09), damit die Leiste des
   // Browsers nahtlos in die Seite übergeht statt als weißer/schwarzer Streifen.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f5ff" },
-    { media: "(prefers-color-scheme: dark)", color: "#09081f" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f6f9" },
+    { media: "(prefers-color-scheme: dark)", color: "#131314" },
   ],
 };
 

@@ -252,7 +252,9 @@ export function NearestBar({
       // (9.35, Wunsch vom 2026-11-11) – sie beantwortet die Frage, deretwegen
       // jemand die App öffnet. Suche und Zahnrad rücken darunter; auf dem
       // Rechner bleibt die Reihenfolge wie gehabt.
-      className={`${PANEL} max-h-[46vh] w-full overflow-y-auto p-2 max-sm:order-first sm:ml-auto sm:w-auto sm:max-w-md sm:min-w-80`}
+      // Seit 9.38 ohne eigenes `sm:ml-auto`: Den rechten Rand hält die Gruppe
+      // in `MapSection`, in der „Parkplatz melden“ links davor steht.
+      className={`${PANEL} max-h-[46vh] w-full overflow-y-auto p-2.5 max-sm:order-first sm:w-auto sm:max-w-md sm:min-w-80`}
     >
       <div className="flex items-start gap-1">
         {/*
@@ -308,7 +310,7 @@ export function NearestBar({
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${primaryButton} flex-1 text-center text-sm`}
+            className={`${primaryButton} flex-1 px-3! text-center text-sm leading-tight`}
           >
             {mapsNavigateLabel(mapsTarget)}
           </a>
@@ -316,7 +318,7 @@ export function NearestBar({
         <button
           type="button"
           onClick={() => onShowDetails(target)}
-          className="min-h-11 shrink-0 rounded-xl px-2.5 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:text-neutral-300 dark:hover:bg-neutral-800"
+          className="press min-h-11 shrink-0 rounded-full px-3.5 text-sm font-medium text-blue-800 ring-1 ring-neutral-300 transition-colors ring-inset hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:ring-neutral-700 dark:hover:bg-white/5"
         >
           {t("nearest.details")}
         </button>

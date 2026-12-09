@@ -438,7 +438,7 @@ export function DestinationSearch({
 
   if (destination && !open) {
     return (
-      <div className={`${PANEL} flex items-center gap-1 self-start p-1 pl-2.5`}>
+      <div className={`${PANEL} flex items-center gap-1 self-start rounded-full! p-1 pl-4`}>
         <span className="min-w-0 flex-1 truncate text-xs">
           <span className="text-neutral-500">{t("search.destination")} </span>
           <span className="font-medium">{destination.label}</span>
@@ -475,7 +475,10 @@ export function DestinationSearch({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`${PANEL} flex min-h-11 w-auto max-w-full items-center gap-2 self-start px-3 text-left text-xs font-medium text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-neutral-100`}
+        // Auf dem Rechner seit 9.38 das breite Suchfeld oben links wie in
+        // Google Maps; auf dem Telefon bleibt es die kleine Pille (9.30),
+        // damit Entfernung und Standortknopf daneben passen.
+        className={`${PANEL} press flex min-h-11 w-auto max-w-full items-center gap-2 self-start rounded-full! px-4 text-left text-xs font-medium text-neutral-600 transition-colors hover:text-neutral-900 sm:min-h-12 sm:w-[22rem] sm:px-5 sm:text-[15px] sm:font-normal dark:text-neutral-300 dark:hover:text-neutral-100`}
       >
         <SearchIcon />
         {t("search.where")}
@@ -485,8 +488,10 @@ export function DestinationSearch({
 
   return (
     // `w-full`: Geöffnet gehört der Suche die ganze Zeile – die Knöpfe
-    // rechts daneben rutschen dadurch nach unten (9.30, so gewünscht).
-    <div className={`${PANEL} w-full p-2.5`}>
+    // rechts daneben rutschen dadurch nach unten (9.30, so gewünscht). Auf dem
+    // Rechner seit 9.38 eine feste Breite wie das Suchfeld in Google Maps; dort
+    // ist rechts genug Platz für den Rest.
+    <div className={`${PANEL} w-full p-2.5 sm:w-[28rem] sm:rounded-3xl`}>
       <div className="flex items-center gap-2">
         <span aria-hidden="true" className="pl-1 text-neutral-400">
           <SearchIcon />
