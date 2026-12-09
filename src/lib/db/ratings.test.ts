@@ -6,9 +6,11 @@ import { closeDb, db } from "./sqlite";
 import { createAccount } from "./accounts";
 import {
   castVote,
+  mostReportedSpots,
   ownRatings,
   ownVote,
   ratingSummary,
+  ratingTotals,
   reportedSpots,
   spotsReportedGone,
   withdrawVote,
@@ -267,6 +269,55 @@ describe("reportedSpots (11.6)", () => {
     expect(reportedSpots(2, JETZT).map((e) => e.spotId)).toEqual(
       spotsReportedGone(2).map((e) => e.spotId),
     );
+  });
+});
+
+describe("Übersicht für die Verwaltung (8.17)", () => {
+  const JETZT = new Date("2026-10-23T12:00:00.000Z");
+
+  function stimme(spot: string, account: string, vote: "exists" | "gone"): void {
+    db()
+      .prepare("INSERT INTO rating (spot_id, account_id, vote, created_at) VALUES (?, ?, ?, ?)")
+      .run(spot, account, vote, "2026-10-01T12:00:00.000Z");
+  }
+
+  it("zählt auf einer leeren Tabelle null, nicht NULL", () => {
+    expect(ratingTotals()).toEqual({ votes: 0, exists: 0, gone: 0, spots: 0, accounts: 0 });
+  });
+
+  it("zählt Stimmen, Richtungen, Plätze und Konten", () => {
+    const [a, b] = ["a", "b"].map((n) => konto(`${n}@example.de`));
+    stimme("p1", a, "gone");
+    stimme("p1", b, "exists");
+    stimme("p2", a, "gone");
+
+    expect(ratingTotals()).toEqual({ votes: 3, exists: 1, gone: 2, spots: 2, accounts: 2 });
+  });
+
+  it("sortiert nach Überhang und nimmt auch Plätze mit einer einzigen Meldung", () => {
+    /*
+     * „streit" hat die meisten Meldungen, aber genauso viele Bestätigungen –
+     * Überhang null. Er gehört hinter „einmal", obwohl dort nur eine Stimme
+     * steht: Über das Ausblenden entscheidet der Überhang, nicht die Zahl.
+     */
+    const k = ["a", "b", "c", "d", "e"].map((n) => konto(`${n}@example.de`));
+    stimme("zweimal", k[0], "gone");
+    stimme("zweimal", k[1], "gone");
+    stimme("einmal", k[0], "gone");
+    stimme("streit", k[0], "gone");
+    stimme("streit", k[1], "gone");
+    stimme("streit", k[2], "gone");
+    stimme("streit", k[3], "exists");
+    stimme("streit", k[4], "exists");
+    stimme("streit", konto("f@example.de"), "exists");
+    stimme("nur-bestaetigt", k[0], "exists");
+
+    expect(mostReportedSpots(10, JETZT).map((e) => e.spotId)).toEqual([
+      "zweimal",
+      "einmal",
+      "streit",
+    ]);
+    expect(mostReportedSpots(1, JETZT)).toHaveLength(1);
   });
 });
 

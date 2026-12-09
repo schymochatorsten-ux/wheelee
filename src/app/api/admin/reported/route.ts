@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server";
-import { ratingSummary, reportedSpots } from "@/lib/db/ratings";
+import {
+  mostReportedSpots,
+  ratingSummary,
+  ratingTotals,
+  reportedSpots,
+  type ReportedSpot,
+} from "@/lib/db/ratings";
 import { roundWeight, type ReportReason } from "@/lib/ratings/trust";
 import { spotByIdAny } from "@/lib/parking/spots";
 import { userFromRequest } from "@/lib/auth/session";
@@ -105,46 +111,59 @@ async function getHandler(request: Request) {
 
   const policy = spotPolicy();
 
-  const spots: ReportedSpotView[] = reportedSpots(minimum).map((entry) => {
-    const { spotId, goneCount } = entry;
-    const summary = ratingSummary(spotId);
-    // Ausdrücklich die Suche, die Ausgeblendete findet: Sonst stünde genau bei
-    // den Plätzen, die die Automatik weggenommen hat, „nicht im Bestand" – und
-    // das heißt hier etwas anderes (siehe unten).
-    const spot = spotByIdAny(spotId);
-    const decision = spotDecision(spotId);
-
-    return {
-      spotId,
-      goneCount,
-      existsCount: entry.existsCount,
-      goneWeight: roundWeight(entry.goneWeight),
-      existsWeight: roundWeight(entry.existsWeight),
-      reasons: entry.reasons,
-      lastGoneAt: summary.lastGoneAt,
-      lastExistsAt: summary.lastExistsAt,
-      status: decision?.status ?? "sichtbar",
-      uncertain: spot ? isUncertain(spot) : true,
-      threshold: spot ? removalThreshold(spot, policy) : policy.schwelleSicher,
-      spot: spot
-        ? {
-            label: spot.label,
-            name: spotTitle(spot),
-            street: spot.street,
-            district: spot.district,
-            city: spot.city,
-            spotCount: spot.spotCount,
-          }
-        : null,
-    };
-  });
-
   return NextResponse.json(
-    { spots, minimum, policy },
+    {
+      spots: reportedSpots(minimum).map((entry) => toView(entry, policy)),
+      minimum,
+      policy,
+      /*
+       * Die Übersicht darunter (ToDo 8.17): alle Stimmen zusammengezählt und
+       * die zehn Plätze mit dem größten Überhang – **ohne** die Mindestzahl,
+       * damit auch ein einzeln gemeldeter Platz von Hand entschieden werden
+       * kann, bevor ihn jemand vergeblich ansteuert.
+       */
+      totals: ratingTotals(),
+      top: mostReportedSpots(10).map((entry) => toView(entry, policy)),
+    },
     // Nicht zwischenspeichern: Die Liste ändert sich mit jeder Bewertung, und
     // sie ist nur für ein Konto bestimmt.
     { headers: { "Cache-Control": "no-store" } },
   );
+}
+
+/** Ein Eintrag der Prüfliste, wie die Oberfläche ihn braucht. */
+function toView(entry: ReportedSpot, policy: ReturnType<typeof spotPolicy>): ReportedSpotView {
+  const { spotId, goneCount } = entry;
+  const summary = ratingSummary(spotId);
+  // Ausdrücklich die Suche, die Ausgeblendete findet: Sonst stünde genau bei
+  // den Plätzen, die die Automatik weggenommen hat, „nicht im Bestand" – und
+  // das heißt hier etwas anderes (siehe unten).
+  const spot = spotByIdAny(spotId);
+  const decision = spotDecision(spotId);
+
+  return {
+    spotId,
+    goneCount,
+    existsCount: entry.existsCount,
+    goneWeight: roundWeight(entry.goneWeight),
+    existsWeight: roundWeight(entry.existsWeight),
+    reasons: entry.reasons,
+    lastGoneAt: summary.lastGoneAt,
+    lastExistsAt: summary.lastExistsAt,
+    status: decision?.status ?? "sichtbar",
+    uncertain: spot ? isUncertain(spot) : true,
+    threshold: spot ? removalThreshold(spot, policy) : policy.schwelleSicher,
+    spot: spot
+      ? {
+          label: spot.label,
+          name: spotTitle(spot),
+          street: spot.street,
+          district: spot.district,
+          city: spot.city,
+          spotCount: spot.spotCount,
+        }
+      : null,
+  };
 }
 
 /**

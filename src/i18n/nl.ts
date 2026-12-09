@@ -494,6 +494,12 @@ export const nl: Messages = {
   "reported.lastReported": "Laatst gemeld",
   "reported.lastConfirmed": "Laatst bevestigd",
   "reported.showOnMap": "Parkeerplaats op de kaart",
+  "reported.topTitle": "Alle beoordelingen en de 10 vaakst gemelde",
+  "reported.topIntro":
+    "Zonder minimum, gesorteerd op overschot (meldingen min bevestigingen). Elke plek kan hier met de hand worden verborgen of teruggehaald.",
+  "reported.totals":
+    "{votes} stemmen over {spots} parkeerplaatsen van {accounts} accounts: {exists}× bevestigd, {gone}× gemeld als opgeheven.",
+  "reported.topNone": "Nog geen parkeerplaats is gemeld als opgeheven.",
   "reported.confirmedGone": "Staat niet in de laatste import – de melding is dus bevestigd.",
 
   "feedback.status.neu": "Nieuw",

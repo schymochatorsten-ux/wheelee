@@ -492,6 +492,12 @@ export const en: Messages = {
   "reported.lastReported": "Last reported",
   "reported.lastConfirmed": "Last confirmed",
   "reported.showOnMap": "Parking space on the map",
+  "reported.topTitle": "All ratings and the 10 most reported",
+  "reported.topIntro":
+    "No minimum, sorted by margin (reports minus confirmations). Each spot can be hidden or restored by hand here.",
+  "reported.totals":
+    "{votes} votes on {spots} parking spaces from {accounts} accounts: {exists}× confirmed, {gone}× reported as removed.",
+  "reported.topNone": "No parking space has been reported as removed yet.",
   "reported.confirmedGone": "Not included in the last import – the report has thus been confirmed.",
 
   "feedback.status.neu": "New",

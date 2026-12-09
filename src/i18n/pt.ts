@@ -498,6 +498,12 @@ export const pt: Messages = {
   "reported.lastReported": "Última comunicação",
   "reported.lastConfirmed": "Última confirmação",
   "reported.showOnMap": "Lugar de estacionamento no mapa",
+  "reported.topTitle": "Avaliações no total e os 10 mais comunicados",
+  "reported.topIntro":
+    "Sem mínimo, ordenados por diferença (comunicações menos confirmações). Aqui pode ocultar ou repor cada lugar manualmente.",
+  "reported.totals":
+    "{votes} votos sobre {spots} lugares de {accounts} contas: {exists}× confirmado, {gone}× comunicado como suprimido.",
+  "reported.topNone": "Ainda nenhum lugar foi comunicado como suprimido.",
   "reported.confirmedGone":
     "Não consta da última importação – a comunicação ficou assim confirmada.",
 

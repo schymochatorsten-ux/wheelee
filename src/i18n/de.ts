@@ -487,6 +487,13 @@ export const de = {
   "reported.lastReported": "Zuletzt gemeldet",
   "reported.lastConfirmed": "Zuletzt bestätigt",
   "reported.showOnMap": "Parkplatz auf der Karte",
+  // Übersicht unter der Prüfliste (ToDo 8.17)
+  "reported.topTitle": "Bewertungen insgesamt und die 10 meistgemeldeten",
+  "reported.topIntro":
+    "Ohne Mindestzahl, sortiert nach Überhang (Meldungen minus Bestätigungen). Jeder Platz lässt sich hier von Hand ausblenden oder zurückholen.",
+  "reported.totals":
+    "{votes} Stimmen zu {spots} Parkplätzen von {accounts} Konten: {exists}× bestätigt, {gone}× als aufgehoben gemeldet.",
+  "reported.topNone": "Noch kein Parkplatz ist als aufgehoben gemeldet.",
   "reported.statusHidden": "ausgeblendet",
   "reported.statusKept": "von Hand behalten",
   "reported.uncertain": "unsicher – {count} Meldungen Überhang entfernen ihn",

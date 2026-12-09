@@ -37,10 +37,7 @@ describe("hiddenSpotSummary (ToDo 8.14)", () => {
    */
   it("nennt einen ausgeblendeten Platz mit Namen und Grund", () => {
     const spot = getAllSpots()[0];
-    hideSpot(
-      { spotId: spot.id, goneCount: 1, existsCount: 0, wasUnsicher: true },
-      "votes",
-    );
+    hideSpot({ spotId: spot.id, goneCount: 1, existsCount: 0, wasUnsicher: true }, "votes");
 
     expect(spotSummary(spot.id)).toBeNull();
     const hidden = hiddenSpotSummary(spot.id);

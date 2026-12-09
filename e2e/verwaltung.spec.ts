@@ -277,6 +277,63 @@ test.describe("Verwaltung", () => {
     await expect(page.getByText("Kein Konto passt zur Suche.")).toBeVisible();
   });
 
+  test("zählt alle Stimmen und zeigt die meistgemeldeten Plätze (ToDo 8.17)", async ({
+    page,
+    playwright,
+    baseURL,
+  }) => {
+    /*
+     * Zwei Meldungen auf einen frisch gemeldeten Platz – frisch, damit keine
+     * Stimme aus einem anderen Test den Überhang verschiebt (dieselbe Lehre wie
+     * in `meine-bewertungen.spec.ts`).
+     */
+    await adminAnlegen(page.request);
+    const gemeldet = await page.request.post("/api/spots/melden", {
+      data: { label: `Übersicht-Teststraße ${eindeutig()}`, lat: 50.9375, lng: 6.9603 },
+      headers: herkunft(),
+    });
+    expect(gemeldet.status()).toBe(201);
+    const spotId = ((await gemeldet.json()) as { spotId: string }).spotId;
+
+    const zweites = await playwright.request.newContext({ baseURL, extraHTTPHeaders: herkunft() });
+    expect(
+      (
+        await zweites.post("/api/auth/register", {
+          data: { email: `e2e-melder-${eindeutig()}@example.org`, password: PASSWORT },
+        })
+      ).status(),
+    ).toBe(200);
+    for (const konto of [page.request, zweites]) {
+      expect(
+        (await konto.post(`/api/spots/${spotId}/ratings`, { data: { vote: "gone" } })).status(),
+      ).toBe(200);
+    }
+    await zweites.dispose();
+
+    const antwort = await page.request.get("/api/admin/reported");
+    expect(antwort.status()).toBe(200);
+    const daten = (await antwort.json()) as {
+      totals: { votes: number; gone: number; spots: number; accounts: number };
+      top: { spotId: string; goneCount: number; existsCount: number }[];
+    };
+    expect(daten.totals.gone).toBeGreaterThanOrEqual(2);
+    expect(daten.totals.votes).toBeGreaterThanOrEqual(daten.totals.gone);
+
+    // Höchstens zehn, absteigend nach Überhang – und der eigene Platz steht
+    // drin, es sei denn, zehn andere liegen mindestens gleichauf.
+    const ueberhang = daten.top.map((e) => e.goneCount - e.existsCount);
+    expect(daten.top.length).toBeLessThanOrEqual(10);
+    expect([...ueberhang].sort((a, b) => b - a)).toEqual(ueberhang);
+    const eigener = daten.top.find((e) => e.spotId === spotId);
+    if (!eigener) expect(Math.min(...ueberhang)).toBeGreaterThanOrEqual(2);
+
+    await verwaltungOeffnen(page);
+    await expect(
+      page.getByRole("heading", { name: "Bewertungen insgesamt und die 10 meistgemeldeten" }),
+    ).toBeVisible();
+    await expect(page.getByText(/Stimmen zu \d+ Parkplätzen von \d+ Konten/)).toBeVisible();
+  });
+
   test("das eigene Konto lässt sich in der Verwaltung nicht löschen", async ({
     playwright,
     baseURL,

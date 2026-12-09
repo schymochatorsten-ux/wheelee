@@ -497,6 +497,12 @@ export const it: Messages = {
   "reported.lastReported": "Ultima segnalazione",
   "reported.lastConfirmed": "Ultima conferma",
   "reported.showOnMap": "Parcheggio sulla mappa",
+  "reported.topTitle": "Valutazioni in totale e i 10 più segnalati",
+  "reported.topIntro":
+    "Senza minimo, ordinati per scarto (segnalazioni meno conferme). Qui ogni posto si può nascondere o ripristinare a mano.",
+  "reported.totals":
+    "{votes} voti su {spots} parcheggi da {accounts} account: {exists}× confermato, {gone}× segnalato come non più esistente.",
+  "reported.topNone": "Nessun parcheggio è stato ancora segnalato come non più esistente.",
   "reported.confirmedGone":
     "Non incluso nell’ultima importazione – la segnalazione è quindi confermata.",
 

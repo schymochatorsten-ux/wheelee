@@ -1184,6 +1184,9 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
               drei Zeilen. Die Rückmeldungen wachsen unbegrenzt.
             */}
               <ReportedSpots onShowSpot={select} />
+              {/* Gesamtzahl der Stimmen und die zehn am stärksten gemeldeten
+                  Plätze, ohne Mindestzahl (ToDo 8.17). */}
+              <ReportedSpots onShowSpot={select} variant="top" />
               {/*
                 **Die gemeldeten Parkplätze direkt unter der Prüfliste**
                 (8.11). Beide handeln von denselben Stimmen, nur in die zwei

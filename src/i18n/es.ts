@@ -499,6 +499,12 @@ export const es: Messages = {
   "reported.lastReported": "Último aviso",
   "reported.lastConfirmed": "Última confirmación",
   "reported.showOnMap": "Plaza en el mapa",
+  "reported.topTitle": "Valoraciones en total y las 10 más notificadas",
+  "reported.topIntro":
+    "Sin mínimo, ordenadas por diferencia (avisos menos confirmaciones). Aquí se puede ocultar o recuperar cada plaza a mano.",
+  "reported.totals":
+    "{votes} votos sobre {spots} plazas de {accounts} cuentas: {exists}× confirmada, {gone}× notificada como inexistente.",
+  "reported.topNone": "Aún no se ha notificado ninguna plaza como inexistente.",
   "reported.confirmedGone": "No estaba en la última importación: el aviso queda así confirmado.",
 
   "feedback.status.neu": "Nuevo",

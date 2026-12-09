@@ -58,14 +58,31 @@ function formatWeight(value: number, locale: Locale): string {
   });
 }
 
+interface RatingTotals {
+  votes: number;
+  exists: number;
+  gone: number;
+  spots: number;
+  accounts: number;
+}
+
 interface ReportedSpotsProps {
   /** Einen gemeldeten Parkplatz auf der Karte zeigen. */
   onShowSpot: (spot: ParkingSpot) => void;
+  /**
+   * `top` ist die Übersicht unter der Prüfliste (ToDo 8.17): alle Stimmen
+   * zusammengezählt und die zehn Plätze mit dem größten Überhang, **ohne**
+   * Mindestzahl. Dieselben Einträge, dieselben Knöpfe – deshalb dieselbe
+   * Komponente und nicht eine zweite, die beim nächsten Ändern auseinanderläuft.
+   */
+  variant?: "threshold" | "top";
 }
 
-export function ReportedSpots({ onShowSpot }: ReportedSpotsProps) {
+export function ReportedSpots({ onShowSpot, variant = "threshold" }: ReportedSpotsProps) {
   const t = useT();
   const locale = useLocale();
+  const top = variant === "top";
+  const [totals, setTotals] = useState<RatingTotals | null>(null);
   const [spots, setSpots] = useState<ReportedSpotView[]>([]);
   const [minimum, setMinimum] = useState(2);
   const [loading, setLoading] = useState(true);
@@ -85,14 +102,19 @@ export function ReportedSpots({ onShowSpot }: ReportedSpotsProps) {
         setError(t("reported.loadFailed"));
         return;
       }
-      const data = (await response.json()) as { spots: ReportedSpotView[] };
-      setSpots(data.spots);
+      const data = (await response.json()) as {
+        spots: ReportedSpotView[];
+        top: ReportedSpotView[];
+        totals: RatingTotals;
+      };
+      setSpots(top ? data.top : data.spots);
+      setTotals(data.totals);
     } catch {
       setError(t("admin.noConnection"));
     } finally {
       setLoading(false);
     }
-  }, [minimum, t]);
+  }, [minimum, t, top]);
 
   useEffect(() => {
     void load();
@@ -141,35 +163,52 @@ export function ReportedSpots({ onShowSpot }: ReportedSpotsProps) {
 
   return (
     <SettingsSection
-      title={t("reported.title")}
+      title={top ? t("reported.topTitle") : t("reported.title")}
       /* „mindestens 1 Meldungen“ stand hier, bis es im Browser auffiel. Kein
          Test hätte das gefunden – geprüft wird der Zählerstand, nicht die
          Grammatik. */
-      description={t(minimum === 1 ? "reported.introOne" : "reported.introMany", {
-        count: minimum,
-      })}
+      description={
+        top
+          ? t("reported.topIntro")
+          : t(minimum === 1 ? "reported.introOne" : "reported.introMany", {
+              count: minimum,
+            })
+      }
     >
       <div className="space-y-3">
+        {top && totals && (
+          <p className="rounded-xl bg-neutral-100/70 p-3 text-sm dark:bg-neutral-800/40">
+            {t("reported.totals", {
+              votes: totals.votes,
+              spots: totals.spots,
+              accounts: totals.accounts,
+              exists: totals.exists,
+              gone: totals.gone,
+            })}
+          </p>
+        )}
         <div className="flex flex-wrap items-end gap-3">
-          <div>
-            <label htmlFor="gemeldet-ab" className="block text-sm font-medium">
-              {t("reported.minimum")}
-            </label>
-            <select
-              id="gemeldet-ab"
-              value={minimum}
-              onChange={(event) => setMinimum(Number(event.target.value))}
-              className="mt-1 min-h-11 rounded-xl bg-neutral-200/70 px-2 text-sm dark:bg-neutral-800/70"
-            >
-              {/* 1 ist bewusst wählbar: Um sich alles anzusehen, was gemeldet
+          {!top && (
+            <div>
+              <label htmlFor="gemeldet-ab" className="block text-sm font-medium">
+                {t("reported.minimum")}
+              </label>
+              <select
+                id="gemeldet-ab"
+                value={minimum}
+                onChange={(event) => setMinimum(Number(event.target.value))}
+                className="mt-1 min-h-11 rounded-xl bg-neutral-200/70 px-2 text-sm dark:bg-neutral-800/70"
+              >
+                {/* 1 ist bewusst wählbar: Um sich alles anzusehen, was gemeldet
                 wurde. Die Vorgabe bleibt 2, weil eine einzelne Meldung auch
                 ein Fehlgriff sein kann. */}
-              <option value={1}>{t("reported.minimumAll")}</option>
-              <option value={2}>2</option>
-              <option value={3}>3</option>
-              <option value={5}>5</option>
-            </select>
-          </div>
+                <option value={1}>{t("reported.minimumAll")}</option>
+                <option value={2}>2</option>
+                <option value={3}>3</option>
+                <option value={5}>5</option>
+              </select>
+            </div>
+          )}
           <button type="button" onClick={() => void load()} className={secondaryButton}>
             {t("admin.reload")}
           </button>
@@ -188,7 +227,7 @@ export function ReportedSpots({ onShowSpot }: ReportedSpotsProps) {
 
         {!loading && spots.length === 0 && !error && (
           <p className="rounded-xl bg-neutral-100/70 p-4 text-sm text-neutral-500 dark:bg-neutral-800/40">
-            {t("reported.none")}
+            {top ? t("reported.topNone") : t("reported.none")}
           </p>
         )}
 

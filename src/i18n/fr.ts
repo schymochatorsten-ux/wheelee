@@ -508,6 +508,12 @@ export const fr: Messages = {
   "reported.lastReported": "Dernier signalement",
   "reported.lastConfirmed": "Dernière confirmation",
   "reported.showOnMap": "Place sur la carte",
+  "reported.topTitle": "Évaluations au total et les 10 plus signalées",
+  "reported.topIntro":
+    "Sans minimum, triées par écart (signalements moins confirmations). Chaque place peut être masquée ou rétablie à la main ici.",
+  "reported.totals":
+    "{votes} votes sur {spots} places de {accounts} comptes : {exists}× confirmée, {gone}× signalée comme n’existant plus.",
+  "reported.topNone": "Aucune place n’a encore été signalée comme n’existant plus.",
   "reported.confirmedGone":
     "N'était plus incluse lors du dernier import – le signalement s'est donc confirmé.",
 

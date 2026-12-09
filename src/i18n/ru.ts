@@ -498,6 +498,12 @@ export const ru: Messages = {
   "reported.lastReported": "Последнее сообщение",
   "reported.lastConfirmed": "Последнее подтверждение",
   "reported.showOnMap": "Парковочное место на карте",
+  "reported.topTitle": "Все оценки и 10 самых частых жалоб",
+  "reported.topIntro":
+    "Без минимума, по перевесу (жалобы минус подтверждения). Здесь каждое место можно вручную скрыть или вернуть.",
+  "reported.totals":
+    "Голосов: {votes}, мест: {spots}, аккаунтов: {accounts} – {exists}× подтверждено, {gone}× отмечено как ликвидированное.",
+  "reported.topNone": "Пока ни одно место не отмечено как ликвидированное.",
   "reported.confirmedGone": "Нет в последнем импорте – сообщение тем самым подтверждено.",
 
   "feedback.status.neu": "Новое",

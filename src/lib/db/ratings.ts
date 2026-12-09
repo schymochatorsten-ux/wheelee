@@ -230,6 +230,65 @@ export function reportedSpots(minimum = 2, at: Date = new Date()): ReportedSpot[
   return result.sort((a, b) => b.goneCount - a.goneCount || a.spotId.localeCompare(b.spotId));
 }
 
+/**
+ * Die am stärksten als aufgehoben gemeldeten Plätze (ToDo 8.17).
+ *
+ * **Unabhängig von der Mindestzahl der Prüfliste** – sie beantwortet eine
+ * andere Frage: nicht „was hat die Schwelle erreicht?", sondern „wo sollte ich
+ * zuerst von Hand entscheiden?". Sortiert nach dem **Überhang** (Meldungen
+ * minus Bestätigungen), weil genau er über das Ausblenden entscheidet
+ * (`spot-moderation.ts`); bei Gleichstand nach der Zahl der Meldungen.
+ */
+export function mostReportedSpots(limit = 10, at: Date = new Date()): ReportedSpot[] {
+  const ueberhang = (entry: ReportedSpot) => entry.goneCount - entry.existsCount;
+  return reportedSpots(1, at)
+    .sort(
+      (a, b) =>
+        ueberhang(b) - ueberhang(a) ||
+        b.goneCount - a.goneCount ||
+        a.spotId.localeCompare(b.spotId),
+    )
+    .slice(0, limit);
+}
+
+/** Alle Stimmen zusammengezählt – für die Übersicht in der Verwaltung (8.17). */
+export interface RatingTotals {
+  votes: number;
+  exists: number;
+  gone: number;
+  /** Wie viele verschiedene Parkplätze überhaupt eine Stimme haben. */
+  spots: number;
+  /** Wie viele verschiedene Konten abgestimmt haben. */
+  accounts: number;
+}
+
+export function ratingTotals(): RatingTotals {
+  const row = db()
+    .prepare(
+      `SELECT COUNT(*) AS votes,
+              SUM(CASE WHEN vote = 'exists' THEN 1 ELSE 0 END) AS existsVotes,
+              SUM(CASE WHEN vote = 'gone' THEN 1 ELSE 0 END) AS goneVotes,
+              COUNT(DISTINCT spot_id) AS spots,
+              COUNT(DISTINCT account_id) AS accounts
+         FROM rating`,
+    )
+    .get() as {
+    votes: number;
+    existsVotes: number | null;
+    goneVotes: number | null;
+    spots: number;
+    accounts: number;
+  };
+  // SUM über eine leere Tabelle ist NULL, nicht 0.
+  return {
+    votes: Number(row.votes),
+    exists: Number(row.existsVotes ?? 0),
+    gone: Number(row.goneVotes ?? 0),
+    spots: Number(row.spots),
+    accounts: Number(row.accounts),
+  };
+}
+
 export function spotsReportedGone(minimum = 2): { spotId: string; goneCount: number }[] {
   const rows = db()
     .prepare(

@@ -496,6 +496,12 @@ export const pl: Messages = {
   "reported.lastReported": "Ostatnie zgłoszenie",
   "reported.lastConfirmed": "Ostatnie potwierdzenie",
   "reported.showOnMap": "Miejsce parkingowe na mapie",
+  "reported.topTitle": "Oceny łącznie i 10 najczęściej zgłaszanych",
+  "reported.topIntro":
+    "Bez minimum, posortowane według przewagi (zgłoszenia minus potwierdzenia). Każde miejsce można tu ręcznie ukryć lub przywrócić.",
+  "reported.totals":
+    "Głosy: {votes}, miejsca: {spots}, konta: {accounts} – {exists}× potwierdzone, {gone}× zgłoszone jako zlikwidowane.",
+  "reported.topNone": "Żadne miejsce nie zostało jeszcze zgłoszone jako zlikwidowane.",
   "reported.confirmedGone": "Nie ma w ostatnim imporcie – zgłoszenie zostało więc potwierdzone.",
 
   "feedback.status.neu": "Nowe",
