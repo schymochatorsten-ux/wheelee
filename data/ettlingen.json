@@ -9,7 +9,7 @@
   },
   "source": "Behindertenparkplätze TechnologieRegion Karlsruhe – Stadt Karlsruhe / TechnologieRegion Karlsruhe (Creative Commons Namensnennung 4.0 (CC BY 4.0))",
   "license": "Creative Commons Namensnennung 4.0 (CC BY 4.0)",
-  "generatedAt": "2026-10-10",
+  "generatedAt": "2026-12-09",
   "spots": [
     {
       "id": "ettlingen-5edce1a04c",
@@ -246,8 +246,8 @@
       "timeRestriction": null,
       "district": "Bruchhausen",
       "spotCount": 1,
-      "lat": 48.924712845308655,
-      "lng": 8.366227698166504,
+      "lat": 48.92471284530873,
+      "lng": 8.366227698166503,
       "geoAccuracy": "house",
       "source": "Behindertenparkplätze TechnologieRegion Karlsruhe (Creative Commons Namensnennung 4.0 (CC BY 4.0))"
     },

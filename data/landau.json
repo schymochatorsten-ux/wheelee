@@ -9,7 +9,7 @@
   },
   "source": "Behindertenparkplätze TechnologieRegion Karlsruhe – Stadt Karlsruhe / TechnologieRegion Karlsruhe (Creative Commons Namensnennung 4.0 (CC BY 4.0))",
   "license": "Creative Commons Namensnennung 4.0 (CC BY 4.0)",
-  "generatedAt": "2026-10-10",
+  "generatedAt": "2026-12-09",
   "spots": [
     {
       "id": "landau-05719e4ea2",
@@ -861,8 +861,8 @@
       "timeRestriction": null,
       "district": "6, Ost",
       "spotCount": 1,
-      "lat": 49.196607457398905,
-      "lng": 8.12564015478435,
+      "lat": 49.196607457399004,
+      "lng": 8.125640154784348,
       "geoAccuracy": "house",
       "source": "Behindertenparkplätze TechnologieRegion Karlsruhe (Creative Commons Namensnennung 4.0 (CC BY 4.0))"
     },

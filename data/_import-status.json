@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:15:44.662Z",
+  "updatedAt": "2026-12-09T05:30:58.078Z",
   "records": [
     {
       "rank": 1,
@@ -190,7 +190,7 @@
       "status": "fertig",
       "locations": 480,
       "spaces": 679,
-      "attemptedAt": "2026-12-07T05:05:34.921Z",
+      "attemptedAt": "2026-12-09T05:30:51.111Z",
       "message": null
     },
     {
@@ -3054,7 +3054,7 @@
       "status": "fertig",
       "locations": 35,
       "spaces": 47,
-      "attemptedAt": "2026-10-10T15:19:17.214Z",
+      "attemptedAt": "2026-12-09T05:30:57.948Z",
       "message": null
     },
     {
@@ -3278,7 +3278,7 @@
       "status": "fertig",
       "locations": 89,
       "spaces": 143,
-      "attemptedAt": "2026-10-10T15:19:17.208Z",
+      "attemptedAt": "2026-12-09T05:30:57.783Z",
       "message": null
     },
     {
@@ -3374,7 +3374,7 @@
       "status": "fertig",
       "locations": 36,
       "spaces": 57,
-      "attemptedAt": "2026-10-10T15:19:17.185Z",
+      "attemptedAt": "2026-12-09T05:30:57.462Z",
       "message": null
     },
     {
@@ -4670,7 +4670,7 @@
       "status": "fertig",
       "locations": 27,
       "spaces": 54,
-      "attemptedAt": "2026-10-10T15:19:17.193Z",
+      "attemptedAt": "2026-12-09T05:30:57.568Z",
       "message": null
     },
     {
@@ -6238,7 +6238,7 @@
       "status": "fertig",
       "locations": 16,
       "spaces": 27,
-      "attemptedAt": "2026-10-10T15:19:17.224Z",
+      "attemptedAt": "2026-12-09T05:30:58.078Z",
       "message": null
     },
     {
@@ -6526,7 +6526,7 @@
       "status": "fertig",
       "locations": 5,
       "spaces": 8,
-      "attemptedAt": "2026-10-10T15:19:17.199Z",
+      "attemptedAt": "2026-12-09T05:30:57.676Z",
       "message": null
     },
     {
@@ -8222,7 +8222,7 @@
       "status": "fertig",
       "locations": 32,
       "spaces": 49,
-      "attemptedAt": "2026-10-10T15:19:17.221Z",
+      "attemptedAt": "2026-12-09T05:30:58.038Z",
       "message": null
     },
     {
@@ -9678,7 +9678,7 @@
       "status": "fertig",
       "locations": 3,
       "spaces": 6,
-      "attemptedAt": "2026-10-10T15:19:17.217Z",
+      "attemptedAt": "2026-12-09T05:30:57.989Z",
       "message": null
     },
     {
@@ -9918,7 +9918,7 @@
       "status": "fertig",
       "locations": 6,
       "spaces": 14,
-      "attemptedAt": "2026-10-10T15:19:17.205Z",
+      "attemptedAt": "2026-12-09T05:30:57.737Z",
       "message": null
     },
     {
@@ -10254,7 +10254,7 @@
       "status": "fertig",
       "locations": 17,
       "spaces": 100,
-      "attemptedAt": "2026-10-10T15:19:17.211Z",
+      "attemptedAt": "2026-12-09T05:30:57.870Z",
       "message": null
     },
     {
