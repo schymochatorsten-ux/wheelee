@@ -298,6 +298,12 @@ export const ru: Messages = {
   "myRatings.date": "от {date}",
   "myRatings.notInStock": "Больше нет в данных",
   "myRatings.notInStockNote": "Нет в последнем импорте. Свой голос всё равно можно отозвать.",
+  "myRatings.hidden": "Сейчас скрыто",
+  "myRatings.hiddenNoteOwn":
+    "Отмечено как больше не существующее, в том числе с этого аккаунта. Ничего не удалено: если отозвать голос, место может появиться снова.",
+  "myRatings.hiddenNoteOthers":
+    "Другие пользователи отметили его как больше не существующее. Ничего не удалено; место может появиться снова.",
+  "myRatings.hiddenNoteAdmin": "Скрыто администрацией. Свой голос всё равно можно отозвать.",
   "myRatings.showOnMap": "Показать на карте",
   "myRatings.withdraw": "Отозвать",
   "myRatings.withdrawLabel": "Отозвать голос за {name}",

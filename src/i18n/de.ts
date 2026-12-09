@@ -281,6 +281,14 @@ export const de = {
   "myRatings.notInStock": "Nicht mehr im Bestand",
   "myRatings.notInStockNote":
     "Beim letzten Import nicht mehr enthalten. Du kannst deine Stimme trotzdem zurückziehen.",
+  // Ausgeblendet ist nicht verschwunden (ToDo 8.14).
+  "myRatings.hidden": "Derzeit ausgeblendet",
+  "myRatings.hiddenNoteOwn":
+    "Als nicht mehr vorhanden gemeldet, auch von dir. Gelöscht ist nichts: Ziehst du deine Stimme zurück, kann der Platz wieder erscheinen.",
+  "myRatings.hiddenNoteOthers":
+    "Andere haben ihn als nicht mehr vorhanden gemeldet. Gelöscht ist nichts, der Platz kann wieder erscheinen.",
+  "myRatings.hiddenNoteAdmin":
+    "Von der Verwaltung ausgeblendet. Deine Stimme kannst du trotzdem zurückziehen.",
   "myRatings.showOnMap": "Auf der Karte zeigen",
   "myRatings.withdraw": "Zurückziehen",
   "myRatings.withdrawLabel": "Stimme zu {name} zurückziehen",

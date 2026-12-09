@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { ownRatings } from "@/lib/db/ratings";
-import { spotSummary } from "@/lib/parking/spot-summary";
+import { hiddenSpotSummary, spotSummary } from "@/lib/parking/spot-summary";
 import { userFromRequest } from "@/lib/auth/session";
 import { withLogging } from "@/lib/log";
 import { t } from "@/i18n";
@@ -16,6 +16,10 @@ import { t } from "@/i18n";
  *
  * Parkplätze, die der Bestand nicht mehr kennt, bleiben mit `spot: null` in der
  * Liste: Die Stimme gibt es, und sie soll sich zurückziehen lassen.
+ *
+ * **`hidden` trennt die zwei Gründe für `spot: null`** (ToDo 8.14): gesetzt,
+ * wenn der Platz nur ausgeblendet ist – mit Name und wer entschieden hat –,
+ * `null`, wenn ihn der letzte Import nicht mehr enthielt.
  */
 async function getHandler(request: Request) {
   const user = userFromRequest(request);
@@ -23,10 +27,10 @@ async function getHandler(request: Request) {
     return NextResponse.json({ error: t("api.notSignedIn") }, { status: 401 });
   }
 
-  const ratings = ownRatings(user.id).map((rating) => ({
-    ...rating,
-    spot: spotSummary(rating.spotId),
-  }));
+  const ratings = ownRatings(user.id).map((rating) => {
+    const spot = spotSummary(rating.spotId);
+    return { ...rating, spot, hidden: spot ? null : hiddenSpotSummary(rating.spotId) };
+  });
 
   return NextResponse.json({ ratings }, { headers: { "Cache-Control": "no-store" } });
 }

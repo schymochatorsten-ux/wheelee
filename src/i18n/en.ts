@@ -295,6 +295,12 @@ export const en: Messages = {
   "myRatings.date": "on {date}",
   "myRatings.notInStock": "No longer in the data",
   "myRatings.notInStockNote": "Not included in the last import. You can still withdraw your vote.",
+  "myRatings.hidden": "Currently hidden",
+  "myRatings.hiddenNoteOwn":
+    "Reported as no longer existing, including by you. Nothing has been deleted: if you withdraw your vote, the spot can reappear.",
+  "myRatings.hiddenNoteOthers":
+    "Others reported it as no longer existing. Nothing has been deleted; the spot can reappear.",
+  "myRatings.hiddenNoteAdmin": "Hidden by the administrators. You can still withdraw your vote.",
   "myRatings.showOnMap": "Show on map",
   "myRatings.withdraw": "Withdraw",
   "myRatings.withdrawLabel": "Withdraw vote for {name}",

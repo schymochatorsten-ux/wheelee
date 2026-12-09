@@ -23,6 +23,20 @@ interface OwnRatingView {
   vote: RatingVote;
   at: string;
   spot: { name: string; district: string; city: string; spotCount: number } | null;
+  /** Gesetzt, wenn der Platz nur ausgeblendet ist, nicht verschwunden (8.14). */
+  hidden: { name: string; district: string; reason: "votes" | "admin" } | null;
+}
+
+/**
+ * Warum ein ausgeblendeter Platz fehlt – und ob die eigene Stimme daran etwas
+ * ändert (ToDo 8.14). Nur eine eigene Meldung kann ihn per Zurückziehen
+ * zurückbringen, und auch nur, wenn die Automatik entschieden hat.
+ */
+function hiddenNoteKey(entry: OwnRatingView) {
+  if (entry.hidden?.reason === "admin") return "myRatings.hiddenNoteAdmin" as const;
+  return entry.vote === "gone"
+    ? ("myRatings.hiddenNoteOwn" as const)
+    : ("myRatings.hiddenNoteOthers" as const);
 }
 
 interface MyRatingsProps {
@@ -133,7 +147,7 @@ export function MyRatings({ onShowSpot }: MyRatingsProps) {
 
           <ul className="space-y-3">
             {ratings?.map((entry) => {
-              const name = entry.spot?.name ?? entry.spotId;
+              const name = entry.spot?.name ?? entry.hidden?.name ?? entry.spotId;
               return (
                 <li
                   key={entry.spotId}
@@ -155,12 +169,18 @@ export function MyRatings({ onShowSpot }: MyRatingsProps) {
                   </div>
 
                   <p className="mt-2 text-sm font-medium">
-                    {entry.spot ? name : t("myRatings.notInStock")}
+                    {entry.spot || entry.hidden ? name : t("myRatings.notInStock")}
                   </p>
                   <p className="text-xs text-neutral-500">
-                    {entry.spot ? entry.spot.district : entry.spotId}
+                    {entry.spot?.district ?? entry.hidden?.district ?? entry.spotId}
                   </p>
-                  {!entry.spot && (
+                  {entry.hidden && (
+                    <p className="mt-1 text-xs text-neutral-500">
+                      <span className="font-medium">{t("myRatings.hidden")}.</span>{" "}
+                      {t(hiddenNoteKey(entry))}
+                    </p>
+                  )}
+                  {!entry.spot && !entry.hidden && (
                     <p className="mt-1 text-xs text-neutral-500">{t("myRatings.notInStockNote")}</p>
                   )}
 

@@ -298,6 +298,12 @@ export const pt: Messages = {
   "myRatings.notInStock": "Já não consta dos dados",
   "myRatings.notInStockNote":
     "Não consta da última importação. Pode retirar o seu voto mesmo assim.",
+  "myRatings.hidden": "Oculto de momento",
+  "myRatings.hiddenNoteOwn":
+    "Comunicado como já não existente, também por si. Nada foi apagado: se retirar o seu voto, o lugar pode voltar a aparecer.",
+  "myRatings.hiddenNoteOthers":
+    "Outras pessoas comunicaram-no como já não existente. Nada foi apagado; o lugar pode voltar a aparecer.",
+  "myRatings.hiddenNoteAdmin": "Ocultado pela administração. Pode retirar o seu voto mesmo assim.",
   "myRatings.showOnMap": "Mostrar no mapa",
   "myRatings.withdraw": "Retirar",
   "myRatings.withdrawLabel": "Retirar o voto em {name}",

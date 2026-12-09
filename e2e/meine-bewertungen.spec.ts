@@ -139,13 +139,22 @@ test.describe("Meine Bewertungen", () => {
     ).toBe(200);
 
     const liste = (await (await api.get("/api/account/ratings")).json()) as {
-      ratings: { spotId: string; vote: string; spot: unknown }[];
+      ratings: {
+        spotId: string;
+        vote: string;
+        spot: unknown;
+        hidden: { name: string; reason: string } | null;
+      }[];
     };
     const eintrag = liste.ratings.find((r) => r.spotId === anderer);
     expect(eintrag?.vote).toBe("gone");
     // **Der Platz ist weg, der Eintrag nicht.** `spot` ist null, und genau
     // daran erkennt die Oberfläche, dass sie keinen Kartenknopf anbieten darf.
     expect(eintrag?.spot).toBeNull();
+    // **Und der Grund stimmt** (ToDo 8.14): ausgeblendet durch Stimmen, nicht
+    // „beim letzten Import nicht mehr enthalten".
+    expect(eintrag?.hidden?.reason).toBe("votes");
+    expect(eintrag?.hidden?.name).toContain("Ausgeblendet-Teststraße");
 
     await api.dispose();
   });

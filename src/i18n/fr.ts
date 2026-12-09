@@ -302,6 +302,13 @@ export const fr: Messages = {
   "myRatings.notInStock": "Plus dans la base",
   "myRatings.notInStockNote":
     "N'était plus incluse lors du dernier import. Vous pouvez tout de même retirer votre vote.",
+  "myRatings.hidden": "Masquée pour l’instant",
+  "myRatings.hiddenNoteOwn":
+    "Signalée comme n’existant plus, y compris par vous. Rien n’est supprimé : si vous retirez votre vote, elle peut réapparaître.",
+  "myRatings.hiddenNoteOthers":
+    "D’autres l’ont signalée comme n’existant plus. Rien n’est supprimé ; elle peut réapparaître.",
+  "myRatings.hiddenNoteAdmin":
+    "Masquée par l’administration. Vous pouvez tout de même retirer votre vote.",
   "myRatings.showOnMap": "Afficher sur la carte",
   "myRatings.withdraw": "Retirer",
   "myRatings.withdrawLabel": "Retirer le vote pour {name}",

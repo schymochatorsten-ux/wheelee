@@ -296,6 +296,12 @@ export const nl: Messages = {
   "myRatings.date": "op {date}",
   "myRatings.notInStock": "Niet meer in de gegevens",
   "myRatings.notInStockNote": "Staat niet in de laatste import. Je kunt je stem toch intrekken.",
+  "myRatings.hidden": "Op dit moment verborgen",
+  "myRatings.hiddenNoteOwn":
+    "Gemeld als niet meer bestaand, ook door jou. Er is niets verwijderd: als je je stem intrekt, kan de plek weer verschijnen.",
+  "myRatings.hiddenNoteOthers":
+    "Door anderen gemeld als niet meer bestaand. Er is niets verwijderd; de plek kan weer verschijnen.",
+  "myRatings.hiddenNoteAdmin": "Verborgen door het beheer. Je kunt je stem toch intrekken.",
   "myRatings.showOnMap": "Op de kaart tonen",
   "myRatings.withdraw": "Intrekken",
   "myRatings.withdrawLabel": "Stem voor {name} intrekken",

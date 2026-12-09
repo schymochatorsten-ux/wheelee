@@ -299,6 +299,12 @@ export const pl: Messages = {
   "myRatings.date": "dnia {date}",
   "myRatings.notInStock": "Już nie ma w danych",
   "myRatings.notInStockNote": "Nie ma w ostatnim imporcie. Możesz mimo to wycofać swój głos.",
+  "myRatings.hidden": "Obecnie ukryte",
+  "myRatings.hiddenNoteOwn":
+    "Zgłoszone jako już nieistniejące, także przez ciebie. Nic nie zostało usunięte: jeśli wycofasz swój głos, miejsce może się znowu pojawić.",
+  "myRatings.hiddenNoteOthers":
+    "Inni zgłosili je jako już nieistniejące. Nic nie zostało usunięte; miejsce może się znowu pojawić.",
+  "myRatings.hiddenNoteAdmin": "Ukryte przez administrację. Możesz mimo to wycofać swój głos.",
   "myRatings.showOnMap": "Pokaż na mapie",
   "myRatings.withdraw": "Wycofaj",
   "myRatings.withdrawLabel": "Wycofaj głos dla {name}",

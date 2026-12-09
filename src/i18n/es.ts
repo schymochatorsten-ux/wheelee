@@ -298,6 +298,12 @@ export const es: Messages = {
   "myRatings.date": "el {date}",
   "myRatings.notInStock": "Ya no figura en los datos",
   "myRatings.notInStockNote": "No estaba en la última importación. Aun así puedes retirar tu voto.",
+  "myRatings.hidden": "Oculta de momento",
+  "myRatings.hiddenNoteOwn":
+    "Notificada como inexistente, también por ti. No se ha borrado nada: si retiras tu voto, puede volver a aparecer.",
+  "myRatings.hiddenNoteOthers":
+    "Otras personas la notificaron como inexistente. No se ha borrado nada; puede volver a aparecer.",
+  "myRatings.hiddenNoteAdmin": "Ocultada por la administración. Aun así puedes retirar tu voto.",
   "myRatings.showOnMap": "Mostrar en el mapa",
   "myRatings.withdraw": "Retirar",
   "myRatings.withdrawLabel": "Retirar el voto sobre {name}",
