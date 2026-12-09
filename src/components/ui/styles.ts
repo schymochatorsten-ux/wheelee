@@ -45,12 +45,14 @@ export const primaryButton =
 /**
  * Alles daneben: abbrechen, aufklappen, zurückziehen.
  *
- * **Umrandet mit blauer Schrift**, wie „Speichern“ und „Teilen“ in Google
- * Maps (9.38): klar als Knopf erkennbar, aber deutlich leiser als der eine
- * gefüllte daneben.
+ * **Getönt statt umrandet** (9.39): hellblaue Fläche mit dunkelblauer Schrift
+ * (über 9 : 1), im Dunkeln ein blauer Schimmer mit hellblauer Schrift (über
+ * 6 : 1) – der „Tonal Button“ von Google. 9.38 hatte ihn umrandet; in einer
+ * Gruppe mit Rand ergab das zwei Linien ineinander, und daneben standen graue
+ * Knöpfe ohne Rand. Jetzt hat kein Knopf mehr eine Linie.
  */
 export const secondaryButton =
-  "press inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-medium text-blue-800 ring-1 ring-neutral-300 ring-inset hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none disabled:opacity-60 dark:ring-neutral-700 dark:hover:bg-white/5";
+  "press inline-flex min-h-11 items-center justify-center rounded-full bg-blue-100 px-5 text-sm font-medium text-blue-900 hover:bg-blue-200 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none disabled:opacity-60 dark:bg-blue-200/15 dark:text-blue-300 dark:hover:bg-blue-200/25";
 
 /** Klein und grau gefüllt – für Knöpfe am Rand einer Zeile. */
 export const smallButton =

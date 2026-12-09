@@ -5,6 +5,7 @@ import { useLocale, useT } from "@/i18n/context";
 import type { ParkingSpot, RatingVote } from "@/lib/types";
 import { formatDate } from "./DataDisclaimer";
 import { ListGroup, Row } from "./ui/List";
+import { secondaryButton } from "./ui/styles";
 
 /**
  * Die eigenen Bewertungen einsehen und zurückziehen (ToDo 11.4).
@@ -44,8 +45,10 @@ interface MyRatingsProps {
   onShowSpot: (spot: ParkingSpot) => void;
 }
 
+// Seit 9.39 als Pille wie die übrigen Knöpfe; grau, weil sie in einem
+// Eintrag stehen und nicht den Abschnitt tragen.
 const SMALL_BUTTON =
-  "min-h-11 rounded-xl bg-neutral-200/80 px-2.5 text-sm font-medium focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none disabled:opacity-60 dark:bg-neutral-800";
+  "press min-h-11 rounded-full bg-neutral-100 px-3.5 text-sm font-medium hover:bg-neutral-200 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none disabled:opacity-60 dark:bg-neutral-800 dark:hover:bg-neutral-700";
 
 export function MyRatings({ onShowSpot }: MyRatingsProps) {
   const t = useT();
@@ -116,14 +119,14 @@ export function MyRatings({ onShowSpot }: MyRatingsProps) {
 
   return (
     // Dieselbe Gruppe wie bei den Favoriten (ToDo 9.31).
-    <ListGroup title={t("myRatings.open")} clip={false}>
+    <ListGroup title={t("myRatings.open")} clip={false} plain>
       <Row>
         <button
           type="button"
           onClick={toggle}
           aria-expanded={open}
           aria-controls="meine-bewertungen-liste"
-          className={SMALL_BUTTON}
+          className={secondaryButton}
         >
           {open ? t("myRatings.close") : t("myRatings.open")}
         </button>

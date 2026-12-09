@@ -274,11 +274,6 @@ function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
   );
 }
 
-const SECONDARY_BUTTON =
-  "min-h-11 rounded-xl bg-neutral-200/80 px-3 text-sm font-medium focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:bg-neutral-800";
-const PRIMARY_BUTTON =
-  "min-h-11 flex-1 rounded-xl bg-blue-700 px-3 text-sm font-medium text-white hover:bg-blue-800 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-60";
-
 /**
  * „Passwort vergessen" (ToDo 11.1). Nur sichtbar, wenn der Mailversand
  * eingerichtet ist (D-10); die Antwort ist immer dieselbe, ob es die Adresse
@@ -365,7 +360,12 @@ function ForgotPassword() {
         </p>
       )}
       <div className="flex gap-2">
-        <button type="button" onClick={submit} disabled={busy} className={PRIMARY_BUTTON}>
+        <button
+          type="button"
+          onClick={submit}
+          disabled={busy}
+          className={`${primaryButton} flex-1 text-sm`}
+        >
           {busy ? "…" : t("account.forgotSend")}
         </button>
         <button
@@ -374,7 +374,7 @@ function ForgotPassword() {
             setOpen(false);
             setError(null);
           }}
-          className={SECONDARY_BUTTON}
+          className={secondaryButton}
         >
           {t("account.cancel")}
         </button>
@@ -436,7 +436,7 @@ function EmailChange() {
             setOpen(true);
             setSent(false);
           }}
-          className={SECONDARY_BUTTON}
+          className={secondaryButton}
         >
           {t("emailChange.open")}
         </button>
@@ -487,7 +487,7 @@ function EmailChange() {
         </p>
       )}
       <div className="flex gap-2">
-        <button type="submit" disabled={busy} className={PRIMARY_BUTTON}>
+        <button type="submit" disabled={busy} className={`${primaryButton} flex-1 text-sm`}>
           {busy ? "…" : t("emailChange.submit")}
         </button>
         <button
@@ -498,7 +498,7 @@ function EmailChange() {
             setPassword("");
             setNewEmail("");
           }}
-          className={SECONDARY_BUTTON}
+          className={secondaryButton}
         >
           {t("account.cancel")}
         </button>
@@ -641,21 +641,21 @@ export function AccountPanel({ user, onUserChange, onShowSpot, position }: Accou
         <MyFavorites onShowSpot={onShowSpot} position={position} />
         <MyRatings onShowSpot={onShowSpot} />
 
-        <ListGroup title={t("account.changePassword")} clip={false}>
+        <ListGroup title={t("account.changePassword")} clip={false} plain>
           <Row>
             <PasswordChange />
           </Row>
         </ListGroup>
 
         {mailEnabled && (
-          <ListGroup title={t("account.email")} clip={false}>
+          <ListGroup title={t("account.email")} clip={false} plain>
             <Row>
               <EmailChange />
             </Row>
           </ListGroup>
         )}
 
-        <ListGroup title={t("account.export")} footer={t("account.exportNote")} clip={false}>
+        <ListGroup title={t("account.export")} footer={t("account.exportNote")} clip={false} plain>
           <Row>
             <a href="/api/account/export" download className={`${secondaryButton} inline-flex`}>
               {t("account.export")}
@@ -668,7 +668,7 @@ export function AccountPanel({ user, onUserChange, onShowSpot, position }: Accou
           hier, den niemand zurücknehmen kann; zwischen Passwort und Daten
           wäre er ein Knopf unter Knöpfen.
         */}
-        <ListGroup title={t("account.delete")} clip={false}>
+        <ListGroup title={t("account.delete")} clip={false} plain>
           <Row>
             <DeleteAccount onDeleted={() => onUserChange(null)} />
           </Row>

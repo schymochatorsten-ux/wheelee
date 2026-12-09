@@ -1114,42 +1114,13 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
               */}
               <div className="ml-auto max-sm:hidden">{reiter(true)}</div>
               {/*
-                Darunter, rechtsbündig in **eigener** Zeile (`sm:w-full`):
-                „Parkplatz melden“ und direkt rechts daneben der Vorschlag.
-                Läge die Gruppe in der Zeile der Suche, rutschte sie bei
+                Darunter, rechtsbündig in **eigener** Zeile (`sm:w-full`): der
+                Vorschlag. Läge er in der Zeile der Suche, rutschte er bei
                 mittlerer Breite samt Reitern nach unten.
               */}
               <div className="contents sm:flex sm:w-full sm:flex-wrap sm:items-start sm:justify-end sm:gap-2">
                 {!selected && (
                   <>
-                    {/*
-                      **Einen fehlenden Parkplatz melden** (8.11). Der Knopf steht
-                      in derselben umbrechenden Zeile wie Suche und Zahnrad und
-                      nicht in den Einstellungen: Gemeldet wird dort, wo man steht
-                      und die Karte sieht – die Stelle ist die Kartenmitte. In den
-                      Einstellungen wäre er unauffindbar und die Mitte zufällig.
-                    */}
-                    <button
-                      type="button"
-                      onClick={() => setReporting(true)}
-                      // Wie die Kategorie-Chips in Google Maps: Pille mit
-                      // Symbol. Auf dem Telefon unten in der Zeile (9.35),
-                      // auf dem Rechner links neben dem Vorschlag.
-                      className={`${floatingPanel} press flex min-h-9 items-center gap-1.5 rounded-full! px-3.5 text-xs font-semibold max-sm:order-last sm:min-h-11 sm:px-4 sm:text-sm`}
-                    >
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        className="h-4 w-4 text-blue-700 dark:text-blue-300"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.4"
-                        strokeLinecap="round"
-                      >
-                        <path d="M12 5v14M5 12h14" />
-                      </svg>
-                      {t("report.open")}
-                    </button>
                     <NearestBar
                       candidates={candidates}
                       mapsTarget={mapsTarget}
@@ -1167,36 +1138,6 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
                   </>
                 )}
               </div>
-
-              {!selected && (
-                <>
-                  {reporting && (
-                    <div className="pointer-events-auto order-last w-full sm:max-w-md">
-                      <ReportSpotForm
-                        center={
-                          bounds
-                            ? {
-                                lat: (bounds.minLat + bounds.maxLat) / 2,
-                                lng: (bounds.minLng + bounds.maxLng) / 2,
-                              }
-                            : null
-                        }
-                        signedIn={user !== null}
-                        onClose={() => setReporting(false)}
-                        /*
-                            Nach der Meldung den Ausschnitt neu holen, damit der
-                            eigene Platz sofort auf der Karte steht. Ohne das wäre
-                            die Rückmeldung „Danke" eine Behauptung, die die Karte
-                            daneben nicht bestätigt.
-                          */
-                        onReported={() =>
-                          setBounds((current) => (current ? { ...current } : current))
-                        }
-                      />
-                    </div>
-                  )}
-                </>
-              )}
             </div>
             {/*
               Wenn der Ausschnitt mehr Parkplätze enthält, als geladen werden,
@@ -1234,7 +1175,65 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
                 {hint === "city-level" ? t("map.hintCityLevel") : t("map.hintTruncated")}
               </p>
             )}
-            <MapLegend />
+            {/*
+              **„Parkplatz melden“ unten rechts über dem Fragezeichen** (9.39),
+              wo Google Maps seine schwebenden Knöpfe hat. Oben neben dem
+              Vorschlag stand er „nicht an der passenden Stelle“ (Torsten,
+              2026-12-09). Das Formular öffnet sich an derselben Stelle, statt
+              oben links aufzutauchen, weit weg vom Knopf. Gemeldet wird
+              weiterhin die Kartenmitte (8.11); die bleibt so frei.
+
+              Bei offener Detailansicht nicht: Auf dem Telefon liegt dort das
+              Blatt, und wer einen Parkplatz ansieht, meldet gerade keinen.
+            */}
+            <MapLegend>
+              {!selected &&
+                (reporting ? (
+                  <div className="pointer-events-auto max-h-[calc(100dvh-9rem)] w-[min(28rem,calc(100vw-1.5rem))] overflow-y-auto rounded-2xl">
+                    <ReportSpotForm
+                      center={
+                        bounds
+                          ? {
+                              lat: (bounds.minLat + bounds.maxLat) / 2,
+                              lng: (bounds.minLng + bounds.maxLng) / 2,
+                            }
+                          : null
+                      }
+                      signedIn={user !== null}
+                      onClose={() => setReporting(false)}
+                      /*
+                        Nach der Meldung den Ausschnitt neu holen, damit der
+                        eigene Platz sofort auf der Karte steht. Ohne das wäre
+                        die Rückmeldung „Danke" eine Behauptung, die die Karte
+                        daneben nicht bestätigt.
+                      */
+                      onReported={() =>
+                        setBounds((current) => (current ? { ...current } : current))
+                      }
+                    />
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setReporting(true)}
+                    // Wie die Knöpfe in Google Maps: Pille mit Symbol.
+                    className={`${floatingPanel} press flex min-h-11 items-center gap-1.5 rounded-full! px-4 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none`}
+                  >
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      className="h-4 w-4 text-blue-700 dark:text-blue-300"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                    >
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                    {t("report.open")}
+                  </button>
+                ))}
+            </MapLegend>
             {selected && (
               <SpotDetails
                 spot={selected}

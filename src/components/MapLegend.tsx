@@ -20,7 +20,13 @@ const ENTRIES: { color: string; label: MessageKey; note: MessageKey }[] = [
   { color: "#dc2626", label: "legend.approx", note: "legend.approxNote" },
 ];
 
-export function MapLegend() {
+/**
+ * `children` stehen zwischen Legende und Fragezeichen – der Stapel unten
+ * rechts, in dem seit 9.39 auch „Parkplatz melden“ liegt. Ein gemeinsamer
+ * Stapel statt zweier fester Abstände: Öffnet sich die Legende, rückt der
+ * Knopf darüber mit, statt von ihr verdeckt zu werden.
+ */
+export function MapLegend({ children }: { children?: React.ReactNode }) {
   const t = useT();
   const [open, setOpen] = useState(false);
 
@@ -51,6 +57,8 @@ export function MapLegend() {
           <p className="mt-2 text-xs text-neutral-500">{t("legend.clusters")}</p>
         </div>
       )}
+
+      {children}
 
       <button
         type="button"

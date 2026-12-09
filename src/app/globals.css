@@ -176,7 +176,42 @@ body {
  * Farben die Bedeutung tragen.
  */
 :root[data-theme="dark"] .leaflet-tile-pane {
-  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.95);
+  filter: invert(1) hue-rotate(180deg) saturate(0.55) brightness(0.9) contrast(0.92);
+}
+
+/*
+ * **Ruhigere Kacheln im Hellen** (9.39, Wunsch „die Karte selbst schöner“).
+ * Die OSM-Standardkarte ist für Kartierer gezeichnet: kräftiges Rosa und
+ * Orange für Straßen, Braun für Bebauung. Gedämpft wirkt sie wie die
+ * zurückhaltenden Grundkarten von Google und Apple, und die blauen und roten
+ * Marker stehen deutlicher davor. **Bewusst kein anderer Kachelanbieter:**
+ * Jeder weitere Dienst bekäme die IP-Adresse und müsste in die
+ * Datenschutzerklärung und die CSP (\`lib/csp.ts\`). Der Filter kostet nichts
+ * davon und wirkt nur auf die Kachelebene, nicht auf Marker und Linie.
+ */
+:root:not([data-theme="dark"]) .leaflet-tile-pane {
+  filter: saturate(0.6) brightness(1.04) contrast(0.94);
+}
+
+/*
+ * **Gruppe ohne Fläche, bis sie etwas aufklappt** (9.39, `ListGroup plain`).
+ * Dieselbe Fläche wie `cardSurface` in `ui/styles.ts` – hier als CSS, weil
+ * `:has()` mit einer Auswahlliste in Tailwind-Klassen unlesbar würde.
+ */
+.gruppe-schlicht {
+  border-radius: 1.25rem;
+}
+
+.gruppe-schlicht:has(form, [aria-expanded="true"]) {
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(60, 64, 67, 0.12),
+    0 1px 4px 1px rgba(60, 64, 67, 0.08);
+}
+
+:root[data-theme="dark"] .gruppe-schlicht:has(form, [aria-expanded="true"]) {
+  background: var(--color-neutral-900);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
 @media (prefers-reduced-motion: no-preference) {

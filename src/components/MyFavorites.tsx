@@ -5,6 +5,7 @@ import { useLocale, useT } from "@/i18n/context";
 import { distanceMeters, formatDistance, type LatLng } from "@/lib/geo";
 import type { ParkingSpot } from "@/lib/types";
 import { ListGroup, Row } from "./ui/List";
+import { secondaryButton } from "./ui/styles";
 
 /**
  * Gespeicherte Parkplätze im Konto-Bereich (ToDo 11.5).
@@ -40,8 +41,10 @@ interface MyFavoritesProps {
   position: LatLng | null;
 }
 
+// Seit 9.39 als Pille wie die übrigen Knöpfe; grau, weil sie in einem
+// Eintrag stehen und nicht den Abschnitt tragen.
 const SMALL_BUTTON =
-  "min-h-11 rounded-xl bg-neutral-200/80 px-2.5 text-sm font-medium focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none disabled:opacity-60 dark:bg-neutral-800";
+  "press min-h-11 rounded-full bg-neutral-100 px-3.5 text-sm font-medium hover:bg-neutral-200 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none disabled:opacity-60 dark:bg-neutral-800 dark:hover:bg-neutral-700";
 
 export function MyFavorites({ onShowSpot, position }: MyFavoritesProps) {
   const t = useT();
@@ -116,14 +119,14 @@ export function MyFavorites({ onShowSpot, position }: MyFavoritesProps) {
       `sr-only` und der Knopf trug den Namen doppelt; jetzt steht der Name
       einmal über der Gruppe, und der Knopf sagt nur noch, was er tut.
     */
-    <ListGroup title={t("myFavorites.open")} clip={false}>
+    <ListGroup title={t("myFavorites.open")} clip={false} plain>
       <Row>
         <button
           type="button"
           onClick={toggle}
           aria-expanded={open}
           aria-controls="meine-favoriten-liste"
-          className={SMALL_BUTTON}
+          className={secondaryButton}
         >
           {open ? t("myFavorites.close") : t("myFavorites.open")}
         </button>

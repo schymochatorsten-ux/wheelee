@@ -8,7 +8,7 @@ import type { Locale, Translate } from "@/i18n";
 import { mapsNavigateLabel, mapsUrl, type MapsTarget } from "@/lib/navigation";
 import { spotTitle } from "@/lib/parking/display";
 import { SpotRow } from "./SpotRow";
-import { floatingPanel, primaryButton } from "@/components/ui/styles";
+import { floatingPanel, primaryButton, secondaryButton } from "@/components/ui/styles";
 
 /**
  * Leiste über der Karte: der nächstgelegene Parkplatz und ein Knopf, der die
@@ -318,7 +318,7 @@ export function NearestBar({
         <button
           type="button"
           onClick={() => onShowDetails(target)}
-          className="press min-h-11 shrink-0 rounded-full px-3.5 text-sm font-medium text-blue-800 ring-1 ring-neutral-300 transition-colors ring-inset hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:ring-neutral-700 dark:hover:bg-white/5"
+          className={`${secondaryButton} shrink-0 px-3.5!`}
         >
           {t("nearest.details")}
         </button>

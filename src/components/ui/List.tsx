@@ -38,6 +38,7 @@ export function ListGroup({
   footer,
   aside,
   clip = true,
+  plain = false,
   children,
 }: {
   /** Kurz, ein bis zwei Wörter. Steht klein und gesperrt über der Gruppe. */
@@ -53,6 +54,14 @@ export function ListGroup({
    * `e2e/rueckmeldungen.spec.ts`, nicht beim Draufschauen).
    */
   clip?: boolean;
+  /**
+   * **Ohne Fläche, solange nur ein Knopf darin steht** (9.39). Ein einzelner
+   * Knopf in einem umrandeten Kasten ist ein Rahmen um einen Rahmen. Die
+   * Fläche erscheint erst, wenn sich darin ein Formular oder eine Liste
+   * öffnet (`.gruppe-schlicht` in `globals.css`) – dann hält sie Felder und
+   * Einträge zusammen.
+   */
+  plain?: boolean;
   children: React.ReactNode;
 }) {
   // `useId`, damit zwei Gruppen mit gleichem Titel nicht dieselbe ID tragen –
@@ -76,7 +85,9 @@ export function ListGroup({
         </h2>
         {aside}
       </div>
-      <div className={`mt-2 ${cardSurface} ${clip ? "overflow-hidden" : ""}`}>
+      <div
+        className={`mt-2 ${plain ? "gruppe-schlicht" : cardSurface} ${clip ? "overflow-hidden" : ""}`}
+      >
         {/*
           Die Trennlinie sitzt zwischen den Zeilen und nicht um sie herum: So
           beginnt sie wie in den Systemapps erst hinter der Beschriftung und
