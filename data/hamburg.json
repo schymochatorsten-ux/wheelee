@@ -9,7 +9,7 @@
   },
   "source": "Behindertenstellplätze Hamburg – Hamburg (nicht angegeben)",
   "license": null,
-  "generatedAt": "2026-11-19",
+  "generatedAt": "2026-12-08",
   "spots": [
     {
       "id": "hamburg-f881f4d115",
@@ -3432,7 +3432,7 @@
       "source": "Behindertenstellplätze Hamburg – Hamburg (nicht angegeben)"
     },
     {
-      "id": "hamburg-5371d1d198",
+      "id": "hamburg-cdde732c49",
       "city": "hamburg",
       "label": "Elbberg 1",
       "street": "Elbberg",
@@ -4452,7 +4452,7 @@
       "source": "Behindertenstellplätze Hamburg – Hamburg (nicht angegeben)"
     },
     {
-      "id": "hamburg-a494490d51",
+      "id": "hamburg-5371d1d198",
       "city": "hamburg",
       "label": "Funkstraße 2",
       "street": "Funkstraße",
@@ -6492,7 +6492,7 @@
       "source": "Behindertenstellplätze Hamburg – Hamburg (nicht angegeben)"
     },
     {
-      "id": "hamburg-cdde732c49",
+      "id": "hamburg-6e0a7e9cff",
       "city": "hamburg",
       "label": "Holsteinischer Kamp 19",
       "street": "Holsteinischer Kamp",
@@ -6627,7 +6627,7 @@
       "source": "Behindertenstellplätze Hamburg – Hamburg (nicht angegeben)"
     },
     {
-      "id": "hamburg-6dd5506e7f",
+      "id": "hamburg-1b2f57952c",
       "city": "hamburg",
       "label": "Höpenstraße 41",
       "street": "Höpenstraße",
@@ -9267,7 +9267,7 @@
       "source": "Behindertenstellplätze Hamburg – Hamburg (nicht angegeben)"
     },
     {
-      "id": "hamburg-1b2f57952c",
+      "id": "hamburg-6dd5506e7f",
       "city": "hamburg",
       "label": "Neue Straße 19 ggü",
       "street": "Neue Straße",
