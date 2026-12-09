@@ -619,6 +619,7 @@ export const pt: Messages = {
     "Os dados provêm do OpenStreetMap e estão incompletos; uma entrada em falta não significa que não haja lugares.",
   "city.list": "Locais em {city}",
   "city.openMap": "Abrir no mapa",
+  "city.nearby": "Localidades próximas",
   "city.description":
     "Estacionamento para pessoas com deficiência em {city}: {spots} locais com {spaces} lugares num mapa, com distância e navegação. Gratuito, sem registo.",
 

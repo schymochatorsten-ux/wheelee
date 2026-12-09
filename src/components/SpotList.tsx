@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import type { ParkingSpot, ParkingSpotWithDistance } from "@/lib/types";
 import { formatDistance } from "@/lib/geo";
 import { stripRedundantPrefix } from "@/lib/parking/display";
@@ -262,6 +263,21 @@ export function SpotList({ nearby, unlocated, hasUserPosition, cities, onSelect 
         </p>
 
         {crowdsourced.length > 0 && <p className="mt-2">{t("list.osmNote")}</p>}
+
+        {/*
+          Dieselben Verweise wie in der Kartenzeile (`ParkingMap`, SEO-Prüfung
+          2026-12-09): Wer die Liste liest, sieht die Karte nicht – und der
+          Weg zum Städteverzeichnis soll von beiden Ansichten aus offen sein.
+        */}
+        <p className="mt-2">
+          <Link href="/parkplaetze" className="underline">
+            {t("settings.cities")}
+          </Link>
+          {" · "}
+          <Link href="/quellen" className="underline">
+            {t("settings.sources")}
+          </Link>
+        </p>
 
         <CityList cities={cities} />
       </section>

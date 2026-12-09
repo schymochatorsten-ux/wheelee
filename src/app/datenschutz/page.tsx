@@ -38,6 +38,7 @@ import { adminAccountEmails } from "@/lib/db/accounts";
 export const metadata: Metadata = {
   title: "Datenschutzerklärung – wheelee",
   description: "Welche Daten wheelee verarbeitet – und welche ausdrücklich nicht.",
+  alternates: { canonical: "/datenschutz" },
 };
 
 /** Gleicher Grund wie beim Impressum: Die Angaben stehen in der Umgebung. */

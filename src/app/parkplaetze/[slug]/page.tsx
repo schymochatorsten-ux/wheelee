@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import { translator } from "@/i18n";
 import { getLocale } from "@/i18n/server";
 import { spotTitle } from "@/lib/parking/display";
-import { spotsOfCity } from "@/lib/parking/spots";
+import { getCities, spotsOfCity } from "@/lib/parking/spots";
 
 /**
  * Eine Seite je Stadt (ToDo 19.12): „Behindertenparkplätze in Hamburg“.
@@ -37,11 +37,52 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     spots: found.city.spotCount,
     spaces: found.city.spaceCount,
   };
+  const title = `${t("city.title", vars)} – wheelee`;
+  const description = t("city.description", vars);
   return {
-    title: `${t("city.title", vars)} – wheelee`,
-    description: t("city.description", vars),
+    title,
+    description,
     alternates: { canonical: `/parkplaetze/${slug}` },
+    // Eigene Vorschau beim Teilen – sonst erbt die Seite Titel und Text der
+    // Startseite (SEO-Prüfung 2026-12-09).
+    openGraph: {
+      title,
+      description,
+      url: `/parkplaetze/${slug}`,
+      siteName: "wheelee",
+      type: "website",
+    },
   };
+}
+
+/** Wie viele Nachbarstädte unter der Liste stehen. */
+const NEARBY = 8;
+
+/**
+ * Die nächstgelegenen anderen Städte (SEO-Prüfung 2026-12-09).
+ *
+ * **Zwei Gründe, beide aus 19.13:** Jede Stadtseite hatte genau einen
+ * eingehenden Verweis (vom Buchstaben im Verzeichnis) – für eine Suchmaschine
+ * eine Sackgasse am Ende einer langen Kette. Und viele Seiten bestehen aus
+ * einer Handvoll Zeilen; Google hat sie gefunden, aber nicht abgerufen. Die
+ * Nachbarn verbinden die Seiten untereinander und sind für Menschen nützlich:
+ * Wer in einem Dorf ohne Platz sucht, sucht als Nächstes im Nachbarort.
+ *
+ * Luftlinie über die Kartenmittelpunkte, mit Kosinus-Korrektur der Länge –
+ * auf diese Entfernungen genau genug, um eine Reihenfolge zu bilden.
+ */
+function nearbyCities(slug: string, center: { lat: number; lng: number }) {
+  const k = Math.cos((center.lat * Math.PI) / 180);
+  return getCities()
+    .filter((city) => city.slug !== slug)
+    .map((city) => {
+      const dLat = city.center.lat - center.lat;
+      const dLng = (city.center.lng - center.lng) * k;
+      return { city, d: dLat * dLat + dLng * dLng };
+    })
+    .sort((a, b) => a.d - b.d)
+    .slice(0, NEARBY)
+    .map((entry) => entry.city);
 }
 
 /**
@@ -154,6 +195,19 @@ export default async function CityPage({ params }: Props) {
                 {spotTitle(spot)}
                 {spot.district ? ` · ${spot.district}` : ""}
                 {spot.timeRestriction ? ` · ${spot.timeRestriction}` : ""}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-6">
+          <h2 className="text-base font-semibold">{t("city.nearby")}</h2>
+          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            {nearbyCities(slug, city.center).map((other) => (
+              <li key={other.slug}>
+                <Link href={`/parkplaetze/${other.slug}`} className="underline">
+                  {other.name}
+                </Link>
               </li>
             ))}
           </ul>

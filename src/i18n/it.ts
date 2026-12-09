@@ -619,6 +619,7 @@ export const it: Messages = {
     "I dati provengono da OpenStreetMap e sono incompleti; una voce mancante non significa che non ci siano posti.",
   "city.list": "Ubicazioni a {city}",
   "city.openMap": "Apri sulla mappa",
+  "city.nearby": "Comuni vicini",
   "city.description":
     "Parcheggi per disabili a {city}: {spots} ubicazioni con {spaces} posti su una mappa, con distanza e navigazione. Gratuito, senza registrazione.",
 

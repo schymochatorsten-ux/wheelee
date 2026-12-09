@@ -22,7 +22,11 @@ const CARD =
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = translator(await getLocale());
-  return { title: `${t("settings.info")} – wheelee`, description: t("info.lead") };
+  return {
+    title: `${t("settings.info")} – wheelee`,
+    description: t("info.lead"),
+    alternates: { canonical: "/info" },
+  };
 }
 
 export default async function Info() {

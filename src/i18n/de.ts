@@ -618,6 +618,7 @@ export const de = {
     "Die Daten stammen aus OpenStreetMap und sind unvollständig; fehlende Einträge bedeuten nicht, dass es dort keine Plätze gibt.",
   "city.list": "Standorte in {city}",
   "city.openMap": "Auf der Karte öffnen",
+  "city.nearby": "Städte in der Nähe",
   "city.description":
     "Behindertenparkplätze in {city}: {spots} Standorte mit {spaces} Stellplätzen auf der Karte, mit Entfernung und Navigation. Kostenlos, ohne Anmeldung.",
 

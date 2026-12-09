@@ -43,6 +43,11 @@ test.describe("wheelee", () => {
     // Die ODbL verlangt die sichtbare Namensnennung – sie ist keine Kosmetik.
     await expect(page.locator(".leaflet-control-attribution")).toContainText("OpenStreetMap");
 
+    // Der einzige Weg von der Karte zu den Stadtseiten (SEO-Prüfung 2026-12-09).
+    const zeile = page.locator(".leaflet-control-attribution");
+    await expect(zeile.locator('a[href="/parkplaetze"]')).toBeVisible();
+    await expect(zeile.locator('a[href="/quellen"]')).toBeVisible();
+
     // Marker oder Cluster müssen erscheinen, sonst ist die Karte leer.
     await expect(page.locator(".leaflet-marker-icon").first()).toBeVisible();
   });

@@ -17,6 +17,7 @@ import { getCities } from "@/lib/parking/spots";
 export const metadata: Metadata = {
   title: "Quellen und Lizenzen – wheelee",
   description: "Woher die Parkplatzdaten stammen und unter welcher Lizenz.",
+  alternates: { canonical: "/quellen" },
 };
 
 export default function Quellen() {

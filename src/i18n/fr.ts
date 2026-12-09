@@ -630,6 +630,7 @@ export const fr: Messages = {
     "Les données proviennent d’OpenStreetMap et sont incomplètes ; une entrée manquante ne signifie pas qu’il n’y a pas de places.",
   "city.list": "Emplacements à {city}",
   "city.openMap": "Ouvrir sur la carte",
+  "city.nearby": "Communes à proximité",
   "city.description":
     "Places de stationnement handicapé à {city} : {spots} emplacements avec {spaces} places sur une carte, avec distance et navigation. Gratuit, sans inscription.",
 

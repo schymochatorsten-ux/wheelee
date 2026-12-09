@@ -14,6 +14,39 @@ import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
 import "leaflet.markercluster/dist/MarkerCluster.Default.css";
 
+/** Text für eine HTML-Zeile, die Leaflet unverändert einsetzt. */
+function escapeHtml(text: string): string {
+  return text.replace(
+    /[&<>"']/gu,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c,
+  );
+}
+
+/**
+ * **Verweise auf das Städteverzeichnis und die Quellen in der Kartenzeile**
+ * (SEO-Prüfung 2026-12-09).
+ *
+ * Die Startseite zeigt zuerst die Karte, und in der Kartenansicht gab es
+ * **keinen einzigen Verweis auf eine andere Seite der App** – die Verweise
+ * stehen in den Einstellungen und in der Liste, beide erst nach einem Klick.
+ * Eine Suchmaschine klickt nicht; die 3.700 Stadtseiten waren von der
+ * Startseite aus unerreichbar und nur über die Sitemap zu finden (19.13).
+ *
+ * Die Zuschreibungszeile ist der Platz, an dem solche Verweise auf Karten
+ * üblich sind, sie ist immer sichtbar und kostet keine Kartenfläche. Ersetzt
+ * wird Leaflets eigener Vorsatz („Leaflet" mit Fahne) – die Lizenz von
+ * Leaflet (BSD) verlangt ihn nicht, die ODbL-Nennung danach bleibt unberührt.
+ */
+function SiteLinks({ cities, sources }: { cities: string; sources: string }) {
+  const map = useMap();
+  useEffect(() => {
+    map.attributionControl.setPrefix(
+      `<a href="/parkplaetze">${escapeHtml(cities)}</a> · <a href="/quellen">${escapeHtml(sources)}</a>`,
+    );
+  }, [map, cities, sources]);
+  return null;
+}
+
 /**
  * Die Kartendarstellung. Wird nur im Browser geladen (siehe MapSection),
  * weil Leaflet auf `window` zugreift.
@@ -221,6 +254,7 @@ export default function ParkingMap({
         maxZoom={19}
         attribution={t("map.attribution")}
       />
+      <SiteLinks cities={t("settings.cities")} sources={t("settings.sources")} />
 
       {/*
         Die Luftlinie liegt **unter** den Markern, damit sie keinen Marker

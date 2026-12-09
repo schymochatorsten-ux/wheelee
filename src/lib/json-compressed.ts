@@ -1,5 +1,3 @@
-import { gzipSync } from "node:zlib";
-
 /**
  * Große JSON-Antworten komprimiert ausliefern (ToDo 12.16).
  *
@@ -48,36 +46,29 @@ import { gzipSync } from "node:zlib";
  */
 
 /**
- * Darunter wird nicht komprimiert.
+ * **Seit Next 16.5.1 packt Next selbst – das eigene gzip ist wieder raus**
+ * (Sicherheitsprüfung 2026-12-09).
  *
- * Nicht wegen der Rechenzeit – die ist bei einem Kilobyte nicht messbar –,
- * sondern weil `Content-Encoding` und `Vary` jede Antwort für jeden
- * Zwischenspeicher zweiteilen. Für ein paar hundert gesparte Bytes ist das
- * kein Tausch.
- */
-export const MIN_GZIP_BYTES = 1024;
-
-/** Akzeptiert der Aufrufer gzip? Ohne die Kopfzeile: nein, nicht geraten. */
-export function acceptsGzip(request: Request): boolean {
-  const header = request.headers.get("accept-encoding");
-  if (!header) return false;
-  return header
-    .split(",")
-    .map((teil) => teil.split(";")[0]?.trim().toLowerCase())
-    .some((wert) => wert === "gzip" || wert === "*");
-}
-
-/**
- * Wie `NextResponse.json`, aber mit gzip, wenn es sich lohnt.
+ * Das Update schließt GHSA-pc58-hwjq-p385 und streicht dafür
+ * `Content-Encoding` aus jeder Antwort eines Route-Handlers. Die schon gepackten
+ * Bytes liefen danach durch Nexts eigene Kompression und kamen **doppelt
+ * gepackt** an, angekündigt war nur eine Stufe: Der Browser packte einmal aus
+ * und fand Binärdaten statt JSON. Die Städteliste, die Vorschläge und das
+ * Vorab-Laden fielen aus; zwölf E2E-Tests schlugen an. Gegenprobe am
+ * Produktionsbau, `curl --compressed /api/cities`: unter 16.4.3 kam JSON
+ * (`7b 22`), unter 16.5.1 ein zweites gzip (`1f 8b`).
  *
- * `Vary: Accept-Encoding` steht **in beiden Fällen** – auch in der
- * unkomprimierten Antwort. Sonst könnte ein Zwischenspeicher die Antwort, die
- * er für einen Browser ohne gzip aufgehoben hat, an einen mit gzip ausliefern
- * oder umgekehrt. `/api/spots` und `/api/cities` tragen `Cache-Control:
- * public`, es gibt also wirklich etwas zu verwechseln.
+ * Die Messung oben bleibt richtig: **Ohne Kompression wäre es teuer.** Sie
+ * geschieht jetzt nur an anderer Stelle – Next komprimiert die Antworten der
+ * Route-Handler seit 16.5.1 wie seine Seiten (nachgemessen, siehe
+ * `Erledigt.md`). Name und Aufruf bleiben, damit die drei Schnittstellen
+ * unverändert bleiben und die Begründung an einem Ort steht.
+ *
+ * `Vary: Accept-Encoding` bleibt: `/api/spots` und `/api/cities` tragen
+ * `Cache-Control: public`, und Next packt nur für Aufrufer, die gzip annehmen.
  */
 export function jsonCompressed(
-  request: Request,
+  _request: Request,
   data: unknown,
   init: { status?: number; headers?: Record<string, string> } = {},
 ): Response {
@@ -86,14 +77,5 @@ export function jsonCompressed(
   const headers = new Headers(init.headers);
   headers.set("Content-Type", "application/json; charset=utf-8");
   headers.append("Vary", "Accept-Encoding");
-
-  if (body.byteLength < MIN_GZIP_BYTES || !acceptsGzip(request)) {
-    headers.set("Content-Length", String(body.byteLength));
-    return new Response(body, { status: init.status ?? 200, headers });
-  }
-
-  const packed = gzipSync(body, { level: 6 });
-  headers.set("Content-Encoding", "gzip");
-  headers.set("Content-Length", String(packed.byteLength));
-  return new Response(packed, { status: init.status ?? 200, headers });
+  return new Response(body, { status: init.status ?? 200, headers });
 }

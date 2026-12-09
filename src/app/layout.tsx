@@ -29,10 +29,13 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL("https://wheelee.de"),
     title: TITEL,
     description: BESCHREIBUNG,
+    // **Ohne `url`** (SEO-Prüfung 2026-12-09): Next übernimmt `openGraph` in
+    // jede Unterseite, die keinen eigenen setzt – mit fester Adresse zeigte
+    // jede geteilte Stadtseite auf die Startseite. Ohne Angabe gilt die
+    // tatsächliche Adresse; Stadtseiten setzen ihre eigene.
     openGraph: {
       title: TITEL,
       description: BESCHREIBUNG,
-      url: "https://wheelee.de",
       siteName: "wheelee",
       locale: localeTag(locale).replace("-", "_"),
       type: "website",

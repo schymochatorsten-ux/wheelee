@@ -19,6 +19,7 @@ import { operator } from "@/lib/legal/operator";
 export const metadata: Metadata = {
   title: "Impressum – wheelee",
   description: "Angaben nach § 5 DDG zum Betreiber von wheelee.",
+  alternates: { canonical: "/impressum" },
 };
 
 /**

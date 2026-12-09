@@ -614,6 +614,7 @@ export const nl: Messages = {
     "De gegevens komen uit OpenStreetMap en zijn onvolledig; een ontbrekend item betekent niet dat er geen plaatsen zijn.",
   "city.list": "Locaties in {city}",
   "city.openMap": "Openen op de kaart",
+  "city.nearby": "Plaatsen in de buurt",
   "city.description":
     "Gehandicaptenparkeerplaatsen in {city}: {spots} locaties met {spaces} parkeervakken op een kaart, met afstand en navigatie. Gratis, zonder account.",
 

@@ -16,6 +16,7 @@ import { getCities } from "@/lib/parking/spots";
 export const metadata: Metadata = {
   title: "Datenabdeckung – wheelee",
   description: "Welche Städte amtliche Listen haben und wie viele Standorte erfasst sind.",
+  alternates: { canonical: "/abdeckung" },
 };
 
 export default function Abdeckung() {
