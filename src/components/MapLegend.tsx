@@ -21,10 +21,11 @@ const ENTRIES: { color: string; label: MessageKey; note: MessageKey }[] = [
 ];
 
 /**
- * `children` stehen zwischen Legende und Fragezeichen – der Stapel unten
- * rechts, in dem seit 9.39 auch „Parkplatz melden“ liegt. Ein gemeinsamer
- * Stapel statt zweier fester Abstände: Öffnet sich die Legende, rückt der
- * Knopf darüber mit, statt von ihr verdeckt zu werden.
+ * `children` stehen **unter** dem Fragezeichen – der Stapel unten rechts, in
+ * dem seit 9.39 auch „Parkplatz melden“ liegt (auf Wunsch darunter,
+ * nicht darüber). Ein gemeinsamer Stapel statt zweier fester Abstände: Öffnet sich
+ * die Legende oder das Meldeformular, rückt das Übrige mit, statt verdeckt
+ * zu werden.
  */
 export function MapLegend({ children }: { children?: React.ReactNode }) {
   const t = useT();
@@ -58,8 +59,6 @@ export function MapLegend({ children }: { children?: React.ReactNode }) {
         </div>
       )}
 
-      {children}
-
       <button
         type="button"
         onClick={() => setOpen((previous) => !previous)}
@@ -71,6 +70,8 @@ export function MapLegend({ children }: { children?: React.ReactNode }) {
         <span aria-hidden="true">?</span>
         <span className="sr-only">{open ? t("legend.close") : t("legend.open")}</span>
       </button>
+
+      {children}
     </div>
   );
 }

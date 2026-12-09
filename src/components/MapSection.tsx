@@ -1176,7 +1176,7 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
               </p>
             )}
             {/*
-              **„Parkplatz melden“ unten rechts über dem Fragezeichen** (9.39),
+              **„Parkplatz melden“ unten rechts unter dem Fragezeichen** (9.39),
               wo Google Maps seine schwebenden Knöpfe hat. Oben neben dem
               Vorschlag stand er „nicht an der passenden Stelle“ (Torsten,
               2026-12-09). Das Formular öffnet sich an derselben Stelle, statt
