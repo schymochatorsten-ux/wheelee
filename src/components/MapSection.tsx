@@ -8,7 +8,7 @@ import type { ParkingSpot, ParkingSpotWithDistance } from "@/lib/types";
 import { distanceMeters, hasCoordinates } from "@/lib/geo";
 import { detectMapsTarget, type MapsTarget } from "@/lib/navigation";
 import { truncationHint } from "@/lib/map-hint";
-import { floatingPanel } from "./ui/styles";
+import { floatingPanel, smallButton } from "./ui/styles";
 import {
   effectiveMapsPreference,
   readMapsPreference,
@@ -233,11 +233,14 @@ function AnsichtMenue({
   view,
   onChoose,
   className = "",
+  floating = false,
 }: {
   views: readonly View[];
   view: View;
   onChoose: (next: View) => void;
   className?: string;
+  /** Schwebt über der Karte (statt in der Kopfzeile zu stehen). */
+  floating?: boolean;
 }) {
   const t = useT();
   const [open, setOpen] = useState(false);
@@ -251,7 +254,11 @@ function AnsichtMenue({
         aria-expanded={open}
         aria-label={t("view.menu")}
         onClick={() => setOpen((previous) => !previous)}
-        className="flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-neutral-200/80 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:bg-neutral-800"
+        // Über der Karte dieselbe schwebende Fläche wie Suche und Leiste
+        // (2026-12-09), in der Kopfzeile die gefüllte Fläche der Knöpfe.
+        className={`press flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none ${
+          floating ? floatingPanel : "bg-neutral-200/70 dark:bg-white/10"
+        }`}
       >
         <span aria-hidden="true">
           <GearIcon />
@@ -269,7 +276,9 @@ function AnsichtMenue({
           <div
             role="tablist"
             aria-label={t("view.choose")}
-            className="absolute right-0 z-[1200] mt-1 w-56 overflow-hidden rounded-2xl border border-neutral-200/70 bg-white shadow-lg dark:border-neutral-800 dark:bg-neutral-900"
+            // Wie ein Kontextmenü der Systemapps: runde Ecken, weicher
+            // Schatten, Haarlinien zwischen den Einträgen.
+            className={`${floatingPanel} absolute right-0 z-[1200] mt-2 w-60 divide-y divide-black/[0.06] overflow-hidden dark:divide-white/[0.07]`}
           >
             {views.map((option) => (
               <button
@@ -281,7 +290,7 @@ function AnsichtMenue({
                   onChoose(option);
                   setOpen(false);
                 }}
-                className={`flex min-h-12 w-full items-center justify-between gap-3 px-4 text-left text-[15px] focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none ${
+                className={`flex min-h-12 w-full items-center justify-between gap-3 px-4 text-left text-[15px] hover:bg-neutral-100 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none focus-visible:ring-inset dark:hover:bg-white/5 ${
                   view === option ? "font-semibold" : ""
                 }`}
               >
@@ -704,8 +713,14 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
         etwas schweben kann. In Liste, Einstellungen, Konto und Verwaltung
         bleibt die Kopfzeile – sonst gäbe es keinen Weg zurück.
       */}
+      {/*
+        **Gestaltung 2026-12-09:** Die Kopfzeile ist leicht durchscheinend,
+        damit der Farbverlauf des Hintergrunds durchläuft wie im Vorbild – aber
+        weiter **ohne** Weichzeichner (9.26), denn unter ihr liegt nichts, was
+        verwischt werden müsste. Eine Haarlinie trennt sie von der Karte.
+      */}
       <header
-        className={`shrink-0 border-b border-neutral-200 bg-white px-3 pt-3 pb-2 dark:border-neutral-800 dark:bg-neutral-900 ${
+        className={`shrink-0 border-b border-black/[0.06] bg-white/80 px-3 pt-3 pb-2 sm:px-4 dark:border-white/[0.07] dark:bg-neutral-950/60 ${
           view === "map" ? "max-sm:hidden" : ""
         }`}
       >
@@ -760,7 +775,20 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
             danach springen, und für Suchmaschinen (19.12). `sr-only` hält
             beides, ohne einen Pixel zu kosten.
           */}
-          <h1 className="min-w-0 text-base font-bold break-words hyphens-auto text-blue-800 max-sm:sr-only dark:text-blue-200">
+          {/*
+            Mit dem App-Symbol davor wie im Vorbild (2026-12-09). Das Bild ist
+            dasselbe wie das Favicon, liegt also schon im Speicher, und ist
+            nur Schmuck (`alt=""`) – die Überschrift bleibt reiner Text.
+          */}
+          <h1 className="flex min-w-0 items-center gap-2 text-[17px] font-bold tracking-tight break-words hyphens-auto text-neutral-900 max-sm:sr-only dark:text-white">
+            {/* eslint-disable-next-line @next/next/no-img-element -- ein SVG von 1 KB, das als Favicon ohnehin geladen ist; `next/image` brächte nur Umweg. */}
+            <img
+              src="/icon.svg"
+              alt=""
+              width={28}
+              height={28}
+              className="h-7 w-7 shrink-0 rounded-lg shadow-sm"
+            />
             {t("app.title")}
           </h1>
           {/*
@@ -774,7 +802,7 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
           <div
             role="tablist"
             aria-label={t("view.choose")}
-            className="flex shrink-0 gap-0.5 rounded-xl bg-neutral-200/80 p-0.5 text-xs max-sm:hidden dark:bg-neutral-800/80"
+            className="flex shrink-0 gap-1 rounded-2xl bg-neutral-200/60 p-1 text-[13px] ring-1 ring-black/[0.04] ring-inset max-sm:hidden dark:bg-white/[0.06] dark:ring-white/[0.06]"
           >
             {views.map((option) => (
               <button
@@ -786,7 +814,7 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
                 // `min-h-11` bleibt: 44 px ist die Mindestgröße, die sich
                 // einhändig treffen lässt (ToDo 9.8). Schlanker heißt hier
                 // weniger Fläche drumherum, nicht kleinere Knöpfe.
-                className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-[0.6rem] px-3 font-medium transition-colors focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none ${
+                className={`press inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-3.5 font-medium transition-colors focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none ${
                   view === option
                     ? // **Flächig, ohne Schein und ohne Verlauf** (ToDo 9.29).
                       // `shadow-lg shadow-blue-700/30` legte einen weich
@@ -805,8 +833,14 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
                       // dieses Projekts dreht die Grauwerte (globals.css),
                       // ein helleres Grau trüge weiße Schrift nur mit 2,6 : 1
                       // – WCAG AA verlangt 4,5 : 1 (9.7).
-                      "bg-white text-neutral-900 shadow-sm dark:bg-neutral-950 dark:text-white"
-                    : "text-neutral-700 dark:text-neutral-300"
+                      //
+                      // **Seit 2026-12-09 der violette Verlauf** aus dem
+                      // Vorbild, das Torsten gezeigt hat („Benachrichtigungen“
+                      // dort). Weiterhin **ohne** leuchtenden Hof (9.29): nur
+                      // ein enger dunkler Schatten. Weiße Schrift steht auf
+                      // beiden Enden über 4,5 : 1 (siehe `primaryButton`).
+                      "bg-linear-to-b from-blue-600 to-blue-700 text-white shadow-sm shadow-blue-950/30"
+                    : "text-neutral-700 hover:bg-white/60 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
                 }`}
               >
                 {/*
@@ -906,7 +940,7 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
                 // Grund nennt, ist das eindeutig. Vorgelesen fehlte der
                 // Zusammenhang, deshalb der vollständige Name.
                 aria-label={t("map.retryLocation")}
-                className="min-h-11 shrink-0 rounded-xl bg-neutral-200/80 px-2.5 text-xs font-medium focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:bg-neutral-800"
+                className="press min-h-11 shrink-0 rounded-xl bg-neutral-200/70 px-2.5 text-xs font-medium focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:bg-white/10"
               >
                 {t("search.retry")}
               </button>
@@ -996,6 +1030,7 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
                   view={view}
                   onChoose={setView}
                   className="pointer-events-auto ml-auto"
+                  floating
                 />
                 <NearestBar
                   candidates={candidates}
@@ -1041,7 +1076,7 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
                         type="button"
                         onClick={geo.request}
                         aria-label={t("map.retryLocation")}
-                        className="min-h-9 shrink-0 rounded-full bg-neutral-200/80 px-3 text-xs font-medium focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:bg-neutral-800"
+                        className={`${smallButton} shrink-0`}
                       >
                         {t("search.retry")}
                       </button>
@@ -1058,7 +1093,7 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
                 <button
                   type="button"
                   onClick={() => setReporting(true)}
-                  className={`${floatingPanel} order-last min-h-9 px-3 text-xs font-medium`}
+                  className={`${floatingPanel} press order-last min-h-9 px-3.5 text-xs font-semibold`}
                 >
                   {t("report.open")}
                 </button>
@@ -1113,7 +1148,7 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
             {showCounts && (
               <p
                 role="status"
-                className="pointer-events-none absolute inset-x-0 bottom-10 z-[1000] mx-auto w-fit max-w-[calc(100%-2rem)] rounded-2xl bg-amber-100 px-3 py-1.5 text-center text-xs font-medium text-amber-900 shadow dark:bg-amber-950 dark:text-amber-100"
+                className="pointer-events-none absolute inset-x-0 bottom-10 z-[1000] mx-auto w-fit max-w-[calc(100%-2rem)] rounded-2xl bg-amber-100 px-3.5 py-1.5 text-center text-xs font-medium text-amber-900 shadow-[0_6px_20px_-6px_rgba(120,60,0,0.35)] ring-1 ring-amber-900/10 dark:bg-amber-950 dark:text-amber-100 dark:ring-amber-100/10"
               >
                 {t("map.hintCounts")}
               </p>
@@ -1121,7 +1156,7 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
             {hint !== "none" && (
               <p
                 role="status"
-                className="pointer-events-none absolute inset-x-0 bottom-10 z-[1000] mx-auto w-fit max-w-[calc(100%-2rem)] rounded-2xl bg-amber-100 px-3 py-1.5 text-center text-xs font-medium text-amber-900 shadow dark:bg-amber-950 dark:text-amber-100"
+                className="pointer-events-none absolute inset-x-0 bottom-10 z-[1000] mx-auto w-fit max-w-[calc(100%-2rem)] rounded-2xl bg-amber-100 px-3.5 py-1.5 text-center text-xs font-medium text-amber-900 shadow-[0_6px_20px_-6px_rgba(120,60,0,0.35)] ring-1 ring-amber-900/10 dark:bg-amber-950 dark:text-amber-100 dark:ring-amber-100/10"
               >
                 {hint === "city-level" ? t("map.hintCityLevel") : t("map.hintTruncated")}
               </p>

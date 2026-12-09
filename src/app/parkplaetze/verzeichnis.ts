@@ -1,3 +1,4 @@
+import { cardSurface } from "@/components/ui/styles";
 import type { CityInfo } from "@/lib/parking/spots";
 
 /**
@@ -18,8 +19,7 @@ import type { CityInfo } from "@/lib/parking/spots";
  * und React liefert den Baum ein zweites Mal als Datenblock aus, also doppelt.
  * Am Elternknoten steht sie einmal.
  */
-export const LINK_LIST =
-  "grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-3 [&_a]:text-blue-800 [&_a:hover]:underline dark:[&_a]:text-blue-300";
+export const LINK_LIST = `grid grid-cols-2 gap-x-4 gap-y-1.5 p-5 text-sm sm:grid-cols-3 [&_a]:text-blue-800 [&_a:hover]:underline dark:[&_a]:text-blue-300 ${cardSurface}`;
 
 /** Städte ohne Buchstaben am Anfang (Ziffern, Klammern) sammeln sich hier. */
 const OTHER = "#";

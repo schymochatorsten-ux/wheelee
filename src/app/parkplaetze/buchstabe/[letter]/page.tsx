@@ -53,7 +53,7 @@ export default async function BuchstabenSeite({ params }: Props) {
           Alle Städte
         </Link>
 
-        <h1 className="mt-3 text-[28px] leading-tight font-bold tracking-tight">
+        <h1 className="mt-3 text-[32px] leading-tight font-bold tracking-tight sm:text-[34px]">
           Städte mit {found.key}
         </h1>
         <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">

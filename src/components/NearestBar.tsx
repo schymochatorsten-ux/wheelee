@@ -8,7 +8,7 @@ import type { Locale, Translate } from "@/i18n";
 import { mapsNavigateLabel, mapsUrl, type MapsTarget } from "@/lib/navigation";
 import { spotTitle } from "@/lib/parking/display";
 import { SpotRow } from "./SpotRow";
-import { floatingPanel } from "@/components/ui/styles";
+import { floatingPanel, primaryButton } from "@/components/ui/styles";
 
 /**
  * Leiste über der Karte: der nächstgelegene Parkplatz und ein Knopf, der die
@@ -128,7 +128,7 @@ function PinIcon() {
  * aussehen, nicht kleiner zu treffen.
  */
 const ICON_BUTTON =
-  "flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:hover:bg-neutral-800 dark:hover:text-neutral-100";
+  "press flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:hover:bg-white/10 dark:hover:text-neutral-100";
 
 /**
  * Die schwebenden Flächen über der Karte – einheitlich, damit es ruhig wirkt.
@@ -308,7 +308,7 @@ export function NearestBar({
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-11 flex-1 items-center justify-center rounded-xl bg-blue-700 px-3 text-center text-sm font-medium text-white transition-colors hover:bg-blue-800 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none"
+            className={`${primaryButton} flex-1 text-center text-sm`}
           >
             {mapsNavigateLabel(mapsTarget)}
           </a>

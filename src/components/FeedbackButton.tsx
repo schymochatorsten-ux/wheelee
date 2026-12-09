@@ -107,7 +107,7 @@ export function FeedbackButton({
               role="dialog"
               aria-modal="true"
               aria-labelledby="feedback-dialog-titel"
-              className="relative max-h-[90vh] w-full overflow-y-auto rounded-t-3xl bg-white p-4 pb-6 shadow-[0_-4px_24px_rgba(0,0,0,.25)] sm:max-w-lg sm:rounded-3xl dark:bg-neutral-900"
+              className="relative max-h-[90vh] w-full overflow-y-auto rounded-t-[1.75rem] bg-white p-5 pb-6 shadow-[0_-10px_40px_-8px_rgba(20,16,70,0.4)] ring-1 ring-black/[0.05] sm:max-w-lg sm:rounded-[1.75rem] dark:bg-neutral-900 dark:ring-white/10"
             >
               <div className="flex items-start gap-3">
                 <h2 id="feedback-dialog-titel" className="flex-1 text-lg font-semibold">

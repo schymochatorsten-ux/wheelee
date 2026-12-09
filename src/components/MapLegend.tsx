@@ -30,7 +30,7 @@ export function MapLegend() {
         <div
           id="karten-legende"
           // Dieselbe schwebende Fläche wie Leiste und Zielsuche (ToDo 9.31).
-          className={`${floatingPanel} max-w-72 p-3 text-sm`}
+          className={`${floatingPanel} max-w-72 p-4 text-sm`}
         >
           <h2 className="font-semibold">{t("legend.title")}</h2>
           <ul className="mt-2 space-y-2">
@@ -57,7 +57,8 @@ export function MapLegend() {
         onClick={() => setOpen((previous) => !previous)}
         aria-expanded={open}
         aria-controls="karten-legende"
-        className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full bg-white text-lg font-semibold shadow-lg focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:bg-neutral-900/95"
+        // Dieselbe schwebende Fläche wie alles über der Karte (2026-12-09).
+        className={`${floatingPanel} press flex h-11 w-11 items-center justify-center rounded-full! text-lg font-semibold focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none`}
       >
         <span aria-hidden="true">?</span>
         <span className="sr-only">{open ? t("legend.close") : t("legend.open")}</span>

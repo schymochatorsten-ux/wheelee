@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DEFAULT_LOCALE, localeTag, translator } from "@/i18n";
 import { getLocale } from "@/i18n/server";
+import { cardSurface } from "./ui/styles";
 
 /**
  * Rahmen für Impressum und Datenschutzerklärung (ToDo 10.2).
@@ -92,7 +93,7 @@ export async function LegalPage({
         {/* Große, eng gesetzte Überschrift wie in den Systemapps. */}
         <h1
           lang="de"
-          className="mt-3 text-[28px] leading-tight font-bold tracking-tight hyphens-auto"
+          className="mt-3 text-[32px] leading-tight font-bold tracking-tight hyphens-auto sm:text-[34px]"
         >
           {title}
         </h1>
@@ -109,7 +110,7 @@ export async function LegalPage({
         {locale !== DEFAULT_LOCALE && (
           <p
             lang={locale}
-            className="mt-3 rounded-xl bg-neutral-100/70 p-3 text-sm dark:bg-neutral-800/40"
+            className="mt-3 rounded-2xl bg-neutral-100/70 p-3.5 text-sm ring-1 ring-black/[0.04] dark:bg-white/[0.05] dark:ring-white/[0.06]"
           >
             {t("legal.germanOnly")}
           </p>
@@ -120,9 +121,14 @@ export async function LegalPage({
           nur aus Überschriften und Absätzen, und die sollen gleichmäßig
           atmen, egal in welcher Reihenfolge sie kommen.
         */}
+        {/*
+          Der Text liegt auf einer Fläche wie die Gruppen der Einstellungen
+          (2026-12-09): Lange Absätze direkt auf dem Farbverlauf lesen sich
+          unruhig, auf ruhigem Grund nicht.
+        */}
         <div
           lang="de"
-          className="mt-6 space-y-5 text-sm leading-relaxed [&_a]:underline [&_h2]:text-base [&_h2]:font-semibold [&_h3]:font-semibold [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5"
+          className={`mt-6 space-y-5 p-5 text-sm leading-relaxed sm:p-7 [&_a]:text-blue-800 [&_a]:underline [&_a]:underline-offset-2 dark:[&_a]:text-blue-300 [&_h2]:text-[17px] [&_h2]:font-semibold [&_h2]:tracking-tight [&_h3]:font-semibold [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5 ${cardSurface}`}
         >
           {children}
         </div>

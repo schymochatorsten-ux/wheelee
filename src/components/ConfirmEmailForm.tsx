@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useT } from "@/i18n/context";
+import { primaryButton } from "./ui/styles";
 
 /**
  * Adresswechsel bestätigen (ToDo 11.8). Token im Fragment, wie bei
@@ -67,12 +68,7 @@ export function ConfirmEmailForm() {
         <div className="flex flex-col gap-3">
           <p>{t("confirmEmail.intro")}</p>
           {error ? <p role="alert">{error}</p> : null}
-          <button
-            type="button"
-            onClick={confirm}
-            disabled={busy}
-            className="min-h-11 rounded-xl bg-blue-700 px-4 font-medium text-white"
-          >
+          <button type="button" onClick={confirm} disabled={busy} className={primaryButton}>
             {t("confirmEmail.submit")}
           </button>
         </div>

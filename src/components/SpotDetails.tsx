@@ -8,6 +8,7 @@ import { formatTimeRestriction, maxStay, restrictionState } from "@/lib/opening-
 import { spotTitle } from "@/lib/parking/display";
 import { uncertaintyReasons } from "@/lib/parking/certainty";
 import { DataDisclaimer } from "./DataDisclaimer";
+import { primaryButton } from "./ui/styles";
 import { FeedbackButton } from "./FeedbackButton";
 import { RatingButtons } from "./RatingButtons";
 import { FavoriteButton } from "./FavoriteButton";
@@ -113,14 +114,17 @@ export function SpotDetails({
       role="dialog"
       aria-modal="false"
       aria-labelledby="spot-details-title"
-      className="pointer-events-auto absolute inset-x-0 bottom-0 z-[1000] max-h-[70vh] overflow-y-auto rounded-t-3xl bg-white p-4 pt-2 pb-6 shadow-[0_-4px_24px_rgba(0,0,0,.18)] sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-96 sm:rounded-3xl sm:pt-4 dark:bg-neutral-900"
+      className="pointer-events-auto absolute inset-x-0 bottom-0 z-[1000] max-h-[70vh] overflow-y-auto rounded-t-[1.75rem] bg-white p-5 pt-2 pb-6 shadow-[0_-10px_40px_-8px_rgba(20,16,70,0.35)] ring-1 ring-black/[0.05] sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-96 sm:rounded-[1.75rem] sm:pt-5 sm:shadow-[0_20px_50px_-12px_rgba(20,16,70,0.45)] dark:bg-neutral-900 dark:ring-white/10"
     >
       <div
         aria-hidden="true"
-        className="mx-auto mb-2 h-1 w-9 rounded-full bg-neutral-300 sm:hidden dark:bg-neutral-700"
+        className="mx-auto mb-3 h-[5px] w-10 rounded-full bg-neutral-300 sm:hidden dark:bg-white/20"
       />
       <div className="flex items-start gap-3">
-        <h2 id="spot-details-title" className="flex-1 text-lg leading-snug font-semibold">
+        <h2
+          id="spot-details-title"
+          className="flex-1 text-xl leading-snug font-bold tracking-tight"
+        >
           {spotTitle(spot)}
         </h2>
         <button
@@ -129,13 +133,18 @@ export function SpotDetails({
           onClick={onClose}
           aria-label={t("details.close")}
           // Gefülltes Rund wie das Schließzeichen der Systemapps (ToDo 9.31).
-          className="-mt-1 -mr-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-neutral-200/70 text-xl text-neutral-600 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:bg-neutral-800 dark:text-neutral-300"
+          className="press -mt-1 -mr-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-neutral-200/70 text-xl text-neutral-600 hover:bg-neutral-200 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:bg-white/10 dark:text-neutral-300 dark:hover:bg-white/15"
         >
           ×
         </button>
       </div>
 
-      <dl className="mt-3 space-y-1.5 text-sm">
+      {/*
+        Die Angaben als eingelassene Gruppe wie in den Systemapps
+        (2026-12-09): eine ruhige Fläche, in der Bezeichnung und Wert
+        zusammenstehen, statt loser Zeilen auf dem Blatt.
+      */}
+      <dl className="mt-3 space-y-1.5 rounded-2xl bg-neutral-100/80 p-3.5 text-sm dark:bg-white/[0.05]">
         {spot.note && (
           <div className="flex gap-2">
             <dt className="text-neutral-500">{t("details.note")}</dt>
@@ -269,7 +278,7 @@ export function SpotDetails({
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 flex min-h-12 items-center justify-center rounded-xl bg-blue-700 px-4 font-medium text-white hover:bg-blue-800 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none"
+          className={`${primaryButton} mt-4 min-h-12! w-full`}
         >
           {mapsLabel(mapsTarget, locale)}
         </a>

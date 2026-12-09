@@ -51,7 +51,7 @@ export default function StaedteIndex() {
           Zurück zur Karte
         </Link>
 
-        <h1 className="mt-3 text-[28px] leading-tight font-bold tracking-tight">
+        <h1 className="mt-3 text-[32px] leading-tight font-bold tracking-tight sm:text-[34px]">
           Behindertenparkplätze nach Stadt
         </h1>
         <p className="mt-3 text-sm leading-relaxed">

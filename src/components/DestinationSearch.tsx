@@ -155,7 +155,7 @@ function ChevronUpIcon() {
 const PANEL = floatingPanel;
 
 const ICON_BUTTON =
-  "flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:hover:bg-neutral-800 dark:hover:text-neutral-100";
+  "press flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:hover:bg-white/10 dark:hover:text-neutral-100";
 
 export function DestinationSearch({
   destination,
@@ -566,7 +566,7 @@ export function DestinationSearch({
             <button
               type="button"
               onClick={() => void search(query.trim())}
-              className="min-h-11 shrink-0 rounded-xl bg-neutral-200/80 px-2.5 text-xs font-medium focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:bg-neutral-800"
+              className="press min-h-11 shrink-0 rounded-xl bg-neutral-200/70 px-2.5 text-xs font-medium focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none dark:bg-white/10"
             >
               {t("search.retry")}
             </button>

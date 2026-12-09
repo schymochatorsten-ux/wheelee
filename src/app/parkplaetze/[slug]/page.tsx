@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { headers } from "next/headers";
 import { translator } from "@/i18n";
 import { getLocale } from "@/i18n/server";
+import { cardSurface, primaryButton } from "@/components/ui/styles";
 import { spotTitle } from "@/lib/parking/display";
 import { getCities, spotsOfCity } from "@/lib/parking/spots";
 
@@ -163,7 +164,7 @@ export default async function CityPage({ params }: Props) {
           {t("error.backToMap")}
         </Link>
 
-        <h1 className="mt-3 text-[28px] leading-tight font-bold tracking-tight text-blue-800 dark:text-blue-200">
+        <h1 className="mt-3 text-[32px] leading-tight font-bold tracking-tight text-blue-800 sm:text-[34px] dark:text-blue-200">
           {t("city.title", vars)}
         </h1>
         <p className="mt-3 text-lg leading-snug">{t("city.intro", vars)}</p>
@@ -182,12 +183,12 @@ export default async function CityPage({ params }: Props) {
 
         <Link
           href={`/?stadt=${encodeURIComponent(slug)}`}
-          className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-blue-700 px-4 text-sm font-medium text-white hover:bg-blue-800 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none"
+          className={`${primaryButton} mt-4 text-sm`}
         >
           {t("city.openMap")}
         </Link>
 
-        <section className="mt-6 rounded-2xl border border-neutral-200/70 bg-white p-4 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+        <section className={`mt-6 p-5 ${cardSurface}`}>
           <h2 className="text-base font-semibold">{t("city.list", vars)}</h2>
           <ul className="mt-2 space-y-1 text-sm">
             {rows.map((spot) => (

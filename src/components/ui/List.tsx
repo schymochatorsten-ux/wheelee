@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import { cardSurface } from "./styles";
 
 /**
  * Die Bausteine der Oberfläche nach dem Vorbild der Apple-Systemapps
@@ -61,26 +62,30 @@ export function ListGroup({
   return (
     <section aria-labelledby={headingId}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-4">
+        {/*
+          **Gestaltung 2026-12-09:** Die Überschrift ist fett und in normaler
+          Schreibung statt klein und gesperrt – so im Vorbild, das Torsten
+          gezeigt hat, und so in den neueren Systemapps. Sie liest sich als
+          Titel der Gruppe statt als Fußnote darüber.
+        */}
         <h2
           id={headingId}
-          className="text-xs font-semibold tracking-wide text-neutral-600 uppercase dark:text-neutral-400"
+          className="text-[15px] font-semibold tracking-tight text-neutral-900 dark:text-white"
         >
           {title}
         </h2>
         {aside}
       </div>
-      <div
-        className={`mt-1.5 rounded-2xl border border-neutral-200/70 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-900 ${clip ? "overflow-hidden" : ""}`}
-      >
+      <div className={`mt-2 ${cardSurface} ${clip ? "overflow-hidden" : ""}`}>
         {/*
           Die Trennlinie sitzt zwischen den Zeilen und nicht um sie herum: So
           beginnt sie wie in den Systemapps erst hinter der Beschriftung und
           die Gruppe bleibt ein Block.
         */}
-        <div className="divide-y divide-neutral-200/70 dark:divide-neutral-800">{children}</div>
+        <div className="divide-y divide-black/[0.06] dark:divide-white/[0.07]">{children}</div>
       </div>
       {footer ? (
-        <p className="mt-1.5 px-4 text-xs leading-snug text-neutral-600 dark:text-neutral-400">
+        <p className="mt-2 px-4 text-xs leading-snug text-neutral-600 dark:text-neutral-400">
           {footer}
         </p>
       ) : null}
@@ -154,12 +159,12 @@ export function Switch({
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={`relative inline-flex h-[31px] w-[51px] shrink-0 items-center rounded-full focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none motion-safe:transition-colors ${
-        checked ? "bg-blue-700" : "bg-neutral-300 dark:bg-neutral-700"
+        checked ? "bg-linear-to-b from-blue-600 to-blue-700" : "bg-neutral-300 dark:bg-white/15"
       }`}
     >
       <span
         aria-hidden="true"
-        className={`absolute top-[2px] left-[2px] h-[27px] w-[27px] rounded-full bg-white shadow motion-safe:transition-transform ${
+        className={`absolute top-[2px] left-[2px] h-[27px] w-[27px] rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.2),0_0_0_0.5px_rgba(0,0,0,0.04)] motion-safe:transition-transform motion-safe:duration-200 ${
           checked ? "translate-x-[20px]" : "translate-x-0"
         }`}
       />
@@ -282,7 +287,7 @@ export function Segmented<T extends string>({
     <div
       role="radiogroup"
       aria-label={label}
-      className="flex w-full gap-0.5 rounded-xl bg-neutral-200/80 p-0.5 text-[13px] font-medium dark:bg-neutral-800/80"
+      className="flex w-full gap-0.5 rounded-xl bg-neutral-200/70 p-0.5 text-[13px] font-medium dark:bg-black/30"
     >
       {options.map((option) => (
         <button
@@ -293,10 +298,10 @@ export function Segmented<T extends string>({
           onClick={() => onChange(option.value)}
           className={`min-h-9 flex-1 rounded-[0.6rem] px-2 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none motion-safe:transition-colors ${
             value === option.value
-              ? // Im Dunkelmodus die dunklere Fläche – die Grauwerte sind in
-                // `globals.css` gedreht, helles Grau trüge weiße Schrift nur
-                // mit 2,6 : 1 (9.7 verlangt 4,5 : 1).
-                "bg-white text-neutral-900 shadow-sm dark:bg-neutral-950 dark:text-white"
+              ? // Im Dunkelmodus die hellere Kachel aus der Vertiefung, wie in
+                // iOS (2026-12-09). `neutral-700` ist dort #403d86 und trägt
+                // weiße Schrift mit 9,4 : 1 (9.7 verlangt 4,5 : 1).
+                "bg-white text-neutral-900 shadow-sm shadow-black/10 dark:bg-neutral-700 dark:text-white"
               : "text-neutral-700 dark:text-neutral-300"
           }`}
         >

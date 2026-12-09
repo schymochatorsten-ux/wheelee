@@ -66,9 +66,11 @@ export const viewport: Viewport = {
    * Akkustand. Den Abstand setzt der `body` unten.
    */
   viewportFit: "cover",
+  // Die Grundfarben aus `globals.css` (2026-12-09), damit die Leiste des
+  // Browsers nahtlos in die Seite übergeht statt als weißer/schwarzer Streifen.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f5ff" },
+    { media: "(prefers-color-scheme: dark)", color: "#09081f" },
   ],
 };
 

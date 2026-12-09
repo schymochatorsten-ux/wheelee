@@ -64,7 +64,7 @@ export function DataDisclaimer({ importedAt = null, variant = "kurz" }: DataDisc
     <section
       aria-labelledby="disclaimer-heading"
       lang={locale}
-      className="rounded-2xl border border-l-4 border-blue-300/60 border-l-amber-400 bg-blue-50/80 p-4 text-sm text-neutral-900 dark:border-blue-700/50 dark:border-l-amber-400 dark:bg-blue-950/50 dark:text-neutral-100"
+      className="rounded-[1.25rem] border-l-4 border-l-amber-400 bg-amber-50/85 p-4 text-sm text-neutral-900 shadow-[0_10px_30px_-14px_rgba(120,70,0,0.25)] ring-1 ring-amber-500/20 dark:bg-amber-400/[0.07] dark:text-neutral-100 dark:ring-amber-300/15"
     >
       <h2 id="disclaimer-heading" className="font-semibold">
         {t("disclaimer.heading")}

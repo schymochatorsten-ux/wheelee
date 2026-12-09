@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useT } from "@/i18n/context";
+import { primaryButton } from "./ui/styles";
 
 /**
  * Einladung annehmen (ToDo 18.2).
@@ -87,11 +88,7 @@ export function InvitationForm() {
             />
           </label>
           {error ? <p role="alert">{error}</p> : null}
-          <button
-            type="submit"
-            disabled={busy}
-            className="min-h-11 rounded-xl bg-blue-700 px-4 font-medium text-white"
-          >
+          <button type="submit" disabled={busy} className={primaryButton}>
             {t("invitation.submit")}
           </button>
         </form>

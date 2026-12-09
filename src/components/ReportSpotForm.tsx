@@ -2,7 +2,14 @@
 
 import { useState } from "react";
 import { useT } from "@/i18n/context";
-import { fieldClass, hintClass, labelClass, primaryButton, secondaryButton } from "./ui/styles";
+import {
+  fieldClass,
+  floatingPanel,
+  hintClass,
+  labelClass,
+  primaryButton,
+  secondaryButton,
+} from "./ui/styles";
 
 /**
  * Einen fehlenden Parkplatz melden (ToDo 8.11).
@@ -75,10 +82,7 @@ export function ReportSpotForm({ center, signedIn, onClose, onReported }: Report
   };
 
   return (
-    <section
-      aria-labelledby="report-spot-title"
-      className="w-full rounded-2xl bg-white p-4 shadow-md dark:bg-neutral-900"
-    >
+    <section aria-labelledby="report-spot-title" className={`${floatingPanel} w-full p-4`}>
       <div className="flex items-start gap-3">
         <h2 id="report-spot-title" className="flex-1 text-base font-semibold">
           {t("report.title")}

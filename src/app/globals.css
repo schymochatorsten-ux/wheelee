@@ -43,7 +43,7 @@
 }
 
 :root[data-theme="dark"] {
-  --background: #0a0928;
+  --background: #09081f;
   --foreground: #ecebff;
   --color-blue-800: #8d7bff;
   --color-blue-300: #b9afff;
@@ -63,17 +63,33 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  /*
+   * **Auf Apple-Geräten die Systemschrift** (Gestaltung 2026-12-09, Wunsch:
+   * „stark an Apple-Apps anlehnen“). `-apple-system` ist San Francisco, die
+   * Schrift der Systemapps – sie liegt auf iPhone und Mac schon vor, kostet
+   * also nichts. Alle anderen Geräte kennen den Namen nicht und fallen auf
+   * Geist zurück, wie bisher.
+   */
+  --font-sans: -apple-system, BlinkMacSystemFont, var(--font-geist-sans), system-ui, sans-serif;
 }
 
 body {
   background: var(--background);
+  /*
+   * Der Hintergrund trägt die Farbwelt: ein violetter Schein oben links, ein
+   * türkiser unten rechts, dazwischen Ruhe. Nur Verläufe, keine Bilder – das
+   * kostet keinen Abruf.
+   */
   background-image:
-    radial-gradient(900px 600px at 0% 0%, rgba(109, 87, 242, 0.28), transparent 70%),
-    radial-gradient(900px 700px at 100% 100%, rgba(20, 150, 170, 0.22), transparent 70%);
+    radial-gradient(1100px 700px at -10% -10%, rgba(109, 87, 242, 0.22), transparent 65%),
+    radial-gradient(800px 600px at 110% 0%, rgba(160, 120, 255, 0.12), transparent 60%),
+    radial-gradient(1000px 800px at 110% 110%, rgba(20, 160, 180, 0.16), transparent 65%);
   background-attachment: fixed;
   color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-sans);
+  /* Apple setzt Text etwas enger; bei Geist sieht das genauso ruhig aus. */
+  letter-spacing: -0.006em;
+  -webkit-tap-highlight-color: transparent;
   /* Die Karte übernimmt das Scrollen; der Seitenrahmen bleibt stehen. */
   overscroll-behavior: none;
   /*
@@ -84,6 +100,43 @@ body {
    * weil der Text dann beim Lesen wegrutscht.
    */
   overflow-x: hidden;
+}
+
+/* Markierter Text in der Farbe der App statt im Systemblau. */
+::selection {
+  background: rgba(109, 87, 242, 0.28);
+}
+
+/*
+ * Schlanke, runde Scrollbalken wie auf dem Mac – auf Windows sind die
+ * Standardbalken breite graue Streifen, die jede Einstellungsseite teilen.
+ * Telefone zeichnen ohnehin ihre eigenen.
+ */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(85, 82, 127, 0.35) transparent;
+}
+
+:root[data-theme="dark"] * {
+  scrollbar-color: rgba(184, 182, 226, 0.25) transparent;
+}
+
+/*
+ * Eine fühlbare Rückmeldung beim Antippen, wie in den Systemapps: Knöpfe
+ * geben kurz nach. Nur ohne `prefers-reduced-motion` (9.6) und nur für
+ * Knöpfe und Verweise mit Fläche – Fließtext-Verweise bleiben, wie sie sind.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .press {
+    transition:
+      transform 120ms ease,
+      background-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .press:active:not(:disabled) {
+    transform: scale(0.97);
+  }
 }
 
 /* Leaflet bringt eigene Styles mit; hier nur, was die Marker brauchen. */
@@ -145,11 +198,22 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #5b45e0;
-  box-shadow: 0 0 0 4px rgba(91, 69, 224, 0.3);
+  /*
+   * Ein leichter Verlauf von oben nach unten gibt dem Kreis Tiefe wie den
+   * Bündeln in Apple Karten. Beide Enden tragen weiße Schrift mit mehr als
+   * 4,5 : 1 (#6d57f2 4,9 : 1, #4b36c9 7,9 : 1) – die Messung aus 9.7 gilt
+   * weiter. Der weiße Rand ersetzt den hellen Hof: Er trennt zwei Bündel
+   * schärfer und steht auf jedem Kartenuntergrund.
+   */
+  background: linear-gradient(180deg, #6d57f2 0%, #4b36c9 100%);
+  border: 2px solid #fff;
+  box-shadow:
+    0 0 0 3px rgba(91, 69, 224, 0.25),
+    0 4px 10px rgba(20, 12, 70, 0.35);
   color: #fff;
-  font-weight: 600;
+  font-weight: 650;
   font-size: 14px;
+  letter-spacing: -0.01em;
 }
 
 .leaflet-container .wheelee-cluster span {
@@ -162,13 +226,25 @@ body {
 }
 
 /* Die Attribution muss lesbar bleiben (ODbL). */
+.leaflet-container {
+  font-family: var(--font-sans);
+}
+
 .leaflet-container .leaflet-control-attribution {
   font-size: 11px;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.9);
+  /* Als kleine Pille in der Ecke statt als kantiger Streifen. */
+  border-top-left-radius: 10px;
+  padding: 2px 8px;
+}
+
+/* Verweise im App-Violett statt im Leaflet-Türkis (6,2 : 1 auf Weiß). */
+.leaflet-container .leaflet-control-attribution a {
+  color: #5b45e0;
 }
 
 :root[data-theme="dark"] .leaflet-container .leaflet-control-attribution {
-  background: rgba(10, 10, 10, 0.85);
+  background: rgba(14, 12, 46, 0.9);
   color: #d4d4d4;
 }
 

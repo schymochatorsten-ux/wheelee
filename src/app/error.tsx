@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useT } from "@/i18n/context";
+import { primaryButton } from "@/components/ui/styles";
 
 /**
  * Was dasteht, wenn in der Oberfläche etwas abstürzt (ToDo 12.6).
@@ -26,11 +27,7 @@ export default function Error({ reset }: { error: Error; reset: () => void }) {
         </p>
 
         <div className="mt-6 flex flex-col items-stretch gap-2">
-          <button
-            type="button"
-            onClick={reset}
-            className="min-h-11 rounded-xl bg-blue-700 px-4 font-medium text-white hover:bg-blue-800 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none"
-          >
+          <button type="button" onClick={reset} className={primaryButton}>
             {t("error.retry")}
           </button>
           <Link

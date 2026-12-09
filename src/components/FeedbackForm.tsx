@@ -6,7 +6,7 @@ import { localeTag } from "@/i18n";
 import type { ParkingSpot } from "@/lib/types";
 import { spotTitle } from "@/lib/parking/display";
 import { deviceId } from "@/lib/device";
-import { segmentGroup, segmentItem } from "./ui/styles";
+import { primaryButton, segmentGroup, segmentItem } from "./ui/styles";
 import {
   CONTACT_HINT,
   CONTACT_PRIVACY,
@@ -293,11 +293,7 @@ export function FeedbackForm({
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <button
-          type="submit"
-          disabled={sending}
-          className="min-h-12 flex-1 rounded-xl bg-blue-700 px-4 font-medium text-white hover:bg-blue-800 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-60"
-        >
+        <button type="submit" disabled={sending} className={`${primaryButton} min-h-12! flex-1`}>
           {sending ? t("feedback.sending") : t("feedback.submit")}
         </button>
         {onDone && (
