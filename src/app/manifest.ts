@@ -16,9 +16,11 @@ export default function manifest(): MetadataRoute.Manifest {
     description: t("meta.description"),
     start_url: "/",
     display: "standalone",
-    // Dunkel ist die Vorgabe der App; der Startbildschirm soll dazu passen.
-    background_color: "#0a0a0a",
-    theme_color: "#0a0a0a",
+    // Dunkel ist die Vorgabe der App (`DEFAULT_THEME`); der Startbildschirm
+    // soll dazu passen. Dieselbe Farbe wie `--background` im Dunkelmodus und
+    // `themeColor` in `layout.tsx` – beim Ändern alle drei zusammen.
+    background_color: "#131314",
+    theme_color: "#131314",
     lang: "de",
     dir: "ltr",
     orientation: "any",

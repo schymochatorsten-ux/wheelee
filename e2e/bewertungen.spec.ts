@@ -205,22 +205,49 @@ test.describe("Bewertungen", () => {
      * vergessen.
      */
     /*
-     * **Erst warten, bis die Liste zum Standort passt** (gemessen 2026-10-23,
-     * als der Test gelegentlich rot wurde). Bis der Standort da ist, zeigt die
-     * Karte „Nächster Parkplatz" einen vorgerenderten Platz (Hamburg); danach
-     * springt sie auf den nächsten bei Köln. Laut Ablaufprotokoll (Trace) des
-     * Fehlschlags wurde die Stimme auf `hamburg-…` abgegeben und die Detailansicht beim
-     * zweiten Öffnen für `koeln-…` geöffnet – die Stimme war nicht verloren,
-     * der Test sah einen anderen Parkplatz.
+     * **Ein eigener Platz an einer eigenen Stelle, und der Test wartet auf
+     * seinen Namen** – gemessen zweimal, am 2026-10-23 und am 2026-12-10.
+     *
+     * Bis der Standort da ist, zeigt „Nächster Parkplatz" einen vorgerenderten
+     * Platz (Hamburg); danach springt der Vorschlag nach Köln. Laut Trace ging
+     * die Stimme beide Male an `hamburg-…`, und beim zweiten Öffnen stand ein
+     * anderer Platz da („0 Stimmen", nicht gedrückt). Die Abhilfe vom
+     * 2026-10-23 – auf die Antwort von `/api/spots?lat=…` warten – reichte
+     * nicht: Die Antwort ist da, bevor die Anzeige umspringt.
+     *
+     * Ein eigener Platz löst zugleich das zweite Problem: Am Kölner
+     * Standardstandort stimmen und melden andere Dateien parallel
+     * (`unsicher.spec.ts` legt dort Plätze an), und gemeldete Testplätze
+     * bleiben über Läufe hinweg in der Datenbank – das Aufräumen löscht nur
+     * die Konten. Deshalb liegt die Stelle **je Lauf woanders** (bis gut 1 km
+     * südwestlich, `unsicher.spec.ts` geht nach Nordosten): Ein Platz aus einem
+     * früheren Lauf liegt dann nicht gleich weit weg.
      */
-    const nahe = page.waitForResponse((antwort) => /\/api\/spots\?lat=50/u.test(antwort.url()));
+    const name = `Stimmenstraße ${Date.now()}`;
+    const versatz = (Date.now() % 10_000) * 1e-6;
+    const stelle = { lat: KOELN.latitude - versatz, lng: KOELN.longitude - versatz };
+    await page.context().setGeolocation({ latitude: stelle.lat, longitude: stelle.lng });
+
+    // `page.request` teilt die Cookies mit der Seite: danach ist sie angemeldet.
+    expect(
+      (await page.request.post("/api/auth/login", { data: KONTO, headers: herkunft() })).status(),
+    ).toBe(200);
+    const gemeldet = await page.request.post("/api/spots/melden", {
+      data: { label: name, lat: stelle.lat, lng: stelle.lng, spotCount: 1 },
+      headers: herkunft(),
+    });
+    expect(gemeldet.status()).toBe(201);
+
     await page.goto("/");
     await devLeisteDurchklickbarMachen(page);
-    await anmelden(page);
-    await nahe;
+    await expect(page.getByRole("button", { name: new RegExp(name, "u") })).toBeVisible();
     await page.getByRole("button", { name: "Details" }).first().click();
+    await expect(
+      page.getByRole("dialog").getByRole("heading", { name: new RegExp(name, "u") }),
+    ).toBeVisible();
 
     const existiert = page.getByRole("dialog").getByRole("button", { name: /^Existiert,/u });
+    await expect(existiert).toBeEnabled();
     const vorher = await stimmen(existiert);
 
     await existiert.click();
@@ -228,6 +255,9 @@ test.describe("Bewertungen", () => {
 
     await page.getByRole("button", { name: "Details schließen" }).click();
     await page.getByRole("button", { name: "Details" }).first().click();
+    await expect(
+      page.getByRole("dialog").getByRole("heading", { name: new RegExp(name, "u") }),
+    ).toBeVisible();
 
     const wieder = page.getByRole("dialog").getByRole("button", { name: /^Existiert,/u });
     await expect(wieder).toHaveAttribute("aria-pressed", "true");
