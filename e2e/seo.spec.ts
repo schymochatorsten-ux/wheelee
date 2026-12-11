@@ -7,10 +7,16 @@ import { expect, test } from "@playwright/test";
  */
 
 test.describe("Suchmaschinen", () => {
-  test("robots.txt nennt die Sitemap und sperrt nur die Schnittstellen", async ({ request }) => {
+  test("robots.txt nennt die Sitemap und sperrt nur Schnittstellen und Vorabdaten", async ({
+    request,
+  }) => {
     const text = await (await request.get("/robots.txt")).text();
     expect(text).toContain("Sitemap: https://wheelee.de/sitemap.xml");
     expect(text).toContain("Disallow: /api/");
+    // Die Vorabdaten von Next.js, nicht die Seiten selbst (ToDo 19.19).
+    expect(text).toContain("Disallow: /*_rsc=");
+    expect(text).not.toMatch(/^Disallow: \/parkplaetze/mu);
+    expect(text).not.toMatch(/^Disallow: \/$/mu);
   });
 
   test("die Sitemap führt feste Seiten und Städte auf", async ({ request }) => {
