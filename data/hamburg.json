@@ -9,6 +9,8 @@
   },
   "source": "Behindertenstellplätze Hamburg – Hamburg (nicht angegeben)",
   "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+  "sourceNote": "Quelle: Freie und Hansestadt Hamburg, Behörde für Verkehr und Mobilitätswende",
+  "sourceUrl": "https://geodienste.hamburg.de/wfs_behindertenstellplaetze?service=WFS&request=GetCapabilities",
   "generatedAt": "2026-12-11",
   "spots": [
     {

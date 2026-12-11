@@ -107,10 +107,14 @@ async function importCity(city: WfsCity) {
   const features = await fetchFeatures(city);
   console.log(`WFS-Objekte: ${features.length}`);
 
-  const overrides = await readJson<{ spots?: Record<string, Partial<ParkingSpot>> }>(
-    cityPaths(city.slug).overrides,
-    {},
-  );
+  // Lizenz, Quellenvermerk und Datensatz-Verweis stehen in den Overrides
+  // (2d.15, 10.27) – ohne sie schriebe dieser ältere Weg Frankfurt ohne Lizenz.
+  const overrides = await readJson<{
+    license?: string;
+    sourceNote?: string;
+    sourceUrl?: string;
+    spots?: Record<string, Partial<ParkingSpot>>;
+  }>(cityPaths(city.slug).overrides, {});
 
   const spots: ParkingSpot[] = [];
   let withoutGeometry = 0;
@@ -163,6 +167,9 @@ async function importCity(city: WfsCity) {
       {
         city: { slug: city.slug, name: city.name, center: city.center },
         source: city.source,
+        ...(overrides.license ? { license: overrides.license } : {}),
+        ...(overrides.sourceNote ? { sourceNote: overrides.sourceNote } : {}),
+        ...(overrides.sourceUrl ? { sourceUrl: overrides.sourceUrl } : {}),
         generatedAt: new Date().toISOString().slice(0, 10),
         spots,
       },

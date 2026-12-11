@@ -60,11 +60,46 @@ export function licenseOf(seed: { source: string; license?: string | null }): st
 }
 
 /**
- * Attributionszeile für eine Stadt: Titel und Lizenz, so wie sie unter der
- * Karte und in der Quellenliste stehen soll.
+ * Attributionszeile für eine Stadt: Titel, Quellenvermerk und Lizenz, so wie
+ * sie unter der Karte und in der Quellenliste stehen soll.
+ *
+ * `sourceNote` ist der Quellenvermerk im Wortlaut, den der Bereitsteller
+ * verlangt (ToDo 10.27) – die Datenlizenz Deutschland – Namensnennung macht
+ * ihn zur Bedingung, wenn er angegeben ist („Bezeichnung des Bereitstellers
+ * nach dessen Maßgabe“). Er steht in `data/<stadt>.overrides.json` und wird
+ * beim Import in die Seed-Datei übernommen.
  */
-export function attributionOf(seed: { source: string; license?: string | null }): string {
+export function attributionOf(seed: {
+  source: string;
+  license?: string | null;
+  sourceNote?: string | null;
+}): string {
   const { title } = splitSource(seed.source);
+  const note = seed.sourceNote?.trim();
+  const named = note ? `${title} – ${note}` : title;
   const license = licenseOf(seed);
-  return license ? `${title} (${license})` : title;
+  return license ? `${named} (${license})` : named;
+}
+
+/**
+ * Lizenztexte der Lizenzen, die im Bestand vorkommen. Die Datenlizenz
+ * Deutschland – Namensnennung verlangt ausdrücklich den „Verweis auf den
+ * Lizenztext“; für die übrigen ist der Link schlicht hilfreich. Unbekannte
+ * Lizenzen bekommen keinen Link statt eines geratenen.
+ */
+const LICENSE_URLS: [RegExp, string][] = [
+  [
+    /Datenlizenz Deutschland – Namensnennung – Version 2\.0/u,
+    "https://www.govdata.de/dl-de/by-2-0",
+  ],
+  [/Datenlizenz Deutschland – Zero – Version 2\.0/u, "https://www.govdata.de/dl-de/zero-2-0"],
+  [/Creative Commons Namensnennung 4\.0/u, "https://creativecommons.org/licenses/by/4.0/deed.de"],
+  [/Creative Commons Zero|CC0/u, "https://creativecommons.org/publicdomain/zero/1.0/deed.de"],
+  [/Open Database License|ODbL/u, "https://opendatacommons.org/licenses/odbl/"],
+];
+
+/** Adresse des Lizenztextes, oder `null`, wenn die Lizenz nicht bekannt ist. */
+export function licenseUrlOf(license: string | null): string | null {
+  if (!license) return null;
+  return LICENSE_URLS.find(([pattern]) => pattern.test(license))?.[1] ?? null;
 }

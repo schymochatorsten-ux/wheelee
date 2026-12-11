@@ -1,5 +1,8 @@
 {
   "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
   "licenseSource": "https://kommisdd.dresden.de/net3/public/ogcsl.ashx?Service=Ikx&RenderHint=TargetISOWFS&NODEID=1462&",
-  "licenseCheckedAt": "2026-12-11"
+  "licenseCheckedAt": "2026-12-11",
+  "sourceNote": "Quelle: Geodaten Sachsen",
+  "sourceUrl": "https://kommisdd.dresden.de/net3/public/ogcsl.ashx?Service=Ikx&RenderHint=TargetISOWFS&NODEID=1462&",
+  "sourceNoteCheckedAt": "2026-12-11"
 }

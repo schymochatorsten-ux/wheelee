@@ -9,6 +9,8 @@
   },
   "source": "Behindertenparkplätze (Mobilitätsreferat München) – München (Datenlizenz Deutschland – Namensnennung – Version 2.0)",
   "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+  "sourceNote": "Quelle: Landeshauptstadt München – opendata.muenchen.de",
+  "sourceUrl": "https://opendata.muenchen.de/dataset/behindertenparkplaetze",
   "generatedAt": "2026-12-06",
   "spots": [
     {

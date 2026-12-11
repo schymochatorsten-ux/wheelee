@@ -20,6 +20,10 @@ export interface SeedFile {
   source: string;
   /** Lizenz der Quelle. Fehlt bei Dateien, die vor 2026-10-10 erzeugt wurden. */
   license?: string | null;
+  /** Quellenvermerk im Wortlaut des Bereitstellers (ToDo 10.27), nur wo er einen verlangt. */
+  sourceNote?: string | null;
+  /** Verweis auf den Datensatz (Metadaten oder Dienst), wo die Lizenz ihn verlangt. */
+  sourceUrl?: string | null;
   generatedAt: string;
   spots: ParkingSpot[];
 }
@@ -38,6 +42,12 @@ export interface CityInfo {
   attribution: string;
   /** Lizenz im Klartext, `null` wenn die Quelle keine nennt. */
   license: string | null;
+  /**
+   * Verweis auf den Datensatz, nur bei amtlichen Quellen, deren Lizenz ihn
+   * verlangt (ToDo 10.27). Fehlt sonst ganz, damit er nicht für jede Stadt
+   * ins erste HTML geschrieben wird (vgl. 19.9).
+   */
+  sourceUrl?: string;
   /** Tag des Imports (ISO), damit niemand veraltete Daten für aktuell hält. */
   importedAt: string;
   /** Anzahl der Standorte dieser Stadt. */
@@ -56,6 +66,7 @@ export function getCities(): CityInfo[] {
     ...seed.city,
     attribution: attributionOf(seed),
     license: licenseOf(seed),
+    ...(seed.sourceUrl ? { sourceUrl: seed.sourceUrl } : {}),
     importedAt: seed.generatedAt,
     spotCount: seed.spots.length,
     spaceCount: seed.spots.reduce((sum, spot) => sum + spot.spotCount, 0),

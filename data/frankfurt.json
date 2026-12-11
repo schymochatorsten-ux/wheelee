@@ -9,6 +9,8 @@
   },
   "source": "WFS Parken in der Stadt Frankfurt am Main – Frankfurt am Main (nicht angegeben)",
   "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+  "sourceNote": "Quelle: Stadt Frankfurt am Main, www.frankfurt.de",
+  "sourceUrl": "https://geodatenkatalog.frankfurt.de/geonetwork/srv/api/records/5f02f6f8-e9f4-431d-a610-d6b6ab24b1f1/formatters/xml",
   "generatedAt": "2026-11-01",
   "spots": [
     {

@@ -1,5 +1,8 @@
 {
   "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
   "licenseSource": "https://geoportal.freiburg.de/wfs/gut_parken/gut_parken?service=WFS&request=GetCapabilities",
-  "licenseCheckedAt": "2026-12-11"
+  "licenseCheckedAt": "2026-12-11",
+  "sourceNote": "Datengrundlage: Stadt Freiburg, www.freiburg.de",
+  "sourceUrl": "https://geoportal.freiburg.de/wfs/gut_parken/gut_parken?service=WFS&request=GetCapabilities",
+  "sourceNoteCheckedAt": "2026-12-11"
 }

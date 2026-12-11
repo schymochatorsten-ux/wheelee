@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
+import { licenseUrlOf } from "@/lib/parking/license";
 import { getCities } from "@/lib/parking/spots";
 
 /**
@@ -33,16 +34,24 @@ function ohneLizenz(attribution: string, license: string | null): string {
     : attribution;
 }
 
+/** Lizenzname, verlinkt auf den Lizenztext, wo er bekannt ist (ToDo 10.27). */
+function Lizenz({ license }: { license: string | null }) {
+  if (!license) return <>Lizenz nicht angegeben</>;
+  const url = licenseUrlOf(license);
+  return url ? <a href={url}>{license}</a> : <>{license}</>;
+}
+
 export default function Quellen() {
   const groups = new Map<
     string,
-    { attribution: string; license: string | null; cities: string[] }
+    { attribution: string; license: string | null; sourceUrl?: string; cities: string[] }
   >();
   for (const city of getCities()) {
-    const key = `${city.attribution}\u0000${city.license ?? ""}`;
+    const key = `${city.attribution}\u0000${city.license ?? ""}\u0000${city.sourceUrl ?? ""}`;
     const group = groups.get(key) ?? {
       attribution: city.attribution,
       license: city.license,
+      sourceUrl: city.sourceUrl,
       cities: [],
     };
     group.cities.push(city.name);
@@ -73,9 +82,16 @@ export default function Quellen() {
         </p>
         <ul>
           {sorted.map((group) => (
-            <li key={`${group.attribution}${group.license}`}>
-              <strong>{ohneLizenz(group.attribution, group.license)}</strong>
-              {group.license ? ` – ${group.license}` : " – Lizenz nicht angegeben"} (
+            <li key={`${group.attribution}${group.license}${group.sourceUrl}`}>
+              <strong>
+                {group.sourceUrl ? (
+                  <a href={group.sourceUrl}>{ohneLizenz(group.attribution, group.license)}</a>
+                ) : (
+                  ohneLizenz(group.attribution, group.license)
+                )}
+              </strong>
+              {" – "}
+              <Lizenz license={group.license} /> (
               {group.cities.length === 1 ? "1 Stadt" : `${group.cities.length} Städte`}
               {group.cities.length <= 12 ? `: ${group.cities.join(", ")}` : ""})
             </li>

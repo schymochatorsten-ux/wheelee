@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { attributionOf, licenseOf, splitSource } from "./license";
+import { attributionOf, licenseOf, licenseUrlOf, splitSource } from "./license";
 
 /**
  * Die geprüften Fälle stammen aus echten Seed-Dateien des Bestands, nicht aus
@@ -74,5 +74,30 @@ describe("attributionOf", () => {
     expect(
       attributionOf({ source: "Behindertenparkplätze in Köln – Köln (nicht angegeben)" }),
     ).toBe("Behindertenparkplätze in Köln – Köln");
+  });
+
+  it("nimmt den verlangten Quellenvermerk wörtlich auf (ToDo 10.27)", () => {
+    expect(
+      attributionOf({
+        source: "Behindertenparkplätze in Freiburg i. Br. – Freiburg im Breisgau (nicht angegeben)",
+        license: "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+        sourceNote: "Datengrundlage: Stadt Freiburg, www.freiburg.de",
+      }),
+    ).toBe(
+      "Behindertenparkplätze in Freiburg i. Br. – Freiburg im Breisgau – Datengrundlage: Stadt Freiburg, www.freiburg.de (Datenlizenz Deutschland – Namensnennung – Version 2.0)",
+    );
+  });
+});
+
+describe("licenseUrlOf", () => {
+  it("verweist bei dl-de/by auf den Lizenztext, den die Lizenz verlangt", () => {
+    expect(licenseUrlOf("Datenlizenz Deutschland – Namensnennung – Version 2.0")).toBe(
+      "https://www.govdata.de/dl-de/by-2-0",
+    );
+  });
+
+  it("rät bei unbekannten Lizenzen keinen Link", () => {
+    expect(licenseUrlOf("Eigene Nutzungsbedingungen")).toBeNull();
+    expect(licenseUrlOf(null)).toBeNull();
   });
 });

@@ -27,6 +27,23 @@ test.describe("Suchmaschinen", () => {
     expect(text.split("Datenlizenz Deutschland – Zero").length - 1).toBe(1);
   });
 
+  test("die Quellenseite nennt den verlangten Quellenvermerk und verlinkt die Lizenz (ToDo 10.27)", async ({
+    page,
+  }) => {
+    await page.goto("/quellen");
+    const hamburg = page.getByRole("listitem").filter({ hasText: "Stadt: Hamburg" });
+    await expect(hamburg).toContainText(
+      "Freie und Hansestadt Hamburg, Behörde für Verkehr und Mobilitätswende",
+    );
+    await expect(
+      hamburg.getByRole("link", { name: "Datenlizenz Deutschland – Namensnennung – Version 2.0" }),
+    ).toHaveAttribute("href", "https://www.govdata.de/dl-de/by-2-0");
+    await expect(hamburg.getByRole("link").first()).toHaveAttribute(
+      "href",
+      /geodienste\.hamburg\.de/,
+    );
+  });
+
   test("die Sitemap führt feste Seiten und Städte auf", async ({ request }) => {
     const response = await request.get("/sitemap.xml");
     expect(response.ok()).toBe(true);

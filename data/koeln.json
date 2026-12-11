@@ -9,6 +9,7 @@
   },
   "source": "Behindertenparkplätze in Köln – Köln (nicht angegeben)",
   "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+  "sourceUrl": "https://geoportal.stadt-koeln.de/arcgis/services/verkehr/behindertenparkplaetze/MapServer/WFSServer?service=WFS&request=GetCapabilities",
   "generatedAt": "2026-10-08",
   "spots": [
     {

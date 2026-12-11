@@ -9,6 +9,8 @@
   },
   "source": "Behindertenparkplätze in Freiburg i. Br. – Freiburg im Breisgau (nicht angegeben)",
   "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+  "sourceNote": "Datengrundlage: Stadt Freiburg, www.freiburg.de",
+  "sourceUrl": "https://geoportal.freiburg.de/wfs/gut_parken/gut_parken?service=WFS&request=GetCapabilities",
   "generatedAt": "2026-11-05",
   "spots": [
     {

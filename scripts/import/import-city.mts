@@ -182,9 +182,19 @@ async function writeSeed(
   const overrides = await readJson<{
     /** Von Hand am Portal der Stadt belegte Lizenz (ToDo 2a.5); gewinnt gegen die Quelle. */
     license?: string;
+    /** Quellenvermerk im Wortlaut des Bereitstellers (ToDo 10.27). */
+    sourceNote?: string;
+    /** Verweis auf den Datensatz, den dl-de/by verlangt (ToDo 10.27). */
+    sourceUrl?: string;
     spots?: Record<string, Partial<ParkingSpot>>;
   }>(path.join(projectRoot, "data", `${city.slug}.overrides.json`), {});
   license = overrides.license?.trim() || license;
+  // Nur schreiben, wo vorhanden – sonst bekäme jede der 3.700 Seed-Dateien
+  // beim nächsten Lauf zwei leere Felder.
+  const vermerk = {
+    ...(overrides.sourceNote?.trim() ? { sourceNote: overrides.sourceNote.trim() } : {}),
+    ...(overrides.sourceUrl?.trim() ? { sourceUrl: overrides.sourceUrl.trim() } : {}),
+  };
 
   // Von Hand ergänzte Standorte (zusatz.mts) überleben so einen Neu-Import.
   const zusatz = await readZusatz(city.slug);
@@ -205,6 +215,7 @@ async function writeSeed(
         },
         source,
         license,
+        ...vermerk,
         generatedAt: new Date().toISOString().slice(0, 10),
         spots: merged,
       },
