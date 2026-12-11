@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T04:52:35.473Z",
+  "updatedAt": "2026-12-11T04:34:47.872Z",
   "records": [
     {
       "rank": 1,
@@ -30,7 +30,7 @@
       "status": "fertig",
       "locations": 936,
       "spaces": 1310,
-      "attemptedAt": "2026-12-08T05:15:44.662Z",
+      "attemptedAt": "2026-12-11T04:34:38.887Z",
       "message": null
     },
     {
@@ -190,7 +190,7 @@
       "status": "fertig",
       "locations": 480,
       "spaces": 679,
-      "attemptedAt": "2026-12-09T05:30:51.111Z",
+      "attemptedAt": "2026-12-11T04:34:47.872Z",
       "message": null
     },
     {
