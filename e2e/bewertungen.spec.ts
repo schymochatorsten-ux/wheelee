@@ -131,8 +131,14 @@ test.describe("Bewertungen", () => {
   test("die Zählerstände sind auch ohne Konto abrufbar", async ({ request }) => {
     // Sehen darf jede:r – das ist die andere Hälfte der Regel, und sie darf
     // nicht versehentlich mit der Anmeldepflicht mitgesperrt werden.
-    const spots = await request.get("/api/spots?lat=50.938&lng=6.9551&limit=1");
-    const { spots: liste } = (await spots.json()) as { spots: { id: string }[] };
+    // Ein Platz aus dem Bestand, kein gemeldeter (ToDo 12.21): Andere
+    // Testdateien melden gleichzeitig Plätze genau hier und blenden sie wieder
+    // aus. Am 2026-12-11 war der nächste Platz eine „Favoriten-Ausblendstraße 1“,
+    // 0,1 s später schon weg – 404. Vorher verdeckten das die liegengebliebenen
+    // Meldungen früherer Läufe, die das Aufräumen seitdem mitnimmt.
+    const spots = await request.get("/api/spots?lat=50.938&lng=6.9551&limit=50");
+    const { spots: alle } = (await spots.json()) as { spots: { id: string }[] };
+    const liste = alle.filter((spot) => !spot.id.startsWith("gemeldet-"));
     expect(liste.length).toBeGreaterThan(0);
 
     const antwort = await request.get(`/api/spots/${liste[0].id}/ratings`);

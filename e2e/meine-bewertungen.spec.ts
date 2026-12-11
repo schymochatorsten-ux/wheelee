@@ -29,8 +29,12 @@ test.describe("Meine Bewertungen", () => {
     // Nicht der erstbeste Platz: `bewertungen.spec.ts` zählt dort die Stimmen
     // relativ, und eine fremde Stimme zur selben Zeit ließe seine Rechnung
     // (parallel laufende Dateien, eine Datenbank) falsch ausgehen.
-    const spots = await api.get("/api/spots?lat=50.938&lng=6.9551&limit=8");
-    spotId = ((await spots.json()) as { spots: { id: string }[] }).spots[7].id;
+    // Nur aus dem Bestand: Gemeldete Plätze anderer Testdateien kommen und gehen
+    // hier während des Laufs (ToDo 12.21, wie in `bewertungen.spec.ts`).
+    const spots = await api.get("/api/spots?lat=50.938&lng=6.9551&limit=50");
+    spotId = ((await spots.json()) as { spots: { id: string }[] }).spots.filter(
+      (spot) => !spot.id.startsWith("gemeldet-"),
+    )[7].id;
     await api.dispose();
   });
 

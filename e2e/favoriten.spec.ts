@@ -26,8 +26,12 @@ test.describe("Gespeicherte Parkplätze", () => {
       (await api.post("/api/auth/register", { data: KONTO, headers: herkunft() })).status(),
     ).toBe(200);
 
-    const spots = await api.get("/api/spots?lat=50.938&lng=6.9551&limit=8");
-    spotId = ((await spots.json()) as { spots: { id: string }[] }).spots[6].id;
+    // Nur aus dem Bestand: Gemeldete Plätze anderer Testdateien kommen und gehen
+    // hier während des Laufs (ToDo 12.21, wie in `bewertungen.spec.ts`).
+    const spots = await api.get("/api/spots?lat=50.938&lng=6.9551&limit=50");
+    spotId = ((await spots.json()) as { spots: { id: string }[] }).spots.filter(
+      (spot) => !spot.id.startsWith("gemeldet-"),
+    )[6].id;
     await api.dispose();
   });
 

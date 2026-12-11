@@ -16,6 +16,16 @@ import { DatabaseSync } from "node:sqlite";
  * erlaubt das gleichzeitige Öffnen. Sitzungen, Bewertungen und Favoriten fallen
  * über `ON DELETE CASCADE` mit weg, Rückmeldungen verlieren nur den Bezug zum
  * Konto (`SET NULL`), deshalb muss `foreign_keys` an sein.
+ *
+ * **Gemeldete Parkplätze der Testkonten gehen ausdrücklich mit** (ToDo 12.21).
+ * `user_spot` hängt mit `SET NULL` am Konto, nicht mit `CASCADE` – mit Absicht,
+ * denn ein bestätigter Platz soll die Löschung seines Melders überleben. Für
+ * Testkonten heißt das aber: Jeder Lauf ließ seine Meldungen ohne Konto zurück,
+ * alle rund um dieselben Kölner Koordinaten (143 am 2026-12-11). Sie standen in
+ * jedem folgenden Lauf auf der Karte, mitten zwischen den Plätzen, die die Tests
+ * suchen. Deshalb werden sie **vor** den Konten gelöscht, solange die Zuordnung
+ * noch besteht, samt ihrer Ausblend-Entscheidungen (`spot_decision` hat keinen
+ * Fremdschlüssel, sie fiele sonst nicht mit).
  */
 export default function globalTeardown(): void {
   const file =
@@ -28,6 +38,14 @@ export default function globalTeardown(): void {
     db.exec("PRAGMA foreign_keys = ON");
     db.exec("BEGIN");
     db.exec(`
+      CREATE TEMP TABLE testkonto AS
+        SELECT id FROM account
+         WHERE email LIKE 'e2e-%@example.org' OR email LIKE '%-%@example.de';
+      DELETE FROM spot_decision
+       WHERE spot_id IN (SELECT 'gemeldet-' || id FROM user_spot
+                          WHERE account_id IN (SELECT id FROM testkonto));
+      DELETE FROM user_spot WHERE account_id IN (SELECT id FROM testkonto);
+      DROP TABLE testkonto;
       DELETE FROM invitation WHERE email LIKE 'e2e-%@example.org';
       DELETE FROM account
        WHERE email LIKE 'e2e-%@example.org' OR email LIKE '%-%@example.de';
