@@ -19,6 +19,14 @@ test.describe("Suchmaschinen", () => {
     expect(text).not.toMatch(/^Disallow: \/$/mu);
   });
 
+  test("die Quellenseite nennt jede Lizenz einmal (ToDo 10.26)", async ({ page }) => {
+    await page.goto("/quellen");
+    const berlin = page.getByRole("listitem").filter({ hasText: "Stadt: Berlin" });
+    await expect(berlin).toContainText("Datenlizenz Deutschland – Zero – Version 2.0");
+    const text = (await berlin.textContent()) ?? "";
+    expect(text.split("Datenlizenz Deutschland – Zero").length - 1).toBe(1);
+  });
+
   test("die Sitemap führt feste Seiten und Städte auf", async ({ request }) => {
     const response = await request.get("/sitemap.xml");
     expect(response.ok()).toBe(true);

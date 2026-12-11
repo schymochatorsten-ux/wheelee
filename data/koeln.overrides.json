@@ -1,0 +1,5 @@
+{
+  "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+  "licenseSource": "https://geoportal.stadt-koeln.de/arcgis/services/verkehr/behindertenparkplaetze/MapServer/WFSServer?service=WFS&request=GetCapabilities",
+  "licenseCheckedAt": "2026-12-11"
+}

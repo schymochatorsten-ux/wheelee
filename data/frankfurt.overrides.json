@@ -1,4 +1,7 @@
 {
+  "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+  "licenseSource": "https://geodatenkatalog.frankfurt.de/geonetwork/srv/api/records/5f02f6f8-e9f4-431d-a610-d6b6ab24b1f1/formatters/xml",
+  "licenseCheckedAt": "2026-12-11",
   "comment": "Manuelle Korrekturen zum Importergebnis. Sie gewinnen immer gegen Parser und Geocoding und überleben jeden erneuten Importlauf. Schlüssel ist die Parkplatz-ID aus data/frankfurt.parsed.json. Erlaubte Felder: lat, lng, geoAccuracy, street, houseNumber, note, district, label, timeRestriction, spotCount. Zusätzlich 'reason' zur Dokumentation der Korrektur.",
   "spots": {}
 }

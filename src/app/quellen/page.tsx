@@ -20,6 +20,19 @@ export const metadata: Metadata = {
   alternates: { canonical: "/quellen" },
 };
 
+/**
+ * Die Quellenangabe ohne die Lizenz am Ende (ToDo 10.26). `attribution` ist
+ * „Titel (Lizenz)“, weil sie so unter der Karte steht; hier folgt die Lizenz
+ * aber ohnehin nach dem Gedankenstrich – sonst stand sie zweimal da. Nicht
+ * über `splitSource`: Lizenzen wie „… 4.0 (CC BY 4.0)“ tragen selbst Klammern.
+ */
+function ohneLizenz(attribution: string, license: string | null): string {
+  const suffix = license ? ` (${license})` : "";
+  return suffix && attribution.endsWith(suffix)
+    ? attribution.slice(0, -suffix.length)
+    : attribution;
+}
+
 export default function Quellen() {
   const groups = new Map<
     string,
@@ -61,7 +74,7 @@ export default function Quellen() {
         <ul>
           {sorted.map((group) => (
             <li key={`${group.attribution}${group.license}`}>
-              <strong>{group.attribution}</strong>
+              <strong>{ohneLizenz(group.attribution, group.license)}</strong>
               {group.license ? ` – ${group.license}` : " – Lizenz nicht angegeben"} (
               {group.cities.length === 1 ? "1 Stadt" : `${group.cities.length} Städte`}
               {group.cities.length <= 12 ? `: ${group.cities.join(", ")}` : ""})
