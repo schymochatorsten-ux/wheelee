@@ -1,6 +1,6 @@
 # Importstand der deutschen Gemeinden
 
-Zuletzt aktualisiert: 2026-12-16T04:57:50.886Z
+Zuletzt aktualisiert: 2026-12-18T04:35:30.691Z
 
 Diese Datei schreiben die Importskripte selbst nach **jeder einzelnen Stadt**.
 Sie ist damit auch nach einem Abbruch mitten im Lauf korrekt.
@@ -30,8 +30,8 @@ npm run import:city -- --rest
 | davon geprüft, nichts gefunden | 0 |
 | noch nicht geprüft | 6.996 |
 | mit Problem | 0 |
-| importierte Standorte | 38.401 |
-| importierte Stellplätze | 64.118 |
+| importierte Standorte | 38.402 |
+| importierte Stellplätze | 64.119 |
 
 „Geprüft, nichts gefunden" ist etwas anderes als „noch nicht geprüft": Dort
 lief die Abfrage sauber durch und war leer. Diese Gemeinden werden nicht
@@ -86,7 +86,7 @@ liest niemand.
 | | Rang | Gemeinde | Einwohner | Quelle | Standorte | Stellplätze | Stand |
 | --- | ---: | --- | ---: | --- | ---: | ---: | --- |
  | ✅ | 1 | Berlin | 3.685.265 | amtlich (WFS) | 924 | 1562 | fertig | 
- | ✅ | 2 | Hamburg | 1.862.565 | amtlich (WFS) | 936 | 1310 | fertig | 
+ | ✅ | 2 | Hamburg | 1.862.565 | amtlich (WFS) | 937 | 1311 | fertig | 
  | ✅ | 3 | München | 1.505.005 | amtlich (GEOJSON) | 568 | 958 | fertig | 
  | ✅ | 4 | Köln | 1.024.621 | amtlich (WFS) | 445 | 605 | fertig | 
  | ✅ | 5 | Frankfurt am Main | 756.021 | amtlich (WFS) | 444 | 593 | fertig | 

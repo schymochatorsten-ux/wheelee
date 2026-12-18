@@ -4,14 +4,14 @@
     "name": "Hamburg",
     "center": {
       "lat": 53.55961825655224,
-      "lng": 9.998074201198492
+      "lng": 9.998068012140443
     }
   },
   "source": "Behindertenstellplätze Hamburg – Hamburg (nicht angegeben)",
   "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
   "sourceNote": "Quelle: Freie und Hansestadt Hamburg, Behörde für Verkehr und Mobilitätswende",
   "sourceUrl": "https://geodienste.hamburg.de/wfs_behindertenstellplaetze?service=WFS&request=GetCapabilities",
-  "generatedAt": "2026-12-13",
+  "generatedAt": "2026-12-18",
   "spots": [
     {
       "id": "hamburg-f881f4d115",
@@ -3955,6 +3955,21 @@
       "spotCount": 1,
       "lat": 53.57310184595256,
       "lng": 10.000504682281314,
+      "geoAccuracy": "house",
+      "source": "Behindertenstellplätze Hamburg – Hamburg (nicht angegeben)"
+    },
+    {
+      "id": "hamburg-6e0a7e9cff",
+      "city": "hamburg",
+      "label": "Feldhoopstücken 37 c",
+      "street": "Feldhoopstücken",
+      "houseNumber": "37c",
+      "note": null,
+      "timeRestriction": null,
+      "district": "Hamburg",
+      "spotCount": 1,
+      "lat": 53.60202604021907,
+      "lng": 9.960321688627088,
       "geoAccuracy": "house",
       "source": "Behindertenstellplätze Hamburg – Hamburg (nicht angegeben)"
     },
