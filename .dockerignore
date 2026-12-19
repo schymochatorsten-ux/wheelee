@@ -22,6 +22,8 @@ data/raw
 
 # Umgebung und lokale Einstellungen
 .env*
+# Datenbank der Entwicklung (Konten) – gehört in kein Abbild.
+.data
 .vscode
 .idea
 .DS_Store

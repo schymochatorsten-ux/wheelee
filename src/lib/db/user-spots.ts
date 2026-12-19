@@ -140,6 +140,16 @@ export function addUserSpot(accountId: string, input: UserSpotInput): UserSpotRo
     throw new UserSpotError("Die Zahl der Stellplätze muss zwischen 1 und 50 liegen.");
   }
 
+  // Das Formular begrenzt das auch, die Schnittstelle lässt sich aber ohne es
+  // ansprechen – und alles hier steht sofort öffentlich auf der Karte.
+  if (
+    (input.street?.length ?? 0) > 120 ||
+    (input.houseNumber?.length ?? 0) > 20 ||
+    (input.note?.length ?? 0) > 300
+  ) {
+    throw new UserSpotError("Straße, Hausnummer oder Hinweis sind zu lang.");
+  }
+
   const seit = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
   const { anzahl } = db()
     .prepare("SELECT COUNT(*) AS anzahl FROM user_spot WHERE account_id = ? AND created_at > ?")

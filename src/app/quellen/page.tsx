@@ -63,7 +63,7 @@ export default function Quellen() {
   );
 
   return (
-    <LegalPage title="Quellen und Lizenzen" updated="2026-10-30">
+    <LegalPage title="Quellen und Lizenzen" updated="2026-12-19">
       <section>
         <h2>Karte und Standorte</h2>
         <p>

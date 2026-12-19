@@ -72,7 +72,7 @@ export default function Datenschutz() {
   const notifyEnabled = mailEnabled && (Boolean(mailConfig?.notifyEmail?.trim()) || hasAdmins);
 
   return (
-    <LegalPage title="Datenschutzerklärung" updated="2026-10-30">
+    <LegalPage title="Datenschutzerklärung" updated="2026-12-19">
       <section>
         <p className="rounded-xl bg-neutral-100/70 p-3 dark:bg-neutral-800/40">
           <strong>Das Wichtigste zuerst:</strong> Dein Standort verlässt dein Gerät nicht. Er wird
@@ -152,6 +152,12 @@ export default function Datenschutz() {
           allerdings der <strong>Suchbegriff</strong>, den du eingibst, und der oben genannte
           gerundete Bezugspunkt. Unser Server schreibt beides weder in die Datenbank noch ins
           Protokoll.
+        </p>
+        <p className="mt-2">
+          <strong>Navigation:</strong> Tippst du auf den Navigationsknopf, öffnet sich Google Maps
+          oder Apple Karten. Dabei gehen die Koordinaten des gewählten Parkplatzes und deine
+          IP-Adresse an den jeweiligen Anbieter; dort gilt dessen Datenschutzerklärung. Ohne dein
+          Antippen geschieht das nicht.
         </p>
       </section>
 

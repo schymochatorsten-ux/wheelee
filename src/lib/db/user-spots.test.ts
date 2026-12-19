@@ -86,6 +86,13 @@ describe("Gemeldete Parkplätze", () => {
     expect(() => addUserSpot(account, { ...EINGABE, label: "x" })).toThrow(UserSpotError);
     expect(() => addUserSpot(account, { ...EINGABE, lat: 999 })).toThrow(UserSpotError);
     expect(() => addUserSpot(account, { ...EINGABE, spotCount: 0 })).toThrow(UserSpotError);
+    for (const zuLang of [
+      { street: "a".repeat(121) },
+      { houseNumber: "1".repeat(21) },
+      { note: "a".repeat(301) },
+    ]) {
+      expect(() => addUserSpot(account, { ...EINGABE, ...zuLang })).toThrow(UserSpotError);
+    }
     expect(userSpots()).toHaveLength(0);
   });
 
