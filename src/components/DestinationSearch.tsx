@@ -171,8 +171,13 @@ export function DestinationSearch({
   const [recent, setRecent] = useState<Place[]>([]);
   const [local, setLocal] = useState<Place[]>([]);
   const [status, setStatus] = useState<"bereit" | "sucht" | "leer" | "fehler">("bereit");
-  /** Welcher Vorschlag mit den Pfeiltasten angesteuert ist; -1 = keiner. */
-  const [active, setActive] = useState(-1);
+  /**
+   * Der markierte Vorschlag – als Ort, nicht als Platz in der Liste. Treffer aus
+   * den eigenen Daten kommen oft erst nach der Online-Suche an und schieben die
+   * Liste; ein gemerkter Index zeigte dann auf einen anderen Ort, und Enter
+   * führte dorthin.
+   */
+  const [activePlace, setActivePlace] = useState<Place | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listId = useId();
 
@@ -254,7 +259,6 @@ export function DestinationSearch({
         cache.set(key, places);
         setResults(places);
         setStatus(places.length === 0 ? "leer" : "bereit");
-        setActive(-1);
         return places;
       } catch {
         if (ticket !== latest.current) return null;
@@ -272,7 +276,6 @@ export function DestinationSearch({
     if (term.length < MIN_CHARS) {
       setResults([]);
       setStatus("bereit");
-      setActive(-1);
       return;
     }
 
@@ -284,7 +287,6 @@ export function DestinationSearch({
       latest.current += 1;
       setResults(known);
       setStatus(known.length === 0 ? "leer" : "bereit");
-      setActive(-1);
       return;
     }
 
@@ -342,7 +344,7 @@ export function DestinationSearch({
     setQuery("");
     setLocal([]);
     setResults([]);
-    setActive(-1);
+    setActivePlace(null);
     setOpen(false);
     onChoose(place);
   };
@@ -364,6 +366,7 @@ export function DestinationSearch({
     term.length === 0
       ? recent
       : dedupePlaces([...recentMatches, ...local, ...results]).slice(0, 10);
+  const active = activePlace ? shown.findIndex((place) => samePlace(place, activePlace)) : -1;
 
   /** Statuszeile: nur, wenn sie etwas zu sagen hat. */
   const statusText =
@@ -408,13 +411,7 @@ export function DestinationSearch({
         event.preventDefault();
         void search(typed).then((places) => {
           if (!places || places.length === 0) return;
-          const merged = dedupePlaces([...recentMatches, ...local, ...places]).slice(0, 10);
-          setActive(
-            Math.max(
-              0,
-              merged.findIndex((place) => samePlace(place, places[0])),
-            ),
-          );
+          setActivePlace(places[0]);
         });
       }
       return;
@@ -424,10 +421,10 @@ export function DestinationSearch({
 
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      setActive((index) => (index + 1) % shown.length);
+      setActivePlace(shown[(active + 1) % shown.length]);
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
-      setActive((index) => (index <= 0 ? shown.length - 1 : index - 1));
+      setActivePlace(shown[active <= 0 ? shown.length - 1 : active - 1]);
     } else if (event.key === "Enter") {
       event.preventDefault();
       // Ohne Pfeiltaste ist der erste Vorschlag gemeint – das ist der Treffer,
@@ -502,7 +499,10 @@ export function DestinationSearch({
           type="text"
           role="combobox"
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setActivePlace(null);
+          }}
           onKeyDown={onKeyDown}
           placeholder={t("search.placeholder")}
           autoComplete="off"
@@ -528,7 +528,7 @@ export function DestinationSearch({
             onClick={() => {
               setQuery("");
               setResults([]);
-              setActive(-1);
+              setActivePlace(null);
               setStatus("bereit");
               inputRef.current?.focus();
             }}
@@ -609,7 +609,7 @@ export function DestinationSearch({
                   role="option"
                   aria-selected={index === active}
                   onClick={() => choose(place)}
-                  onMouseEnter={() => setActive(index)}
+                  onMouseEnter={() => setActivePlace(place)}
                   className={`min-h-12 min-w-0 flex-1 rounded-xl px-1.5 py-2 text-left text-sm transition-colors focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none ${
                     index === active
                       ? "bg-blue-50/80 dark:bg-blue-950/40"

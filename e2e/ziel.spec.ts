@@ -139,6 +139,20 @@ test.describe("Zielsuche", () => {
   });
 
   test("Enter sucht sofort, ohne auf die Tippause zu warten", async ({ page }) => {
+    /*
+     * Die Treffer aus den eigenen Daten kommen hier **absichtlich spät**: erst,
+     * wenn die Markierung steht. Sie schoben die Liste, und das zweite Enter
+     * wählte einen anderen Ort als den markierten.
+     */
+    let freigeben = () => {};
+    const spaeter = new Promise<void>((fertig) => (freigeben = fertig));
+    await page.route("**/api/places**", async (route) => {
+      await spaeter;
+      await route.fulfill({
+        json: { places: [{ label: "Uniklinik", detail: "Aachen", lat: 50.775, lng: 6.044 }] },
+      });
+    });
+
     await page.goto("/");
     await page.getByRole("button", { name: /Wohin willst du/ }).click();
 
@@ -156,6 +170,9 @@ test.describe("Zielsuche", () => {
       "true",
     );
     await expect(page.getByText(`Parkplatz bei ${ZIEL.label}`)).toHaveCount(0);
+
+    freigeben();
+    await expect(page.getByRole("option", { name: /Aachen/ })).toBeVisible();
 
     // … und ein zweites Enter übernimmt ihn.
     await page.getByRole("combobox").press("Enter");

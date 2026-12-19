@@ -182,7 +182,9 @@ test.describe("Unsichere Parkplätze", () => {
     // Warten, bis der Vorschlag **dieser** Platz ist: Das schließt die
     // Standortfreigabe und die Kartenabfrage mit ein, ohne eine Wartezeit zu
     // raten.
-    await expect(page.getByRole("button", { name: new RegExp(name, "u") })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: new RegExp(`Nächster Behindertenparkplatz ${name}`, "u") }),
+    ).toBeVisible();
     await page.getByRole("button", { name: "Details" }).first().click();
 
     const dialog = page.getByRole("dialog");

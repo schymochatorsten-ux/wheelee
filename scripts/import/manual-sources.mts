@@ -178,7 +178,9 @@ const MANNHEIM: ManualSource = {
       feature.properties = {
         pk: p.pk,
         // Der Dienst liefert Anführungszeichen doppelt maskiert (`&quot;`).
-        bezeichnung: text(p.a05_Oertli)?.replace(/&quot;/gu, '"').replace(/&amp;/gu, "&"),
+        bezeichnung: text(p.a05_Oertli)
+          ?.replace(/&quot;/gu, '"')
+          .replace(/&amp;/gu, "&"),
         anzahl: String(Math.round(Number(p.a06_Anzahl))),
         zeiten: [text(p.a03_Zeit1), text(p.a04_Zeit2)].filter(Boolean).join(", "),
       };

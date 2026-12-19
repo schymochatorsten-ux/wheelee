@@ -9784,9 +9784,14 @@
       "geprueftAm": "2026-12-19",
       "bestaetigt": 27,
       "nurAmtlich": 263,
-      "nurOsm": 89,
-      "osmGesamt": 116,
+      "nurOsm": 87,
+      "osmGesamt": 114,
       "nurOsmStandorte": [
+        {
+          "label": "Kundenparkplatz Sparkasse",
+          "lat": 53.2053432,
+          "lng": 8.521515
+        },
         {
           "label": "(ohne Namen in OSM)",
           "lat": 53.1060339,
@@ -9806,146 +9811,6 @@
           "label": "(ohne Namen in OSM)",
           "lat": 53.0729082,
           "lng": 8.8413865
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.0711561,
-          "lng": 8.8378048
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.1527362,
-          "lng": 8.7176266
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.0834042,
-          "lng": 8.8187198
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.104203,
-          "lng": 8.7867692
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.1771002,
-          "lng": 8.6191648
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.174256,
-          "lng": 8.6183262
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.1742756,
-          "lng": 8.6182823
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.1742963,
-          "lng": 8.6182374
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.1815896,
-          "lng": 8.6214861
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.1815933,
-          "lng": 8.6213666
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.1673395,
-          "lng": 8.6360912
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.1012427,
-          "lng": 8.7965386
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.1012747,
-          "lng": 8.7965414
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.1012451,
-          "lng": 8.7964646
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.1012771,
-          "lng": 8.7964675
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.0911689,
-          "lng": 8.7763108
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.0904117,
-          "lng": 8.7766398
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.0908094,
-          "lng": 8.7758315
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.0904611,
-          "lng": 8.7765222
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.0907447,
-          "lng": 8.7759297
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.0911174,
-          "lng": 8.7764341
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.0910336,
-          "lng": 8.7764592
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.0908858,
-          "lng": 8.775633
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.0915758,
-          "lng": 8.7741987
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.0574807,
-          "lng": 8.8083407
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.0574539,
-          "lng": 8.8083791
-        },
-        {
-          "label": "(ohne Namen in OSM)",
-          "lat": 53.0863854,
-          "lng": 8.7840546
-        },
-        {
-          "label": "Kundenparkplatz Sparkasse",
-          "lat": 53.2053432,
-          "lng": 8.521515
         },
         {
           "label": "MZH / Enrique-Schmidt-Straße",
@@ -10053,6 +9918,11 @@
           "lng": 8.8538008
         },
         {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0711561,
+          "lng": 8.8378048
+        },
+        {
           "label": "Bürgerweide",
           "lat": 53.0869652,
           "lng": 8.8131222
@@ -10064,8 +9934,8 @@
         },
         {
           "label": "(ohne Namen in OSM)",
-          "lat": 53.0970578,
-          "lng": 8.7477419
+          "lat": 53.1527362,
+          "lng": 8.7176266
         },
         {
           "label": "(ohne Namen in OSM)",
@@ -10124,11 +9994,6 @@
         },
         {
           "label": "(ohne Namen in OSM)",
-          "lat": 53.0875245,
-          "lng": 8.937899
-        },
-        {
-          "label": "(ohne Namen in OSM)",
           "lat": 53.0861262,
           "lng": 8.784583
         },
@@ -10164,6 +10029,16 @@
         },
         {
           "label": "(ohne Namen in OSM)",
+          "lat": 53.0834042,
+          "lng": 8.8187198
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.104203,
+          "lng": 8.7867692
+        },
+        {
+          "label": "(ohne Namen in OSM)",
           "lat": 53.1043617,
           "lng": 8.7842063
         },
@@ -10179,6 +10054,41 @@
         },
         {
           "label": "(ohne Namen in OSM)",
+          "lat": 53.1771002,
+          "lng": 8.6191648
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.174256,
+          "lng": 8.6183262
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1742756,
+          "lng": 8.6182823
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1742963,
+          "lng": 8.6182374
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1815896,
+          "lng": 8.6214861
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1815933,
+          "lng": 8.6213666
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1673395,
+          "lng": 8.6360912
+        },
+        {
+          "label": "(ohne Namen in OSM)",
           "lat": 53.1646987,
           "lng": 8.6415523
         },
@@ -10189,6 +10099,71 @@
         },
         {
           "label": "(ohne Namen in OSM)",
+          "lat": 53.1012427,
+          "lng": 8.7965386
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1012747,
+          "lng": 8.7965414
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1012451,
+          "lng": 8.7964646
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1012771,
+          "lng": 8.7964675
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0911689,
+          "lng": 8.7763108
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0904117,
+          "lng": 8.7766398
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0908094,
+          "lng": 8.7758315
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0904611,
+          "lng": 8.7765222
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0907447,
+          "lng": 8.7759297
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0911174,
+          "lng": 8.7764341
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0910336,
+          "lng": 8.7764592
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0908858,
+          "lng": 8.775633
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0915758,
+          "lng": 8.7741987
+        },
+        {
+          "label": "(ohne Namen in OSM)",
           "lat": 53.0998249,
           "lng": 8.7595462
         },
@@ -10196,6 +10171,21 @@
           "label": "(ohne Namen in OSM)",
           "lat": 53.0349451,
           "lng": 8.8872764
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0574807,
+          "lng": 8.8083407
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0574539,
+          "lng": 8.8083791
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0863854,
+          "lng": 8.7840546
         },
         {
           "label": "(ohne Namen in OSM)",

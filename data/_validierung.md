@@ -28,12 +28,12 @@ Bewertung: 🔴 Fehler – muss angesehen werden · 🟡 Verdacht – sollte ang
   - Sonneberger Straße 2 ↔ Sonneberger Straße 1 (5.4 m)
   - Rembertiring 6 (Parkhaus Am Bahnhof) ↔ Breitenweg 3a (Parkhaus City-Gate) (7.5 m)
   - Kulenkampffallee 153 ↔ Kulenkampffallee 152 (6.3 m)
-- 🟡 **Abgleich mit OpenStreetMap:** 27 von 290 Standorten (9 %) kennt auch OpenStreetMap; 263 nur amtlich, 89 nur in OpenStreetMap (116 OSM-Standorte, Toleranz 30 m).
+- 🟡 **Abgleich mit OpenStreetMap:** 27 von 290 Standorten (9 %) kennt auch OpenStreetMap; 263 nur amtlich, 87 nur in OpenStreetMap (114 OSM-Standorte, Toleranz 30 m).
+  - nur OSM: Kundenparkplatz Sparkasse (53.20534, 8.52152) – fehlt in der amtlichen Liste?
   - nur OSM: (ohne Namen in OSM) (53.10603, 8.85540) – fehlt in der amtlichen Liste?
   - nur OSM: (ohne Namen in OSM) (53.08607, 8.90738) – fehlt in der amtlichen Liste?
   - nur OSM: (ohne Namen in OSM) (53.10601, 8.85548) – fehlt in der amtlichen Liste?
   - nur OSM: (ohne Namen in OSM) (53.07291, 8.84139) – fehlt in der amtlichen Liste?
-  - nur OSM: (ohne Namen in OSM) (53.07116, 8.83780) – fehlt in der amtlichen Liste?
 
 ### Mannheim
 
@@ -64,7 +64,7 @@ Stand der Datei `data/_bestaetigt.json`: 2026-12-19, Toleranz 30 m.
 | Stadt | bestätigt | nur amtlich | nur OSM | OSM gesamt | geprüft am |
 | --- | ---: | ---: | ---: | ---: | --- |
 | bottrop | 9 | 125 | 28 | 37 | 2026-10-29 |
-| bremen | 27 | 263 | 89 | 116 | 2026-12-19 |
+| bremen | 27 | 263 | 87 | 114 | 2026-12-19 |
 | bretten | 9 | 7 | 15 | 24 | 2026-10-29 |
 | bruchsal | 6 | 30 | 22 | 28 | 2026-10-29 |
 | dortmund | 32 | 336 | 164 | 196 | 2026-10-29 |
@@ -88,7 +88,7 @@ Stand der Datei `data/_bestaetigt.json`: 2026-12-19, Toleranz 30 m.
 | ulm | 39 | 9 | 32 | 71 | 2026-10-29 |
 | waghaeusel | 3 | 0 | 50 | 53 | 2026-10-29 |
 
-### Nur in OpenStreetMap: 2068 Standorte
+### Nur in OpenStreetMap: 2066 Standorte
 
 Für jeden gilt die Frage: neu entstanden oder in der amtlichen Liste
 vergessen? Das unterscheidet nur der Blick vor Ort oder eine Anfrage bei
@@ -125,20 +125,20 @@ App aus der amtlichen Quelle nicht kennt.
 | bottrop | (ohne Namen in OSM) | 51.60799, 6.93418 |
 | bottrop | (ohne Namen in OSM) | 51.60810, 6.93392 |
 | bottrop | (ohne Namen in OSM) | 51.60809, 6.93388 |
+| bremen | Kundenparkplatz Sparkasse | 53.20534, 8.52152 |
 | bremen | (ohne Namen in OSM) | 53.10603, 8.85540 |
 | bremen | (ohne Namen in OSM) | 53.08607, 8.90738 |
 | bremen | (ohne Namen in OSM) | 53.10601, 8.85548 |
 | bremen | (ohne Namen in OSM) | 53.07291, 8.84139 |
-| bremen | (ohne Namen in OSM) | 53.07116, 8.83780 |
-| bremen | (ohne Namen in OSM) | 53.15274, 8.71763 |
-| bremen | (ohne Namen in OSM) | 53.08340, 8.81872 |
-| bremen | (ohne Namen in OSM) | 53.10420, 8.78677 |
-| bremen | (ohne Namen in OSM) | 53.17710, 8.61916 |
-| bremen | (ohne Namen in OSM) | 53.17426, 8.61833 |
-| bremen | (ohne Namen in OSM) | 53.17428, 8.61828 |
-| bremen | (ohne Namen in OSM) | 53.17430, 8.61824 |
+| bremen | MZH / Enrique-Schmidt-Straße | 53.10539, 8.85206 |
+| bremen | (ohne Namen in OSM) | 53.04972, 8.79297 |
+| bremen | IWT Badgasteiner Straße | 53.10937, 8.85651 |
+| bremen | BIBA/ZARM Hochschulring | 53.11036, 8.85676 |
+| bremen | (ohne Namen in OSM) | 53.05970, 8.90305 |
+| bremen | (ohne Namen in OSM) | 53.07467, 8.94965 |
+| bremen | Universum / Universitätsallee | 53.10540, 8.84807 |
 
-Weitere 2028 in `data/_bestaetigt.json`.
+Weitere 2026 in `data/_bestaetigt.json`.
 
 ## Als aufgehoben gemeldet
 

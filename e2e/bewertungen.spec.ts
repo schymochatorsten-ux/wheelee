@@ -246,7 +246,9 @@ test.describe("Bewertungen", () => {
 
     await page.goto("/");
     await devLeisteDurchklickbarMachen(page);
-    await expect(page.getByRole("button", { name: new RegExp(name, "u") })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: new RegExp(`Nächster Behindertenparkplatz ${name}`, "u") }),
+    ).toBeVisible();
     await page.getByRole("button", { name: "Details" }).first().click();
     await expect(
       page.getByRole("dialog").getByRole("heading", { name: new RegExp(name, "u") }),
