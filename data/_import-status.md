@@ -86,7 +86,7 @@ liest niemand.
 | | Rang | Gemeinde | Einwohner | Quelle | Standorte | Stellplätze | Stand |
 | --- | ---: | --- | ---: | --- | ---: | ---: | --- |
  | ✅ | 1 | Berlin | 3.685.265 | amtlich (WFS) | 924 | 1562 | fertig | 
- | ✅ | 2 | Hamburg | 1.862.565 | amtlich (WFS) | 936 | 1310 | fertig | 
+ | ✅ | 2 | Hamburg | 1.862.565 | amtlich (WFS) | 937 | 1311 | fertig | 
  | ✅ | 3 | München | 1.505.005 | amtlich (GEOJSON) | 568 | 958 | fertig | 
  | ✅ | 4 | Köln | 1.024.621 | amtlich (WFS) | 445 | 605 | fertig | 
  | ✅ | 5 | Frankfurt am Main | 756.021 | amtlich (WFS) | 444 | 593 | fertig | 

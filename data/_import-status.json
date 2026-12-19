@@ -28,9 +28,9 @@
       "usedSource": "amtlich (WFS)",
       "usedUrl": "https://geodienste.hamburg.de/wfs_behindertenstellplaetze?service=WFS&version=2.0.0&request=GetFeature&typeNames=de.hh.up%3Abehindertenstellplaetze",
       "status": "fertig",
-      "locations": 936,
-      "spaces": 1310,
-      "attemptedAt": "2026-12-13T04:34:50.289Z",
+      "locations": 937,
+      "spaces": 1311,
+      "attemptedAt": "2026-12-18T04:35:30.691Z",
       "message": null
     },
     {
@@ -190,7 +190,7 @@
       "status": "fertig",
       "locations": 480,
       "spaces": 679,
-      "attemptedAt": "2026-12-14T05:31:27.587Z",
+      "attemptedAt": "2026-12-19T04:43:47.083Z",
       "message": null
     },
     {
