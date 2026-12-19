@@ -1,6 +1,6 @@
 # Validierung der Parkplatzdaten
 
-Stand: 2026-11-19
+Stand: 2026-12-19
 
 Erzeugt von `npm run validate`. Das Skript ändert keine Daten – es benennt,
 was ein Mensch ansehen sollte. Vorgehen siehe [Datenpflege.md](../Datenpflege.md).
@@ -9,18 +9,51 @@ was ein Mensch ansehen sollte. Vorgehen siehe [Datenpflege.md](../Datenpflege.md
 
 | Kennzahl | Wert |
 | --- | --- |
-| geprüfte Städte | 1 |
-| Standorte | 230 |
-| Stellplätze | 236 |
+| geprüfte Städte | 2 |
+| Standorte | 541 |
+| Stellplätze | 783 |
 | Städte mit Fehlern | 0 |
-| Städte mit Verdachtsfällen | 0 |
-| davon unsicher übernommen | 4 Standorte |
+| Städte mit Verdachtsfällen | 2 |
+| davon unsicher übernommen | 0 Standorte |
 
 Bewertung: 🔴 Fehler – muss angesehen werden · 🟡 Verdacht – sollte angesehen werden · ⬜ Hinweis
 
+## Städte mit Befund
+
+### Bremen
+
+290 Standorte, 531 Stellplätze · Quelle: Behindertenparkplätze (VMZ Bremen / Amt für Straßen und Verkehr) – Bremen (Nutzung mit Erlaubnis der VMZ Bremen)
+
+- ⬜ **Dicht beieinander:** 5 Paare liegen zwischen 1.5 und 10 m auseinander. Das sind im Regelfall benachbarte Stellplätze, keine Dubletten.
+  - Sonneberger Straße 2 ↔ Sonneberger Straße 1 (5.4 m)
+  - Rembertiring 6 (Parkhaus Am Bahnhof) ↔ Breitenweg 3a (Parkhaus City-Gate) (7.5 m)
+  - Kulenkampffallee 153 ↔ Kulenkampffallee 152 (6.3 m)
+- 🟡 **Abgleich mit OpenStreetMap:** 27 von 290 Standorten (9 %) kennt auch OpenStreetMap; 263 nur amtlich, 89 nur in OpenStreetMap (116 OSM-Standorte, Toleranz 30 m).
+  - nur OSM: (ohne Namen in OSM) (53.10603, 8.85540) – fehlt in der amtlichen Liste?
+  - nur OSM: (ohne Namen in OSM) (53.08607, 8.90738) – fehlt in der amtlichen Liste?
+  - nur OSM: (ohne Namen in OSM) (53.10601, 8.85548) – fehlt in der amtlichen Liste?
+  - nur OSM: (ohne Namen in OSM) (53.07291, 8.84139) – fehlt in der amtlichen Liste?
+  - nur OSM: (ohne Namen in OSM) (53.07116, 8.83780) – fehlt in der amtlichen Liste?
+
+### Mannheim
+
+251 Standorte, 252 Stellplätze · Quelle: Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)
+
+- ⬜ **Dicht beieinander:** 63 Paare liegen zwischen 1.5 und 10 m auseinander. Das sind im Regelfall benachbarte Stellplätze, keine Dubletten.
+  - Rheinau Bahnhof ↔ Rheinau Bahnhof (3.4 m)
+  - Gebweilerstraße P+R-Parkplatz ↔ Gebweilerstraße P+R-Parkplatz (6.5 m)
+  - Strandbadweg Parkplatz ↔ Strandbadweg Prakplatz (3.3 m)
+- ⬜ **Kein Stadtteil:** Bei allen Standorten steht der Stadtname als Stadtteil – die Quelle nennt keinen.
+- 🟡 **Abgleich mit OpenStreetMap:** 30 von 251 Standorten (12 %) kennt auch OpenStreetMap; 221 nur amtlich, 63 nur in OpenStreetMap (93 OSM-Standorte, Toleranz 30 m).
+  - nur OSM: N7 Cineplex (49.48344, 8.47189) – fehlt in der amtlichen Liste?
+  - nur OSM: Willy-Brandt-Platz (49.47988, 8.47006) – fehlt in der amtlichen Liste?
+  - nur OSM: Tiefgarage Klinikum (49.49112, 8.48667) – fehlt in der amtlichen Liste?
+  - nur OSM: (ohne Namen in OSM) (49.46004, 8.47798) – fehlt in der amtlichen Liste?
+  - nur OSM: (ohne Namen in OSM) (49.45405, 8.48281) – fehlt in der amtlichen Liste?
+
 ## Abgleich mit OpenStreetMap
 
-Stand der Datei `data/_bestaetigt.json`: 2026-10-29, Toleranz 30 m.
+Stand der Datei `data/_bestaetigt.json`: 2026-12-19, Toleranz 30 m.
 
 **Drei Gruppen, und sie bedeuten Verschiedenes:**
 
@@ -31,6 +64,7 @@ Stand der Datei `data/_bestaetigt.json`: 2026-10-29, Toleranz 30 m.
 | Stadt | bestätigt | nur amtlich | nur OSM | OSM gesamt | geprüft am |
 | --- | ---: | ---: | ---: | ---: | --- |
 | bottrop | 9 | 125 | 28 | 37 | 2026-10-29 |
+| bremen | 27 | 263 | 89 | 116 | 2026-12-19 |
 | bretten | 9 | 7 | 15 | 24 | 2026-10-29 |
 | bruchsal | 6 | 30 | 22 | 28 | 2026-10-29 |
 | dortmund | 32 | 336 | 164 | 196 | 2026-10-29 |
@@ -46,6 +80,7 @@ Stand der Datei `data/_bestaetigt.json`: 2026-10-29, Toleranz 30 m.
 | heidelberg | 30 | 184 | 83 | 113 | 2026-10-29 |
 | koeln | 103 | 342 | 752 | 855 | 2026-10-29 |
 | landau | 6 | 83 | 14 | 20 | 2026-10-29 |
+| mannheim | 30 | 221 | 63 | 93 | 2026-12-19 |
 | neuss | 36 | 2 | 78 | 114 | 2026-10-29 |
 | rastatt | 7 | 28 | 12 | 19 | 2026-10-29 |
 | rheinstetten | 0 | 17 | 6 | 6 | 2026-10-29 |
@@ -53,7 +88,7 @@ Stand der Datei `data/_bestaetigt.json`: 2026-10-29, Toleranz 30 m.
 | ulm | 39 | 9 | 32 | 71 | 2026-10-29 |
 | waghaeusel | 3 | 0 | 50 | 53 | 2026-10-29 |
 
-### Nur in OpenStreetMap: 1916 Standorte
+### Nur in OpenStreetMap: 2068 Standorte
 
 Für jeden gilt die Frage: neu entstanden oder in der amtlichen Liste
 vergessen? Das unterscheidet nur der Blick vor Ort oder eine Anfrage bei
@@ -90,20 +125,20 @@ App aus der amtlichen Quelle nicht kennt.
 | bottrop | (ohne Namen in OSM) | 51.60799, 6.93418 |
 | bottrop | (ohne Namen in OSM) | 51.60810, 6.93392 |
 | bottrop | (ohne Namen in OSM) | 51.60809, 6.93388 |
-| bretten | Wanderparkplatz Stadtbahnhaltestelle | 49.01020, 8.72195 |
-| bretten | Berufsschulparkplatz | 49.03624, 8.70301 |
-| bretten | (ohne Namen in OSM) | 49.03955, 8.70867 |
-| bretten | (ohne Namen in OSM) | 49.03058, 8.71804 |
-| bretten | (ohne Namen in OSM) | 49.03037, 8.70901 |
-| bretten | (ohne Namen in OSM) | 49.03195, 8.71691 |
-| bretten | H.-Beuttenmüller-Straße 2 | 49.03433, 8.70172 |
-| bretten | (ohne Namen in OSM) | 49.03455, 8.70128 |
-| bretten | (ohne Namen in OSM) | 49.03427, 8.70142 |
-| bretten | (ohne Namen in OSM) | 49.03413, 8.70149 |
-| bretten | (ohne Namen in OSM) | 49.03100, 8.71844 |
-| bretten | (ohne Namen in OSM) | 49.03153, 8.71862 |
+| bremen | (ohne Namen in OSM) | 53.10603, 8.85540 |
+| bremen | (ohne Namen in OSM) | 53.08607, 8.90738 |
+| bremen | (ohne Namen in OSM) | 53.10601, 8.85548 |
+| bremen | (ohne Namen in OSM) | 53.07291, 8.84139 |
+| bremen | (ohne Namen in OSM) | 53.07116, 8.83780 |
+| bremen | (ohne Namen in OSM) | 53.15274, 8.71763 |
+| bremen | (ohne Namen in OSM) | 53.08340, 8.81872 |
+| bremen | (ohne Namen in OSM) | 53.10420, 8.78677 |
+| bremen | (ohne Namen in OSM) | 53.17710, 8.61916 |
+| bremen | (ohne Namen in OSM) | 53.17426, 8.61833 |
+| bremen | (ohne Namen in OSM) | 53.17428, 8.61828 |
+| bremen | (ohne Namen in OSM) | 53.17430, 8.61824 |
 
-Weitere 1876 in `data/_bestaetigt.json`.
+Weitere 2028 in `data/_bestaetigt.json`.
 
 ## Als aufgehoben gemeldet
 
@@ -113,4 +148,5 @@ Geprüft, nichts gefunden: Kein Parkplatz ist von 2 oder mehr Konten als „exis
 
 | Stadt | Standorte | Stellplätze | je 10.000 Einw. | von OSM bestätigt | Befunde |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Heidelberg | 230 | 236 | 15.2 | 30 (13 %) | – |
+| Bremen | 290 | 531 | 9.1 | 27 (9 %) | 🟡 |
+| Mannheim | 251 | 252 | 7.9 | 30 (12 %) | 🟡 |

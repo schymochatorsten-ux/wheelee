@@ -427,6 +427,11 @@ export const es: Messages = {
   "users.unverified": "Dirección sin confirmar",
   "users.startPassword": "Contraseña inicial",
   "users.created": "creada el {date}",
+  "adminOperator.title": "Aviso legal",
+  "adminOperator.intro": "Nombre y dirección tal como aparecen en el aviso legal. Solo se guardan en la base de datos.",
+  "adminOperator.name": "Nombre",
+  "adminOperator.address": "Dirección (un dato por línea)",
+  "adminOperator.invalid": "Comprueba el nombre y la dirección.",
   "adminMail.title": "Envío de correo",
   "adminMail.intro":
     "Para «he olvidado mi contraseña» y el cambio de dirección de correo. Sin estos datos ambas funciones están ocultas.",

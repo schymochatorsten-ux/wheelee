@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   title: "Impressum – wheelee",
   description: "Angaben nach § 5 DDG zum Betreiber von wheelee.",
   alternates: { canonical: "/impressum" },
+  // Die Anschrift soll nicht über eine Namenssuche zu finden sein.
+  robots: { index: false },
 };
 
 /**
@@ -37,30 +39,7 @@ export default function Impressum() {
   const betreiber = operator();
 
   return (
-    <LegalPage title="Impressum" updated="2026-10-19">
-      {/*
-        **Die Überschrift bleibt, auch wenn nichts darunter steht.** Der
-        Gedanke, den Abschnitt dann zu verbergen, war naheliegend – eine leere
-        Überschrift sieht aus wie ein Ladefehler – und wurde von
-        `e2e/rechtstexte.spec.ts` zurückgewiesen: Der Test hält die
-        Pflichtabschnitte des § 5 DDG fest, und ein Abschnitt, der je nach
-        Konfiguration verschwindet, ist keiner. Einen Satz „Angaben fehlen"
-        gibt es hier ebenfalls nicht mehr (19.14, auf Torstens Wunsch).
-      */}
-      <section>
-        <h2>Angaben gemäß § 5 DDG</h2>
-        {betreiber && (betreiber.name || betreiber.address.length > 0) ? (
-          <address className="mt-2 not-italic">
-            {betreiber.name}
-            {betreiber.address.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-          </address>
-        ) : null}
-      </section>
-
+    <LegalPage title="Impressum" updated="2026-12-19">
       {betreiber && (
         <section>
           <h2>Kontakt</h2>
@@ -77,18 +56,7 @@ export default function Impressum() {
       )}
 
       <section>
-        <h2>Verantwortlich für den Inhalt</h2>
-        {/* Der Name als eigener Satz – sonst läuft er ohne Punkt in den
-            folgenden: „Erika Mustermann wheelee ist ein …".
-            „Anschrift wie oben" nur, wenn oben eine steht: Ohne Anschrift
-            (10.2a) verwiese der Satz auf etwas, das es nicht gibt. */}
-        <p>
-          {betreiber?.name
-            ? betreiber.address.length > 0
-              ? `${betreiber.name}, Anschrift wie oben.`
-              : `${betreiber.name}, Kontakt wie oben.`
-            : "Siehe oben."}
-        </p>
+        <h2>Über dieses Angebot</h2>
         <p>
           wheelee ist ein unentgeltliches Privatprojekt. Es verfolgt keine wirtschaftlichen Zwecke,
           enthält keine Werbung und verkauft keine Daten.
@@ -147,6 +115,25 @@ export default function Impressum() {
           Welche Daten verarbeitet werden – und welche ausdrücklich nicht – steht in der{" "}
           <Link href="/datenschutz">Datenschutzerklärung</Link>.
         </p>
+      </section>
+
+      {/*
+        Name und Anschrift stehen bewusst am Ende (Torsten, 2026-12-19). Die
+        Überschrift bleibt auch ohne Angaben: `e2e/rechtstexte.spec.ts` hält
+        die Pflichtabschnitte fest.
+      */}
+      <section>
+        <h2>Angaben gemäß § 5 DDG und verantwortlich für den Inhalt</h2>
+        {betreiber && (betreiber.name || betreiber.address.length > 0) ? (
+          <address className="mt-2 not-italic">
+            {betreiber.name}
+            {betreiber.address.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </address>
+        ) : null}
       </section>
     </LegalPage>
   );

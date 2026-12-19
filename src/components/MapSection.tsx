@@ -43,6 +43,7 @@ import { SpotThresholds } from "./SpotThresholds";
 import { AdminUsers } from "./AdminUsers";
 import { AdminVisits } from "./AdminVisits";
 import { AdminMail } from "./AdminMail";
+import { AdminOperator } from "./AdminOperator";
 
 /**
  * Hält Karte, Liste und Detailansicht zusammen: Standort anfragen,
@@ -1319,6 +1320,7 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
                 einstellt und dann jahrelang nicht ansieht – anders als die
                 Prüflisten darüber, die bei jedem Öffnen zählen. */}
               <AdminMail />
+              <AdminOperator />
             </div>
           </div>
         ) : view === "account" ? (

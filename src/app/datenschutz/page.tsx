@@ -86,15 +86,12 @@ export default function Datenschutz() {
         <h2>1. Verantwortlicher</h2>
         {betreiber ? (
           <>
-            {(betreiber.name || betreiber.address.length > 0) && (
-              <address className="mt-2 not-italic">
-                {betreiber.name}
-                {betreiber.address.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
-              </address>
+            {/* Die Anschrift steht nur im Impressum (Torsten, 2026-12-19). */}
+            {betreiber.name && <p className="mt-2">{betreiber.name}</p>}
+            {betreiber.address.length > 0 && (
+              <p className="mt-2">
+                Anschrift: siehe <Link href="/impressum">Impressum</Link>.
+              </p>
             )}
             <p className="mt-2">
               E-Mail: <a href={`mailto:${betreiber.email}`}>{betreiber.email}</a>

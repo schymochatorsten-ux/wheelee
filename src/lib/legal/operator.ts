@@ -1,8 +1,11 @@
+import { readOperatorConfig } from "@/lib/db/operator-config";
+
 /**
  * Wer diese Seite betreibt – für Impressum und Datenschutzerklärung
  * (ToDo 10.2).
  *
- * **Die Angaben stehen in der Umgebung, nicht im Quelltext.** Das ist dieselbe
+ * **Die Angaben stehen in der Verwaltung oder der Umgebung, nicht im Quelltext.**
+ * Was in der Verwaltung gespeichert ist (ToDo 10.2a), gewinnt. Das ist dieselbe
  * Entscheidung wie bei `ADMIN_EMAILS` (17.0) und hier noch zwingender: Ein
  * Impressum verlangt nach § 5 DDG eine **ladungsfähige Anschrift**. Bei einem
  * privaten Projekt ist das die Wohnadresse einer Person. Sie in eine
@@ -104,8 +107,9 @@ function value(name: string): string | null {
  * Kontakt trotzdem da; das ist besser als eine Seite ohne jede Angabe.
  */
 export function operator(): Operator | null {
-  const name = value("WHEELEE_OPERATOR_NAME");
-  const rawAddress = value("WHEELEE_OPERATOR_ADDRESS");
+  const saved = readOperatorConfig();
+  const name = saved?.name || value("WHEELEE_OPERATOR_NAME");
+  const rawAddress = saved?.address || value("WHEELEE_OPERATOR_ADDRESS");
   const email = contactEmail();
 
   if (!email) return null;

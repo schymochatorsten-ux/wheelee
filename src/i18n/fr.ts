@@ -436,6 +436,11 @@ export const fr: Messages = {
   "users.unverified": "Adresse non confirmée",
   "users.startPassword": "Mot de passe initial",
   "users.created": "créé le {date}",
+  "adminOperator.title": "Mentions légales",
+  "adminOperator.intro": "Nom et adresse tels qu’affichés dans les mentions légales. Enregistrés uniquement dans la base de données.",
+  "adminOperator.name": "Nom",
+  "adminOperator.address": "Adresse (un élément par ligne)",
+  "adminOperator.invalid": "Vérifiez le nom et l’adresse.",
   "adminMail.title": "Envoi de courriels",
   "adminMail.intro":
     "Pour « mot de passe oublié » et le changement d’adresse e-mail. Sans ces données, les deux fonctions sont masquées.",

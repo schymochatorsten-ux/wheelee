@@ -37,13 +37,14 @@ function escapeHtml(text: string): string {
  * wird Leaflets eigener Vorsatz („Leaflet" mit Fahne) – die Lizenz von
  * Leaflet (BSD) verlangt ihn nicht, die ODbL-Nennung danach bleibt unberührt.
  */
-function SiteLinks({ cities, sources }: { cities: string; sources: string }) {
+function SiteLinks({ links }: { links: readonly (readonly [href: string, label: string])[] }) {
   const map = useMap();
+  const html = links
+    .map(([href, label]) => `<a href="${href}">${escapeHtml(label)}</a>`)
+    .join(" · ");
   useEffect(() => {
-    map.attributionControl.setPrefix(
-      `<a href="/parkplaetze">${escapeHtml(cities)}</a> · <a href="/quellen">${escapeHtml(sources)}</a>`,
-    );
-  }, [map, cities, sources]);
+    map.attributionControl.setPrefix(html);
+  }, [map, html]);
   return null;
 }
 
@@ -254,7 +255,16 @@ export default function ParkingMap({
         maxZoom={19}
         attribution={t("map.attribution")}
       />
-      <SiteLinks cities={t("settings.cities")} sources={t("settings.sources")} />
+      {/* Impressum und Datenschutz stehen auf der Startseite selbst, nicht erst
+          hinter „Einstellungen“ (Hinweis der Stadt Frankfurt, 2026-12-14). */}
+      <SiteLinks
+        links={[
+          ["/impressum", t("settings.imprint")],
+          ["/datenschutz", t("settings.privacy")],
+          ["/parkplaetze", t("settings.cities")],
+          ["/quellen", t("settings.sources")],
+        ]}
+      />
 
       {/*
         Die Luftlinie liegt **unter** den Markern, damit sie keinen Marker

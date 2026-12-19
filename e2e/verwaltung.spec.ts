@@ -75,6 +75,8 @@ async function verwaltungOeffnen(page: Page) {
 test.describe("Zugang zu den Verwaltungsrouten", () => {
   const ROUTEN: [string, string][] = [
     ["GET", "/api/admin/accounts"],
+    ["GET", "/api/admin/operator"],
+    ["PUT", "/api/admin/operator"],
     ["PATCH", "/api/admin/accounts/gibt-es-nicht"],
     ["DELETE", "/api/admin/accounts/gibt-es-nicht"],
     ["POST", "/api/admin/invitations"],
@@ -356,4 +358,23 @@ test.describe("Verwaltung", () => {
     expect((await admin.get("/api/admin/accounts")).status()).toBe(200);
     await admin.dispose();
   });
+});
+
+test("Name und Anschrift aus der Verwaltung stehen im Impressum (ToDo 10.2a)", async ({ page }) => {
+  await adminAnlegen(page.request);
+  await verwaltungOeffnen(page);
+  const block = page.locator("section", { has: page.getByRole("heading", { name: "Impressum" }) });
+  try {
+    await block.getByLabel("Name", { exact: true }).fill("E. Beispiel");
+    await block.getByLabel(/Anschrift/u).fill("Beispielweg 1\n12345 Beispielort");
+    await block.getByRole("button", { name: "Speichern" }).click();
+    await expect(block.getByRole("status")).toBeVisible();
+
+    await page.goto("/impressum");
+    await expect(page.locator("address")).toContainText("E. Beispiel");
+    await expect(page.locator("address")).toContainText("12345 Beispielort");
+  } finally {
+    // Die Entwicklungsdatenbank behält sonst die Beispielangaben.
+    await page.request.put("/api/admin/operator", { data: { name: "", address: "" } });
+  }
 });

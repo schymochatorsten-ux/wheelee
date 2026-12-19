@@ -427,6 +427,11 @@ export const ru: Messages = {
   "users.unverified": "Адрес не подтверждён",
   "users.startPassword": "Начальный пароль",
   "users.created": "создана {date}",
+  "adminOperator.title": "Выходные данные",
+  "adminOperator.intro": "Имя и адрес, как они указаны в выходных данных. Хранятся только в базе данных.",
+  "adminOperator.name": "Имя",
+  "adminOperator.address": "Адрес (по одной записи в строке)",
+  "adminOperator.invalid": "Проверьте имя и адрес.",
   "adminMail.title": "Отправка писем",
   "adminMail.intro":
     "Для «забыли пароль» и смены адреса электронной почты. Без этих данных обе функции скрыты.",

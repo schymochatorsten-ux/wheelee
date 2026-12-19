@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-10-29",
+  "erzeugtAm": "2026-12-19",
   "toleranzMeter": 30,
   "staedte": {
     "germersheim": {
@@ -9779,6 +9779,784 @@
           "lng": 8.5288116
         }
       ]
+    },
+    "bremen": {
+      "geprueftAm": "2026-12-19",
+      "bestaetigt": 27,
+      "nurAmtlich": 263,
+      "nurOsm": 89,
+      "osmGesamt": 116,
+      "nurOsmStandorte": [
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1060339,
+          "lng": 8.8554033
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0860659,
+          "lng": 8.9073847
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1060106,
+          "lng": 8.855482
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0729082,
+          "lng": 8.8413865
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0711561,
+          "lng": 8.8378048
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1527362,
+          "lng": 8.7176266
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0834042,
+          "lng": 8.8187198
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.104203,
+          "lng": 8.7867692
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1771002,
+          "lng": 8.6191648
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.174256,
+          "lng": 8.6183262
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1742756,
+          "lng": 8.6182823
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1742963,
+          "lng": 8.6182374
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1815896,
+          "lng": 8.6214861
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1815933,
+          "lng": 8.6213666
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1673395,
+          "lng": 8.6360912
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1012427,
+          "lng": 8.7965386
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1012747,
+          "lng": 8.7965414
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1012451,
+          "lng": 8.7964646
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1012771,
+          "lng": 8.7964675
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0911689,
+          "lng": 8.7763108
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0904117,
+          "lng": 8.7766398
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0908094,
+          "lng": 8.7758315
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0904611,
+          "lng": 8.7765222
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0907447,
+          "lng": 8.7759297
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0911174,
+          "lng": 8.7764341
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0910336,
+          "lng": 8.7764592
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0908858,
+          "lng": 8.775633
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0915758,
+          "lng": 8.7741987
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0574807,
+          "lng": 8.8083407
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0574539,
+          "lng": 8.8083791
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0863854,
+          "lng": 8.7840546
+        },
+        {
+          "label": "Kundenparkplatz Sparkasse",
+          "lat": 53.2053432,
+          "lng": 8.521515
+        },
+        {
+          "label": "MZH / Enrique-Schmidt-Straße",
+          "lat": 53.1053922,
+          "lng": 8.852055
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0497165,
+          "lng": 8.7929731
+        },
+        {
+          "label": "IWT Badgasteiner Straße",
+          "lat": 53.1093671,
+          "lng": 8.8565083
+        },
+        {
+          "label": "BIBA/ZARM Hochschulring",
+          "lat": 53.1103569,
+          "lng": 8.8567579
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0597023,
+          "lng": 8.9030489
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0746717,
+          "lng": 8.9496543
+        },
+        {
+          "label": "Universum / Universitätsallee",
+          "lat": 53.1054017,
+          "lng": 8.8480674
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1347146,
+          "lng": 8.7420408
+        },
+        {
+          "label": "P-West",
+          "lat": 53.1388786,
+          "lng": 8.7426932
+        },
+        {
+          "label": "Parkplatz Jan-Reiners-Center",
+          "lat": 53.0957406,
+          "lng": 8.8093363
+        },
+        {
+          "label": "Lidl Kundenparkplatz",
+          "lat": 53.1842154,
+          "lng": 8.6244182
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0574626,
+          "lng": 8.9477904
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1915391,
+          "lng": 8.5575013
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1375898,
+          "lng": 8.7414625
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0348429,
+          "lng": 8.8909708
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0806551,
+          "lng": 8.7986093
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.098235,
+          "lng": 8.7945088
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0692092,
+          "lng": 8.8573699
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1012228,
+          "lng": 8.8248328
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0382764,
+          "lng": 8.9449424
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0691409,
+          "lng": 8.8538008
+        },
+        {
+          "label": "Bürgerweide",
+          "lat": 53.0869652,
+          "lng": 8.8131222
+        },
+        {
+          "label": "Parkplatz Sparkasse Bremen",
+          "lat": 53.1819204,
+          "lng": 8.5772958
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0970578,
+          "lng": 8.7477419
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0361216,
+          "lng": 8.841409
+        },
+        {
+          "label": "NW1 / Otto-Hahn-Allee",
+          "lat": 53.1039751,
+          "lng": 8.8505748
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0725525,
+          "lng": 8.8483745
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0499955,
+          "lng": 8.9596368
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0316837,
+          "lng": 8.8496863
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1884208,
+          "lng": 8.5484673
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1735436,
+          "lng": 8.6814205
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0667865,
+          "lng": 8.8723892
+        },
+        {
+          "label": "Herzogin-Cecilie-Allee",
+          "lat": 53.1002044,
+          "lng": 8.7595881
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.17247,
+          "lng": 8.702826
+        },
+        {
+          "label": "Silbermannstraße 1",
+          "lat": 53.097453,
+          "lng": 8.7628571
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0875245,
+          "lng": 8.937899
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0861262,
+          "lng": 8.784583
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0864214,
+          "lng": 8.7839823
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0866171,
+          "lng": 8.7835908
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0924206,
+          "lng": 8.7739602
+        },
+        {
+          "label": "Parkplatz ATSV Sebaldsbrück",
+          "lat": 53.0639157,
+          "lng": 8.8976771
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.117914,
+          "lng": 8.8099315
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0772396,
+          "lng": 8.7723721
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1043617,
+          "lng": 8.7842063
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0850876,
+          "lng": 8.7913837
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0877761,
+          "lng": 8.7827459
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1646987,
+          "lng": 8.6415523
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1050384,
+          "lng": 8.8559509
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0998249,
+          "lng": 8.7595462
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0349451,
+          "lng": 8.8872764
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0510888,
+          "lng": 8.8358239
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0998003,
+          "lng": 8.7624257
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1832826,
+          "lng": 8.5812333
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1848923,
+          "lng": 8.6189061
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0692587,
+          "lng": 8.8029845
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.0743903,
+          "lng": 8.8450863
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 53.1747273,
+          "lng": 8.6126026
+        }
+      ]
+    },
+    "mannheim": {
+      "geprueftAm": "2026-12-19",
+      "bestaetigt": 30,
+      "nurAmtlich": 221,
+      "nurOsm": 63,
+      "osmGesamt": 93,
+      "nurOsmStandorte": [
+        {
+          "label": "N7 Cineplex",
+          "lat": 49.4834393,
+          "lng": 8.471892
+        },
+        {
+          "label": "Willy-Brandt-Platz",
+          "lat": 49.4798804,
+          "lng": 8.4700558
+        },
+        {
+          "label": "Tiefgarage Klinikum",
+          "lat": 49.4911237,
+          "lng": 8.4866736
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.4600387,
+          "lng": 8.4779825
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.4540455,
+          "lng": 8.4828074
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.4846763,
+          "lng": 8.4697959
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5204454,
+          "lng": 8.556407
+        },
+        {
+          "label": "Essener Straße 64",
+          "lat": 49.4215356,
+          "lng": 8.5062434
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.4871912,
+          "lng": 8.491541
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5029634,
+          "lng": 8.4991595
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5404412,
+          "lng": 8.4455883
+        },
+        {
+          "label": "Uni-Mensa Schloss",
+          "lat": 49.4842208,
+          "lng": 8.4602801
+        },
+        {
+          "label": "Linsenbühl",
+          "lat": 49.5079659,
+          "lng": 8.5595825
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5125116,
+          "lng": 8.4509072
+        },
+        {
+          "label": "Stiler Hof",
+          "lat": 49.482979,
+          "lng": 8.4632677
+        },
+        {
+          "label": "Park&Ride Bahnhof MA-Friedrichsfeld Süd",
+          "lat": 49.4376808,
+          "lng": 8.5719866
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5456339,
+          "lng": 8.46757
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5081301,
+          "lng": 8.5596327
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5080948,
+          "lng": 8.5596339
+        },
+        {
+          "label": "Parkhaus U2",
+          "lat": 49.4915046,
+          "lng": 8.47141
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.491403,
+          "lng": 8.4710375
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.4913865,
+          "lng": 8.471086
+        },
+        {
+          "label": "Richard-Wagner-Straße 1-7",
+          "lat": 49.4820438,
+          "lng": 8.4779316
+        },
+        {
+          "label": "13-15",
+          "lat": 49.4867897,
+          "lng": 8.4644372
+        },
+        {
+          "label": "Heinrich-von-Stephan-Straße 6",
+          "lat": 49.478069,
+          "lng": 8.4729235
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5031032,
+          "lng": 8.5261431
+        },
+        {
+          "label": "N6 Standard",
+          "lat": 49.4847801,
+          "lng": 8.4696917
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.4985872,
+          "lng": 8.5408811
+        },
+        {
+          "label": "Glücksteinallee 9",
+          "lat": 49.4774287,
+          "lng": 8.4696828
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5059926,
+          "lng": 8.4729002
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5043883,
+          "lng": 8.526421
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.4243438,
+          "lng": 8.5359293
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.4334847,
+          "lng": 8.5281463
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.4753316,
+          "lng": 8.4880333
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5008971,
+          "lng": 8.480198
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.4871631,
+          "lng": 8.4912973
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5073205,
+          "lng": 8.526109
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.4976748,
+          "lng": 8.5486923
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5201486,
+          "lng": 8.5558282
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5192842,
+          "lng": 8.5566612
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5194178,
+          "lng": 8.5565473
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5196485,
+          "lng": 8.5563186
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5195279,
+          "lng": 8.5564533
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5198886,
+          "lng": 8.5560495
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.519758,
+          "lng": 8.5561591
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5116758,
+          "lng": 8.5400302
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5125195,
+          "lng": 8.4814055
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.4929019,
+          "lng": 8.4873831
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5019237,
+          "lng": 8.4766967
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.4682397,
+          "lng": 8.5628744
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.447611,
+          "lng": 8.5658728
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.4482526,
+          "lng": 8.5630737
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.4783472,
+          "lng": 8.4724986
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.4446469,
+          "lng": 8.5038089
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5253261,
+          "lng": 8.5066486
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.487891,
+          "lng": 8.4632879
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.4826867,
+          "lng": 8.476603
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5044751,
+          "lng": 8.5271405
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.4730802,
+          "lng": 8.4880428
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5242306,
+          "lng": 8.4837176
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5181461,
+          "lng": 8.5235718
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.5179509,
+          "lng": 8.5253824
+        },
+        {
+          "label": "(ohne Namen in OSM)",
+          "lat": 49.4841316,
+          "lng": 8.5313995
+        }
+      ]
     }
   },
   "standorte": {
@@ -14117,7 +14895,548 @@
     "hamburg-37fab59083": "nur_amtlich",
     "hamburg-52f97afcdc": "nur_amtlich",
     "hamburg-9a373e5b69": "nur_amtlich",
-    "hamburg-10c2e848c8": "nur_amtlich"
+    "hamburg-10c2e848c8": "nur_amtlich",
+    "bremen-c1b323acc0": "bestaetigt",
+    "bremen-fcf60740ed": "bestaetigt",
+    "bremen-6db126964d": "bestaetigt",
+    "bremen-b5cc61f765": "bestaetigt",
+    "bremen-164157c565": "bestaetigt",
+    "bremen-eb38beb712": "bestaetigt",
+    "bremen-b3c7700b90": "bestaetigt",
+    "bremen-56484dd2dd": "bestaetigt",
+    "bremen-67c1a406d0": "bestaetigt",
+    "bremen-108bcb2b07": "bestaetigt",
+    "bremen-02ca947562": "bestaetigt",
+    "bremen-97f3ff006e": "bestaetigt",
+    "bremen-b96914b6db": "bestaetigt",
+    "bremen-26ed3928d5": "bestaetigt",
+    "bremen-e603bdf256": "bestaetigt",
+    "bremen-a25148f2fb": "bestaetigt",
+    "bremen-a416529b86": "bestaetigt",
+    "bremen-faf325e1b8": "bestaetigt",
+    "bremen-d7fdd13911": "bestaetigt",
+    "bremen-cef2e8a66e": "bestaetigt",
+    "bremen-32c3f08a28": "bestaetigt",
+    "bremen-e8a0383411": "bestaetigt",
+    "bremen-f77bb90ce9": "bestaetigt",
+    "bremen-4e67a912b3": "bestaetigt",
+    "bremen-4f34d43a2b": "bestaetigt",
+    "bremen-6604ce694c": "bestaetigt",
+    "bremen-69b7d2d61c": "bestaetigt",
+    "bremen-26f883a936": "nur_amtlich",
+    "bremen-e8bd110b48": "nur_amtlich",
+    "bremen-ffc254a085": "nur_amtlich",
+    "bremen-6457fad687": "nur_amtlich",
+    "bremen-3eba435f18": "nur_amtlich",
+    "bremen-9ad441179e": "nur_amtlich",
+    "bremen-ebc1437464": "nur_amtlich",
+    "bremen-7921a095d0": "nur_amtlich",
+    "bremen-6ecea365d8": "nur_amtlich",
+    "bremen-f4d44d6fff": "nur_amtlich",
+    "bremen-929cdeb725": "nur_amtlich",
+    "bremen-9980de5b0c": "nur_amtlich",
+    "bremen-16a338a6e7": "nur_amtlich",
+    "bremen-e4550fd480": "nur_amtlich",
+    "bremen-0076d141d6": "nur_amtlich",
+    "bremen-a3be641aaa": "nur_amtlich",
+    "bremen-ff7b645d46": "nur_amtlich",
+    "bremen-533c82995b": "nur_amtlich",
+    "bremen-6b2615879f": "nur_amtlich",
+    "bremen-f4ab64ebd7": "nur_amtlich",
+    "bremen-b7a1a2ef14": "nur_amtlich",
+    "bremen-82dbc70e6d": "nur_amtlich",
+    "bremen-a75b6f7d1f": "nur_amtlich",
+    "bremen-94d43dccc2": "nur_amtlich",
+    "bremen-a68de75e26": "nur_amtlich",
+    "bremen-af14ff238b": "nur_amtlich",
+    "bremen-527ff7d408": "nur_amtlich",
+    "bremen-5625218853": "nur_amtlich",
+    "bremen-8e04f58861": "nur_amtlich",
+    "bremen-6598c078d9": "nur_amtlich",
+    "bremen-b5d39838fc": "nur_amtlich",
+    "bremen-23eef045fe": "nur_amtlich",
+    "bremen-9cc2d4a5e5": "nur_amtlich",
+    "bremen-5b6f74e9b5": "nur_amtlich",
+    "bremen-0579dd049c": "nur_amtlich",
+    "bremen-d766374d8e": "nur_amtlich",
+    "bremen-8159bf8624": "nur_amtlich",
+    "bremen-da1108dfd7": "nur_amtlich",
+    "bremen-7f90321661": "nur_amtlich",
+    "bremen-f51cea8366": "nur_amtlich",
+    "bremen-051b6c3425": "nur_amtlich",
+    "bremen-7533bfc31b": "nur_amtlich",
+    "bremen-a3a851e1d8": "nur_amtlich",
+    "bremen-3434857565": "nur_amtlich",
+    "bremen-ac996d2333": "nur_amtlich",
+    "bremen-d96abdd757": "nur_amtlich",
+    "bremen-de546d6cfa": "nur_amtlich",
+    "bremen-4652256d10": "nur_amtlich",
+    "bremen-5e87ba43ac": "nur_amtlich",
+    "bremen-3e644f5ffa": "nur_amtlich",
+    "bremen-74079a4466": "nur_amtlich",
+    "bremen-d7997b14d9": "nur_amtlich",
+    "bremen-803184c83d": "nur_amtlich",
+    "bremen-d11b824dda": "nur_amtlich",
+    "bremen-d9ae98676a": "nur_amtlich",
+    "bremen-1652c1d396": "nur_amtlich",
+    "bremen-7625745291": "nur_amtlich",
+    "bremen-6fbce9442e": "nur_amtlich",
+    "bremen-0cb12088e6": "nur_amtlich",
+    "bremen-b71cd3ff0a": "nur_amtlich",
+    "bremen-5dd6899b8c": "nur_amtlich",
+    "bremen-ac39234e5a": "nur_amtlich",
+    "bremen-06419ef5ed": "nur_amtlich",
+    "bremen-b9e0fe3f88": "nur_amtlich",
+    "bremen-3f32e95195": "nur_amtlich",
+    "bremen-7a3f719483": "nur_amtlich",
+    "bremen-005b8d2142": "nur_amtlich",
+    "bremen-94387cea7f": "nur_amtlich",
+    "bremen-37eb58463b": "nur_amtlich",
+    "bremen-b4082d3b73": "nur_amtlich",
+    "bremen-fcc6e12951": "nur_amtlich",
+    "bremen-65834797b3": "nur_amtlich",
+    "bremen-62e7a7b17f": "nur_amtlich",
+    "bremen-d2d32481bb": "nur_amtlich",
+    "bremen-b2cd5329ce": "nur_amtlich",
+    "bremen-2946e11130": "nur_amtlich",
+    "bremen-9304995f8e": "nur_amtlich",
+    "bremen-ba55e35bfa": "nur_amtlich",
+    "bremen-442549cb05": "nur_amtlich",
+    "bremen-dec4788331": "nur_amtlich",
+    "bremen-583fc2c3f1": "nur_amtlich",
+    "bremen-6bc9fd4478": "nur_amtlich",
+    "bremen-92e4ac6e1a": "nur_amtlich",
+    "bremen-b2cf37eb15": "nur_amtlich",
+    "bremen-149e81d097": "nur_amtlich",
+    "bremen-fc3ace8372": "nur_amtlich",
+    "bremen-c7c16b390f": "nur_amtlich",
+    "bremen-cbfc8928df": "nur_amtlich",
+    "bremen-5dec7a96bf": "nur_amtlich",
+    "bremen-a1a8e1194d": "nur_amtlich",
+    "bremen-bd7b8385ab": "nur_amtlich",
+    "bremen-2f5b37a2f2": "nur_amtlich",
+    "bremen-8777754a8b": "nur_amtlich",
+    "bremen-3e5718e846": "nur_amtlich",
+    "bremen-71994a21ad": "nur_amtlich",
+    "bremen-574693ff84": "nur_amtlich",
+    "bremen-04505abda0": "nur_amtlich",
+    "bremen-e82477f39c": "nur_amtlich",
+    "bremen-32bf074f88": "nur_amtlich",
+    "bremen-dca555bca9": "nur_amtlich",
+    "bremen-297df05f6a": "nur_amtlich",
+    "bremen-b8a78629c2": "nur_amtlich",
+    "bremen-f0208028ce": "nur_amtlich",
+    "bremen-cd98f20140": "nur_amtlich",
+    "bremen-59781130ca": "nur_amtlich",
+    "bremen-f49403e44a": "nur_amtlich",
+    "bremen-a012f3b7d2": "nur_amtlich",
+    "bremen-144784e3cc": "nur_amtlich",
+    "bremen-59d9f1a1eb": "nur_amtlich",
+    "bremen-c63d1afbbe": "nur_amtlich",
+    "bremen-d9952e9a13": "nur_amtlich",
+    "bremen-6849e43462": "nur_amtlich",
+    "bremen-d9dbd3e901": "nur_amtlich",
+    "bremen-89a0147eb7": "nur_amtlich",
+    "bremen-7907922af4": "nur_amtlich",
+    "bremen-a9c04aae60": "nur_amtlich",
+    "bremen-a57a7e37bf": "nur_amtlich",
+    "bremen-ada1f783d7": "nur_amtlich",
+    "bremen-ceb2e0f5b3": "nur_amtlich",
+    "bremen-69ebbb7c7c": "nur_amtlich",
+    "bremen-cc2922b587": "nur_amtlich",
+    "bremen-8c68dfa92c": "nur_amtlich",
+    "bremen-47685b3aea": "nur_amtlich",
+    "bremen-dae6e37ca1": "nur_amtlich",
+    "bremen-15f03e1eb1": "nur_amtlich",
+    "bremen-c789b96252": "nur_amtlich",
+    "bremen-474f90453c": "nur_amtlich",
+    "bremen-40befb302d": "nur_amtlich",
+    "bremen-42b70f67d0": "nur_amtlich",
+    "bremen-bbf57e2ecf": "nur_amtlich",
+    "bremen-6cf29941a1": "nur_amtlich",
+    "bremen-e1156f8a56": "nur_amtlich",
+    "bremen-6bb5a14572": "nur_amtlich",
+    "bremen-6925c24aff": "nur_amtlich",
+    "bremen-176af21e3f": "nur_amtlich",
+    "bremen-01f5f4d22b": "nur_amtlich",
+    "bremen-4579fcf60b": "nur_amtlich",
+    "bremen-198e956887": "nur_amtlich",
+    "bremen-bfcd3cf675": "nur_amtlich",
+    "bremen-c392d422fe": "nur_amtlich",
+    "bremen-68389b0837": "nur_amtlich",
+    "bremen-b74c7f374a": "nur_amtlich",
+    "bremen-77e857ac1d": "nur_amtlich",
+    "bremen-9fca50e3ec": "nur_amtlich",
+    "bremen-358f448363": "nur_amtlich",
+    "bremen-614a7a5ed4": "nur_amtlich",
+    "bremen-87e55ccce8": "nur_amtlich",
+    "bremen-d83cb54da5": "nur_amtlich",
+    "bremen-8dbb780764": "nur_amtlich",
+    "bremen-0b7abab741": "nur_amtlich",
+    "bremen-10a81608f5": "nur_amtlich",
+    "bremen-9e8af915c6": "nur_amtlich",
+    "bremen-b25cfe92bf": "nur_amtlich",
+    "bremen-7d606af4d4": "nur_amtlich",
+    "bremen-979c3df79b": "nur_amtlich",
+    "bremen-fb602670ee": "nur_amtlich",
+    "bremen-5218c7102d": "nur_amtlich",
+    "bremen-9b0d03146c": "nur_amtlich",
+    "bremen-9b9605c793": "nur_amtlich",
+    "bremen-6aae2aff74": "nur_amtlich",
+    "bremen-36aa109c21": "nur_amtlich",
+    "bremen-b19515a400": "nur_amtlich",
+    "bremen-2f650edf14": "nur_amtlich",
+    "bremen-10eec11026": "nur_amtlich",
+    "bremen-83242e4e5a": "nur_amtlich",
+    "bremen-2cc1339f7e": "nur_amtlich",
+    "bremen-dba76822bd": "nur_amtlich",
+    "bremen-da8efb225c": "nur_amtlich",
+    "bremen-33ea773315": "nur_amtlich",
+    "bremen-44f21d768d": "nur_amtlich",
+    "bremen-6c0845be36": "nur_amtlich",
+    "bremen-d04a9b36af": "nur_amtlich",
+    "bremen-d4fdbb089c": "nur_amtlich",
+    "bremen-fbe98b5234": "nur_amtlich",
+    "bremen-9e68bf8ee3": "nur_amtlich",
+    "bremen-feb01c91aa": "nur_amtlich",
+    "bremen-0af07a077e": "nur_amtlich",
+    "bremen-2bd8c7f596": "nur_amtlich",
+    "bremen-7ff461f7f6": "nur_amtlich",
+    "bremen-314274f367": "nur_amtlich",
+    "bremen-2779f26cb9": "nur_amtlich",
+    "bremen-2786db3e33": "nur_amtlich",
+    "bremen-cc05389acd": "nur_amtlich",
+    "bremen-0bf881b3c2": "nur_amtlich",
+    "bremen-f1e0cfe7ce": "nur_amtlich",
+    "bremen-cbda6aac0f": "nur_amtlich",
+    "bremen-1bf102a397": "nur_amtlich",
+    "bremen-a35605f122": "nur_amtlich",
+    "bremen-54652885cb": "nur_amtlich",
+    "bremen-6d357e71f5": "nur_amtlich",
+    "bremen-2118a7af61": "nur_amtlich",
+    "bremen-6b6dd0ca23": "nur_amtlich",
+    "bremen-d38a55aa6e": "nur_amtlich",
+    "bremen-e244709282": "nur_amtlich",
+    "bremen-a71cf45a42": "nur_amtlich",
+    "bremen-be6539ab8a": "nur_amtlich",
+    "bremen-5a233c59d8": "nur_amtlich",
+    "bremen-44e184a528": "nur_amtlich",
+    "bremen-e5324df106": "nur_amtlich",
+    "bremen-07b1d2bec7": "nur_amtlich",
+    "bremen-06c4d456da": "nur_amtlich",
+    "bremen-13d8b275b7": "nur_amtlich",
+    "bremen-6bec9f6038": "nur_amtlich",
+    "bremen-e4eb2f8d36": "nur_amtlich",
+    "bremen-38e4082c26": "nur_amtlich",
+    "bremen-019161f15c": "nur_amtlich",
+    "bremen-d89b040c76": "nur_amtlich",
+    "bremen-ebc31c2eb4": "nur_amtlich",
+    "bremen-83335a1e7b": "nur_amtlich",
+    "bremen-3714823067": "nur_amtlich",
+    "bremen-8f961ffa30": "nur_amtlich",
+    "bremen-074d265f98": "nur_amtlich",
+    "bremen-09142cea6f": "nur_amtlich",
+    "bremen-94050a01b8": "nur_amtlich",
+    "bremen-f313eaaa5a": "nur_amtlich",
+    "bremen-1eea9c63cf": "nur_amtlich",
+    "bremen-ea55a98e2b": "nur_amtlich",
+    "bremen-5bbacbc9bf": "nur_amtlich",
+    "bremen-ad6935d0ab": "nur_amtlich",
+    "bremen-3c8dfab64e": "nur_amtlich",
+    "bremen-f95b4e1d3c": "nur_amtlich",
+    "bremen-921f41af68": "nur_amtlich",
+    "bremen-65bd930cad": "nur_amtlich",
+    "bremen-9038cedbd7": "nur_amtlich",
+    "bremen-7e30070955": "nur_amtlich",
+    "bremen-b8f2dc4699": "nur_amtlich",
+    "bremen-e5c475d438": "nur_amtlich",
+    "bremen-c37118a8f1": "nur_amtlich",
+    "bremen-91566b5c3c": "nur_amtlich",
+    "bremen-381bbc7123": "nur_amtlich",
+    "bremen-a3c5dcfc83": "nur_amtlich",
+    "bremen-861ab44e91": "nur_amtlich",
+    "bremen-4bf724cde3": "nur_amtlich",
+    "bremen-5bd28b1388": "nur_amtlich",
+    "bremen-2916e74002": "nur_amtlich",
+    "bremen-f99e45f442": "nur_amtlich",
+    "bremen-a73214ddb8": "nur_amtlich",
+    "bremen-e968b029e9": "nur_amtlich",
+    "bremen-693fbf943d": "nur_amtlich",
+    "bremen-cd7566de60": "nur_amtlich",
+    "bremen-d3f46ebfd5": "nur_amtlich",
+    "bremen-7c2ece6a30": "nur_amtlich",
+    "bremen-e512ea6421": "nur_amtlich",
+    "bremen-2a35384d2c": "nur_amtlich",
+    "bremen-dd1128b2d6": "nur_amtlich",
+    "bremen-d60500e789": "nur_amtlich",
+    "bremen-1b5885000f": "nur_amtlich",
+    "bremen-5507d1a236": "nur_amtlich",
+    "bremen-98b972db42": "nur_amtlich",
+    "bremen-336286b131": "nur_amtlich",
+    "bremen-d012b8d35a": "nur_amtlich",
+    "bremen-4549afaca6": "nur_amtlich",
+    "bremen-3e53ee0722": "nur_amtlich",
+    "bremen-88632a706d": "nur_amtlich",
+    "bremen-f5bd7406fc": "nur_amtlich",
+    "bremen-be94018869": "nur_amtlich",
+    "bremen-6842e60f53": "nur_amtlich",
+    "bremen-d5b6cfdbed": "nur_amtlich",
+    "bremen-9935998ac2": "nur_amtlich",
+    "bremen-c1932b1666": "nur_amtlich",
+    "bremen-051bd6154b": "nur_amtlich",
+    "bremen-5a0b233ee0": "nur_amtlich",
+    "bremen-0e8601b0b7": "nur_amtlich",
+    "mannheim-65088235f1": "bestaetigt",
+    "mannheim-09fb1a1232": "bestaetigt",
+    "mannheim-eeeb87512a": "bestaetigt",
+    "mannheim-8521d842cd": "bestaetigt",
+    "mannheim-830a013ffe": "bestaetigt",
+    "mannheim-4004b92c77": "bestaetigt",
+    "mannheim-5b2e4e86f8": "bestaetigt",
+    "mannheim-b4fcf792a3": "bestaetigt",
+    "mannheim-b872918a64": "bestaetigt",
+    "mannheim-2a05f81e6b": "bestaetigt",
+    "mannheim-ff7f0b42cf": "bestaetigt",
+    "mannheim-b2d10d8001": "bestaetigt",
+    "mannheim-8191c5f980": "bestaetigt",
+    "mannheim-5d0ce28d07": "bestaetigt",
+    "mannheim-f2bbebd766": "bestaetigt",
+    "mannheim-468ba9fc0a": "bestaetigt",
+    "mannheim-078f3139c9": "bestaetigt",
+    "mannheim-8e89807956": "bestaetigt",
+    "mannheim-e2ec16236d": "bestaetigt",
+    "mannheim-152155ad81": "bestaetigt",
+    "mannheim-fa26d1c183": "bestaetigt",
+    "mannheim-06a12642f8": "bestaetigt",
+    "mannheim-246f7cc627": "bestaetigt",
+    "mannheim-0e744035bf": "bestaetigt",
+    "mannheim-e8f7deb72d": "bestaetigt",
+    "mannheim-ed6f71e7fe": "bestaetigt",
+    "mannheim-cc610e4c2e": "bestaetigt",
+    "mannheim-25d4e2f744": "bestaetigt",
+    "mannheim-271a9b2798": "bestaetigt",
+    "mannheim-d488f8191a": "bestaetigt",
+    "mannheim-2ca3b11602": "nur_amtlich",
+    "mannheim-20e350b884": "nur_amtlich",
+    "mannheim-d71bc15504": "nur_amtlich",
+    "mannheim-005a59429e": "nur_amtlich",
+    "mannheim-cccd28d3ea": "nur_amtlich",
+    "mannheim-8d95681d24": "nur_amtlich",
+    "mannheim-bca5bc674d": "nur_amtlich",
+    "mannheim-b6f740cc78": "nur_amtlich",
+    "mannheim-0ff2071603": "nur_amtlich",
+    "mannheim-d333f531b3": "nur_amtlich",
+    "mannheim-c7de99e70c": "nur_amtlich",
+    "mannheim-328ad6066b": "nur_amtlich",
+    "mannheim-bc81a9a303": "nur_amtlich",
+    "mannheim-197dddc369": "nur_amtlich",
+    "mannheim-56a40cc41c": "nur_amtlich",
+    "mannheim-75ab46b128": "nur_amtlich",
+    "mannheim-dde82f646d": "nur_amtlich",
+    "mannheim-7626766d95": "nur_amtlich",
+    "mannheim-d652662f67": "nur_amtlich",
+    "mannheim-734c4ca874": "nur_amtlich",
+    "mannheim-dd047e9a2a": "nur_amtlich",
+    "mannheim-b9e45cad49": "nur_amtlich",
+    "mannheim-f6a73ac4fc": "nur_amtlich",
+    "mannheim-20cc27676e": "nur_amtlich",
+    "mannheim-8ea30abec5": "nur_amtlich",
+    "mannheim-74dbf3b8bc": "nur_amtlich",
+    "mannheim-f00e94510b": "nur_amtlich",
+    "mannheim-5fa9507c0b": "nur_amtlich",
+    "mannheim-70463280db": "nur_amtlich",
+    "mannheim-08ed161749": "nur_amtlich",
+    "mannheim-baff849ca7": "nur_amtlich",
+    "mannheim-ead7832d74": "nur_amtlich",
+    "mannheim-2351802668": "nur_amtlich",
+    "mannheim-a30a594b90": "nur_amtlich",
+    "mannheim-1fd058f0e3": "nur_amtlich",
+    "mannheim-0aaf4530b0": "nur_amtlich",
+    "mannheim-57de295684": "nur_amtlich",
+    "mannheim-8fd7f76ac8": "nur_amtlich",
+    "mannheim-55448d07d0": "nur_amtlich",
+    "mannheim-ab808241f9": "nur_amtlich",
+    "mannheim-08f692b507": "nur_amtlich",
+    "mannheim-1ab3c3f8b5": "nur_amtlich",
+    "mannheim-7756778c14": "nur_amtlich",
+    "mannheim-46c7fb1718": "nur_amtlich",
+    "mannheim-0ff36818fa": "nur_amtlich",
+    "mannheim-a6ec59bfbc": "nur_amtlich",
+    "mannheim-68508437a7": "nur_amtlich",
+    "mannheim-060ae0acec": "nur_amtlich",
+    "mannheim-a6b4850c43": "nur_amtlich",
+    "mannheim-25cb5341f2": "nur_amtlich",
+    "mannheim-1f2c97215f": "nur_amtlich",
+    "mannheim-85d5d927e6": "nur_amtlich",
+    "mannheim-256e360543": "nur_amtlich",
+    "mannheim-1674a4469a": "nur_amtlich",
+    "mannheim-6293ee933d": "nur_amtlich",
+    "mannheim-3a6e2d16c9": "nur_amtlich",
+    "mannheim-8fb2e47c8d": "nur_amtlich",
+    "mannheim-2ebf5b6d94": "nur_amtlich",
+    "mannheim-d743c12471": "nur_amtlich",
+    "mannheim-d10ca419a7": "nur_amtlich",
+    "mannheim-becea631e0": "nur_amtlich",
+    "mannheim-a966d7a2b0": "nur_amtlich",
+    "mannheim-8977937b50": "nur_amtlich",
+    "mannheim-5c632bd637": "nur_amtlich",
+    "mannheim-d74ddbd8bb": "nur_amtlich",
+    "mannheim-7dc1f1f2d1": "nur_amtlich",
+    "mannheim-eb9ecbfe00": "nur_amtlich",
+    "mannheim-59ad084b45": "nur_amtlich",
+    "mannheim-7474618db3": "nur_amtlich",
+    "mannheim-a66732a22f": "nur_amtlich",
+    "mannheim-666d735e8d": "nur_amtlich",
+    "mannheim-7ecf00d98e": "nur_amtlich",
+    "mannheim-ff211c23a2": "nur_amtlich",
+    "mannheim-9a3f1ec6db": "nur_amtlich",
+    "mannheim-baf97a9222": "nur_amtlich",
+    "mannheim-33650cbd13": "nur_amtlich",
+    "mannheim-261099e269": "nur_amtlich",
+    "mannheim-b79efe315d": "nur_amtlich",
+    "mannheim-babe80bafb": "nur_amtlich",
+    "mannheim-6c6099ae0a": "nur_amtlich",
+    "mannheim-1ae980f1e5": "nur_amtlich",
+    "mannheim-4c1dd200fc": "nur_amtlich",
+    "mannheim-68d353d30b": "nur_amtlich",
+    "mannheim-e0fe08b46f": "nur_amtlich",
+    "mannheim-7e54124a5d": "nur_amtlich",
+    "mannheim-38def24349": "nur_amtlich",
+    "mannheim-3f7cf60769": "nur_amtlich",
+    "mannheim-9e0940322d": "nur_amtlich",
+    "mannheim-89eebeafe6": "nur_amtlich",
+    "mannheim-117ee4d369": "nur_amtlich",
+    "mannheim-f4c8393e5f": "nur_amtlich",
+    "mannheim-1ff3b1a6f3": "nur_amtlich",
+    "mannheim-ea49f96856": "nur_amtlich",
+    "mannheim-b2dcf530e9": "nur_amtlich",
+    "mannheim-72e1ae092d": "nur_amtlich",
+    "mannheim-767e8c5fe2": "nur_amtlich",
+    "mannheim-6d8e53aa28": "nur_amtlich",
+    "mannheim-f4cf6b595a": "nur_amtlich",
+    "mannheim-14acc9ee1d": "nur_amtlich",
+    "mannheim-f0ac444b47": "nur_amtlich",
+    "mannheim-d011f8d9a1": "nur_amtlich",
+    "mannheim-ecfc1b55b5": "nur_amtlich",
+    "mannheim-a49ae68463": "nur_amtlich",
+    "mannheim-5b5e1d3fff": "nur_amtlich",
+    "mannheim-f648a21841": "nur_amtlich",
+    "mannheim-6646dff9a9": "nur_amtlich",
+    "mannheim-cd832bc3e0": "nur_amtlich",
+    "mannheim-5678913193": "nur_amtlich",
+    "mannheim-d572231a03": "nur_amtlich",
+    "mannheim-73c849e430": "nur_amtlich",
+    "mannheim-0b8d67c348": "nur_amtlich",
+    "mannheim-ce6523495e": "nur_amtlich",
+    "mannheim-0e2a7d26f8": "nur_amtlich",
+    "mannheim-4e771ddd68": "nur_amtlich",
+    "mannheim-d2c1d9e8ea": "nur_amtlich",
+    "mannheim-bfb1fc3d8b": "nur_amtlich",
+    "mannheim-be55e55a46": "nur_amtlich",
+    "mannheim-db0e962b95": "nur_amtlich",
+    "mannheim-fbce3052cc": "nur_amtlich",
+    "mannheim-964c70ee94": "nur_amtlich",
+    "mannheim-1afb0367fa": "nur_amtlich",
+    "mannheim-6c2782766c": "nur_amtlich",
+    "mannheim-42ac6b0022": "nur_amtlich",
+    "mannheim-a996d20acc": "nur_amtlich",
+    "mannheim-2c78c64b67": "nur_amtlich",
+    "mannheim-4b5f4d84ef": "nur_amtlich",
+    "mannheim-bdd98e816f": "nur_amtlich",
+    "mannheim-eac4b13eb1": "nur_amtlich",
+    "mannheim-476edfbf59": "nur_amtlich",
+    "mannheim-24e920806e": "nur_amtlich",
+    "mannheim-fb437de519": "nur_amtlich",
+    "mannheim-c46cab01b3": "nur_amtlich",
+    "mannheim-f7728ac56f": "nur_amtlich",
+    "mannheim-5ba22b9a30": "nur_amtlich",
+    "mannheim-17218763db": "nur_amtlich",
+    "mannheim-465a947a3c": "nur_amtlich",
+    "mannheim-e124782826": "nur_amtlich",
+    "mannheim-48d4014074": "nur_amtlich",
+    "mannheim-a5b4327753": "nur_amtlich",
+    "mannheim-d20f1b49c9": "nur_amtlich",
+    "mannheim-15a9af82e4": "nur_amtlich",
+    "mannheim-52428dc4db": "nur_amtlich",
+    "mannheim-bad2c029f7": "nur_amtlich",
+    "mannheim-8e7ef23795": "nur_amtlich",
+    "mannheim-475b8ba4c9": "nur_amtlich",
+    "mannheim-b34ebaf9bd": "nur_amtlich",
+    "mannheim-8951a8c85b": "nur_amtlich",
+    "mannheim-d732ce67c2": "nur_amtlich",
+    "mannheim-2fc83d64d0": "nur_amtlich",
+    "mannheim-fef5486fb6": "nur_amtlich",
+    "mannheim-3990c7a4c1": "nur_amtlich",
+    "mannheim-c084f60fc3": "nur_amtlich",
+    "mannheim-097f2afeec": "nur_amtlich",
+    "mannheim-1088806225": "nur_amtlich",
+    "mannheim-118baa40ed": "nur_amtlich",
+    "mannheim-9801e3acd8": "nur_amtlich",
+    "mannheim-ef5e88b0a8": "nur_amtlich",
+    "mannheim-6283260d08": "nur_amtlich",
+    "mannheim-2329cf137f": "nur_amtlich",
+    "mannheim-53743c3d7c": "nur_amtlich",
+    "mannheim-bae758510e": "nur_amtlich",
+    "mannheim-982b6344e7": "nur_amtlich",
+    "mannheim-a6d5be3c0a": "nur_amtlich",
+    "mannheim-9ef14b89b7": "nur_amtlich",
+    "mannheim-92edd20596": "nur_amtlich",
+    "mannheim-4ac350345d": "nur_amtlich",
+    "mannheim-d18fc1c916": "nur_amtlich",
+    "mannheim-8dc57f873a": "nur_amtlich",
+    "mannheim-6779648d7e": "nur_amtlich",
+    "mannheim-354e1ec658": "nur_amtlich",
+    "mannheim-81134607b8": "nur_amtlich",
+    "mannheim-5a588bb6cb": "nur_amtlich",
+    "mannheim-b8e85c94ec": "nur_amtlich",
+    "mannheim-ffcc8398c0": "nur_amtlich",
+    "mannheim-1c8a53a286": "nur_amtlich",
+    "mannheim-66bdd1ca46": "nur_amtlich",
+    "mannheim-c2bae622cf": "nur_amtlich",
+    "mannheim-8ed8813c75": "nur_amtlich",
+    "mannheim-db8c04b4f4": "nur_amtlich",
+    "mannheim-d46c82786d": "nur_amtlich",
+    "mannheim-f8cd02bc00": "nur_amtlich",
+    "mannheim-9c038d8f3d": "nur_amtlich",
+    "mannheim-ee05973e98": "nur_amtlich",
+    "mannheim-23ff4b28fc": "nur_amtlich",
+    "mannheim-9b819e56a8": "nur_amtlich",
+    "mannheim-64c8a152ff": "nur_amtlich",
+    "mannheim-339c5a15a9": "nur_amtlich",
+    "mannheim-752298d996": "nur_amtlich",
+    "mannheim-851f58e287": "nur_amtlich",
+    "mannheim-2a420c7252": "nur_amtlich",
+    "mannheim-1da7fb4b90": "nur_amtlich",
+    "mannheim-e2db46e89c": "nur_amtlich",
+    "mannheim-aef4db30f5": "nur_amtlich",
+    "mannheim-acad80065a": "nur_amtlich",
+    "mannheim-7bae213224": "nur_amtlich",
+    "mannheim-56fecb4e2e": "nur_amtlich",
+    "mannheim-115225ab4b": "nur_amtlich",
+    "mannheim-4d6cb9d4f1": "nur_amtlich",
+    "mannheim-ede221c8ef": "nur_amtlich",
+    "mannheim-3bc560e2d7": "nur_amtlich",
+    "mannheim-7f67696605": "nur_amtlich",
+    "mannheim-d197dcd47a": "nur_amtlich",
+    "mannheim-69bed2d7b2": "nur_amtlich",
+    "mannheim-65f7ee245f": "nur_amtlich",
+    "mannheim-a0dc72a9fa": "nur_amtlich",
+    "mannheim-a4d65212b5": "nur_amtlich",
+    "mannheim-015a68131a": "nur_amtlich",
+    "mannheim-287078fbea": "nur_amtlich",
+    "mannheim-0890bd19a9": "nur_amtlich",
+    "mannheim-4590bc3b0e": "nur_amtlich",
+    "mannheim-576a1387c7": "nur_amtlich",
+    "mannheim-3c6a4d524a": "nur_amtlich",
+    "mannheim-7983a79dac": "nur_amtlich",
+    "mannheim-f2fe9bee07": "nur_amtlich",
+    "mannheim-0fa4863826": "nur_amtlich",
+    "mannheim-89cf84f270": "nur_amtlich",
+    "mannheim-cc5b23eef9": "nur_amtlich",
+    "mannheim-e54fb75c5a": "nur_amtlich",
+    "mannheim-f5f77c20f6": "nur_amtlich",
+    "mannheim-811cc60bfe": "nur_amtlich",
+    "mannheim-1e66a32969": "nur_amtlich"
   },
   "regional": {
     "karlsruhe": {

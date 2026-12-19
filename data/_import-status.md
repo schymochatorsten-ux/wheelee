@@ -1,6 +1,6 @@
 # Importstand der deutschen Gemeinden
 
-Zuletzt aktualisiert: 2026-12-14T05:31:27.587Z
+Zuletzt aktualisiert: 2026-12-19T13:15:08.338Z
 
 Diese Datei schreiben die Importskripte selbst nach **jeder einzelnen Stadt**.
 Sie ist damit auch nach einem Abbruch mitten im Lauf korrekt.
@@ -30,8 +30,8 @@ npm run import:city -- --rest
 | davon geprüft, nichts gefunden | 0 |
 | noch nicht geprüft | 6.996 |
 | mit Problem | 0 |
-| importierte Standorte | 38.401 |
-| importierte Stellplätze | 64.118 |
+| importierte Standorte | 38.744 |
+| importierte Stellplätze | 64.575 |
 
 „Geprüft, nichts gefunden" ist etwas anderes als „noch nicht geprüft": Dort
 lief die Abfrage sauber durch und war leer. Diese Gemeinden werden nicht
@@ -94,7 +94,7 @@ liest niemand.
  | ✅ | 7 | Stuttgart | 612.663 | OpenStreetMap | 266 | 646 | fertig | 
  | ✅ | 8 | Leipzig | 611.850 | OpenStreetMap | 237 | 358 | fertig | 
  | ✅ | 9 | Dortmund | 603.462 | amtlich (GEOJSON) | 368 | 368 | fertig | 
- | ✅ | 10 | Bremen | 586.271 | OpenStreetMap | 112 | 187 | fertig | 
+ | ✅ | 10 | Bremen | 586.271 | amtlich (GEOJSON) | 290 | 531 | 6 Objekte ohne Geometrie übersprungen | 
  | ✅ | 11 | Essen | 574.682 | OpenStreetMap | 244 | 549 | fertig | 
  | ✅ | 12 | Dresden | 564.904 | amtlich (WFS) | 480 | 679 | fertig | 
  | ✅ | 13 | Nürnberg | 529.508 | OpenStreetMap | 487 | 640 | fertig | 
@@ -104,7 +104,7 @@ liest niemand.
  | ✅ | 17 | Wuppertal | 358.193 | OpenStreetMap | 66 | 136 | fertig | 
  | ✅ | 18 | Bielefeld | 331.605 | amtlich (CSV) | 122 | 199 | fertig | 
  | ✅ | 19 | Bonn | 323.336 | OpenStreetMap | 406 | 608 | fertig | 
- | ✅ | 20 | Mannheim | 318.035 | OpenStreetMap | 86 | 139 | fertig | 
+ | ✅ | 20 | Mannheim | 318.035 | amtlich (WFS) | 251 | 252 | fertig | 
  | ✅ | 21 | Karlsruhe | 309.050 | OpenStreetMap | 330 | 532 | amtliche Quelle nicht nutzbar, OSM verwendet | 
  | ✅ | 22 | Münster | 308.258 | OpenStreetMap | 165 | 324 | fertig | 
  | ✅ | 23 | Augsburg | 301.105 | OpenStreetMap | 400 | 639 | fertig | 
@@ -3855,7 +3855,7 @@ liest niemand.
 - **Stuttgart** (OpenStreetMap): `Overpass, OSM relation/62375 (Stuttgart, Baden-Württemberg, Deutschland)`
 - **Leipzig** (OpenStreetMap): `Overpass, OSM relation/62649 (Leipzig, Sachsen, Deutschland)`
 - **Dortmund** (amtlich (GEOJSON)): `https://open-data.dortmund.de/api/v2/catalog/datasets/fb66-behindertenstellplaetze/exports/geojson`
-- **Bremen** (OpenStreetMap): `Overpass, OSM relation/62559 (Bremen, Deutschland)`
+- **Bremen** (amtlich (GEOJSON)): `https://vmz.bremen.de/geojson/pois-handicapped-parking.geojson`
 - **Essen** (OpenStreetMap): `Overpass, OSM relation/62713 (Essen, Nordrhein-Westfalen, Deutschland)`
 - **Dresden** (amtlich (WFS)): `https://kommisdd.dresden.de/net3/public/ogc.ashx?NodeId=1462&service=WFS&version=2.0.0&request=GetFeature&typeNames=cls%3AL1113`
 - **Nürnberg** (OpenStreetMap): `Overpass, OSM relation/62780 (Nürnberg, Bayern, Deutschland)`
@@ -3865,7 +3865,7 @@ liest niemand.
 - **Wuppertal** (OpenStreetMap): `Overpass, OSM relation/62478 (Wuppertal, Nordrhein-Westfalen, Deutschland)`
 - **Bielefeld** (amtlich (CSV)): `https://www.bielefeld01.de/md/WFS/schwerbehindertenparkplatze/01?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=parken_schwerbehinderte_p&SRSNAME=EPSG:25832&OUTPUTFORMAT=text/csv`
 - **Bonn** (OpenStreetMap): `Overpass, OSM relation/62508 (Bonn, Nordrhein-Westfalen, Deutschland)`
-- **Mannheim** (OpenStreetMap): `Overpass, OSM relation/62691 (Mannheim, Baden-Württemberg, Deutschland)`
+- **Mannheim** (amtlich (WFS)): `https://www.gis-mannheim.de/mannheim/mod_ogc/wfs_getmap.php?mapfile=barrierefrei_parken&service=WFS&version=2.0.0&request=GetFeature&typeNames=ms%3Abarrierefrei_parken`
 - **Karlsruhe** (OpenStreetMap): `Overpass, OSM relation/62518 (Karlsruhe, Baden-Württemberg, Deutschland)`
 - **Münster** (OpenStreetMap): `Overpass, OSM relation/62591 (Münster, Nordrhein-Westfalen, Deutschland)`
 - **Augsburg** (OpenStreetMap): `Overpass, OSM relation/62407 (Augsburg, Bayern, Deutschland)`

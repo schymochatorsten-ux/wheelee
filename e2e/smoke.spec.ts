@@ -47,6 +47,9 @@ test.describe("wheelee", () => {
     const zeile = page.locator(".leaflet-control-attribution");
     await expect(zeile.locator('a[href="/parkplaetze"]')).toBeVisible();
     await expect(zeile.locator('a[href="/quellen"]')).toBeVisible();
+    // § 5 DDG: von der Startseite aus ohne Umweg erreichbar.
+    await expect(zeile.locator('a[href="/impressum"]')).toBeVisible();
+    await expect(zeile.locator('a[href="/datenschutz"]')).toBeVisible();
 
     // Marker oder Cluster müssen erscheinen, sonst ist die Karte leer.
     await expect(page.locator(".leaflet-marker-icon").first()).toBeVisible();

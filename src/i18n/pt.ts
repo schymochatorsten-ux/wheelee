@@ -427,6 +427,11 @@ export const pt: Messages = {
   "users.unverified": "Endereço não confirmado",
   "users.startPassword": "Palavra-passe inicial",
   "users.created": "criada em {date}",
+  "adminOperator.title": "Identificação legal",
+  "adminOperator.intro": "Nome e morada tal como aparecem na identificação legal. Guardados apenas na base de dados.",
+  "adminOperator.name": "Nome",
+  "adminOperator.address": "Morada (um dado por linha)",
+  "adminOperator.invalid": "Verifique o nome e a morada.",
   "adminMail.title": "Envio de e-mail",
   "adminMail.intro":
     "Para «esqueci-me da palavra-passe» e a alteração do endereço de e-mail. Sem estes dados, ambas as funções estão ocultas.",

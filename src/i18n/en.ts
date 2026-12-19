@@ -423,6 +423,11 @@ export const en: Messages = {
   "users.unverified": "Address unconfirmed",
   "users.startPassword": "Start password",
   "users.created": "created {date}",
+  "adminOperator.title": "Legal notice",
+  "adminOperator.intro": "Name and postal address as shown in the legal notice. Stored only in the database.",
+  "adminOperator.name": "Name",
+  "adminOperator.address": "Postal address (one item per line)",
+  "adminOperator.invalid": "Please check name and address.",
   "adminMail.title": "Sending mail",
   "adminMail.intro":
     "For “forgot password” and changing the email address. Without these details both functions are hidden.",

@@ -442,6 +442,16 @@ const MIGRATIONS: readonly string[] = [
   CREATE INDEX user_spot_status ON user_spot(status, created_at DESC);
   CREATE INDEX user_spot_account ON user_spot(account_id);
   `,
+  // Name und Anschrift für das Impressum (ToDo 10.2a), eine Zeile.
+  `
+  CREATE TABLE operator_config (
+    id         INTEGER PRIMARY KEY CHECK (id = 1),
+    name       TEXT NOT NULL,
+    address    TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    updated_by TEXT REFERENCES account(id) ON DELETE SET NULL
+  );
+  `,
 ];
 
 let database: DatabaseSync | null = null;

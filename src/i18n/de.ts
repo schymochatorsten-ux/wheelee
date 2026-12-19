@@ -416,6 +416,11 @@ export const de = {
   "users.unverified": "Adresse unbestätigt",
   "users.startPassword": "Startpasswort",
   "users.created": "angelegt {date}",
+  "adminOperator.title": "Impressum",
+  "adminOperator.intro": "Name und Anschrift, wie sie im Impressum stehen sollen. Gespeichert nur in der Datenbank.",
+  "adminOperator.name": "Name",
+  "adminOperator.address": "Anschrift (je Zeile eine Angabe)",
+  "adminOperator.invalid": "Bitte Name und Anschrift prüfen.",
   "adminMail.title": "Mailversand",
   "adminMail.intro":
     "Für „Passwort vergessen“ und das Ändern der E-Mail-Adresse. Ohne diese Angaben sind beide Funktionen ausgeblendet.",

@@ -427,6 +427,11 @@ export const pl: Messages = {
   "users.unverified": "Adres niepotwierdzony",
   "users.startPassword": "Hasło początkowe",
   "users.created": "utworzono {date}",
+  "adminOperator.title": "Nota prawna",
+  "adminOperator.intro": "Imię, nazwisko i adres widoczne w nocie prawnej. Zapisywane tylko w bazie danych.",
+  "adminOperator.name": "Imię i nazwisko",
+  "adminOperator.address": "Adres (każda informacja w osobnym wierszu)",
+  "adminOperator.invalid": "Sprawdź imię, nazwisko i adres.",
   "adminMail.title": "Wysyłka e-maili",
   "adminMail.intro":
     "Do „nie pamiętam hasła” i zmiany adresu e-mail. Bez tych danych obie funkcje są ukryte.",

@@ -17,53 +17,53 @@ import seed10 from "../../../data/dortmund.json";
 import seed11 from "../../../data/duesseldorf.json";
 import seed12 from "../../../data/karlsruhe.json";
 import seed13 from "../../../data/freiburg.json";
-import seed14 from "../../../data/luebeck.json";
-import seed15 from "../../../data/stuttgart.json";
-import seed16 from "../../../data/euskirchen.json";
-import seed17 from "../../../data/essen.json";
-import seed18 from "../../../data/leipzig.json";
-import seed19 from "../../../data/witten.json";
-import seed20 from "../../../data/heidelberg.json";
-import seed21 from "../../../data/chemnitz.json";
-import seed22 from "../../../data/gelsenkirchen.json";
-import seed23 from "../../../data/magdeburg.json";
-import seed24 from "../../../data/hamm.json";
-import seed25 from "../../../data/potsdam.json";
-import seed26 from "../../../data/solingen.json";
-import seed27 from "../../../data/bergisch-gladbach.json";
-import seed28 from "../../../data/hannover.json";
-import seed29 from "../../../data/mainz.json";
-import seed30 from "../../../data/bochum.json";
-import seed31 from "../../../data/muenster.json";
-import seed32 from "../../../data/saarbruecken.json";
-import seed33 from "../../../data/deggendorf.json";
-import seed34 from "../../../data/bottrop.json";
-import seed35 from "../../../data/schweinfurt.json";
-import seed36 from "../../../data/wuerzburg.json";
-import seed37 from "../../../data/bielefeld.json";
-import seed38 from "../../../data/leverkusen.json";
-import seed39 from "../../../data/duisburg.json";
-import seed40 from "../../../data/troisdorf.json";
-import seed41 from "../../../data/bremen.json";
-import seed42 from "../../../data/aachen.json";
-import seed43 from "../../../data/erlangen.json";
-import seed44 from "../../../data/paderborn.json";
-import seed45 from "../../../data/tuebingen.json";
-import seed46 from "../../../data/rostock.json";
-import seed47 from "../../../data/worms.json";
-import seed48 from "../../../data/neumuenster.json";
-import seed49 from "../../../data/koblenz.json";
-import seed50 from "../../../data/cottbus.json";
-import seed51 from "../../../data/hattingen.json";
-import seed52 from "../../../data/kassel.json";
-import seed53 from "../../../data/moenchengladbach.json";
-import seed54 from "../../../data/oldenburg.json";
-import seed55 from "../../../data/hennef.json";
-import seed56 from "../../../data/landau.json";
-import seed57 from "../../../data/erfurt.json";
-import seed58 from "../../../data/darmstadt.json";
-import seed59 from "../../../data/friedberg-by.json";
-import seed60 from "../../../data/mannheim.json";
+import seed14 from "../../../data/bremen.json";
+import seed15 from "../../../data/luebeck.json";
+import seed16 from "../../../data/stuttgart.json";
+import seed17 from "../../../data/euskirchen.json";
+import seed18 from "../../../data/mannheim.json";
+import seed19 from "../../../data/essen.json";
+import seed20 from "../../../data/leipzig.json";
+import seed21 from "../../../data/witten.json";
+import seed22 from "../../../data/heidelberg.json";
+import seed23 from "../../../data/chemnitz.json";
+import seed24 from "../../../data/gelsenkirchen.json";
+import seed25 from "../../../data/magdeburg.json";
+import seed26 from "../../../data/hamm.json";
+import seed27 from "../../../data/potsdam.json";
+import seed28 from "../../../data/solingen.json";
+import seed29 from "../../../data/bergisch-gladbach.json";
+import seed30 from "../../../data/hannover.json";
+import seed31 from "../../../data/mainz.json";
+import seed32 from "../../../data/bochum.json";
+import seed33 from "../../../data/muenster.json";
+import seed34 from "../../../data/saarbruecken.json";
+import seed35 from "../../../data/deggendorf.json";
+import seed36 from "../../../data/bottrop.json";
+import seed37 from "../../../data/schweinfurt.json";
+import seed38 from "../../../data/wuerzburg.json";
+import seed39 from "../../../data/bielefeld.json";
+import seed40 from "../../../data/leverkusen.json";
+import seed41 from "../../../data/duisburg.json";
+import seed42 from "../../../data/troisdorf.json";
+import seed43 from "../../../data/aachen.json";
+import seed44 from "../../../data/erlangen.json";
+import seed45 from "../../../data/paderborn.json";
+import seed46 from "../../../data/tuebingen.json";
+import seed47 from "../../../data/rostock.json";
+import seed48 from "../../../data/worms.json";
+import seed49 from "../../../data/neumuenster.json";
+import seed50 from "../../../data/koblenz.json";
+import seed51 from "../../../data/cottbus.json";
+import seed52 from "../../../data/hattingen.json";
+import seed53 from "../../../data/kassel.json";
+import seed54 from "../../../data/moenchengladbach.json";
+import seed55 from "../../../data/oldenburg.json";
+import seed56 from "../../../data/hennef.json";
+import seed57 from "../../../data/landau.json";
+import seed58 from "../../../data/erfurt.json";
+import seed59 from "../../../data/darmstadt.json";
+import seed60 from "../../../data/friedberg-by.json";
 import seed61 from "../../../data/braunschweig.json";
 import seed62 from "../../../data/fulda.json";
 import seed63 from "../../../data/kiel.json";
@@ -3787,17 +3787,17 @@ export const seeds: SeedEntry[] = [
   { seed: seed11 as SeedFile, coverage: "official" },
   { seed: seed12 as SeedFile, coverage: "crowdsourced" },
   { seed: seed13 as SeedFile, coverage: "official" },
-  { seed: seed14 as SeedFile, coverage: "crowdsourced" },
+  { seed: seed14 as SeedFile, coverage: "official" },
   { seed: seed15 as SeedFile, coverage: "crowdsourced" },
   { seed: seed16 as SeedFile, coverage: "crowdsourced" },
   { seed: seed17 as SeedFile, coverage: "crowdsourced" },
-  { seed: seed18 as SeedFile, coverage: "crowdsourced" },
+  { seed: seed18 as SeedFile, coverage: "official" },
   { seed: seed19 as SeedFile, coverage: "crowdsourced" },
-  { seed: seed20 as SeedFile, coverage: "official" },
+  { seed: seed20 as SeedFile, coverage: "crowdsourced" },
   { seed: seed21 as SeedFile, coverage: "crowdsourced" },
   { seed: seed22 as SeedFile, coverage: "official" },
   { seed: seed23 as SeedFile, coverage: "crowdsourced" },
-  { seed: seed24 as SeedFile, coverage: "crowdsourced" },
+  { seed: seed24 as SeedFile, coverage: "official" },
   { seed: seed25 as SeedFile, coverage: "crowdsourced" },
   { seed: seed26 as SeedFile, coverage: "crowdsourced" },
   { seed: seed27 as SeedFile, coverage: "crowdsourced" },
@@ -3807,12 +3807,12 @@ export const seeds: SeedEntry[] = [
   { seed: seed31 as SeedFile, coverage: "crowdsourced" },
   { seed: seed32 as SeedFile, coverage: "crowdsourced" },
   { seed: seed33 as SeedFile, coverage: "crowdsourced" },
-  { seed: seed34 as SeedFile, coverage: "official" },
+  { seed: seed34 as SeedFile, coverage: "crowdsourced" },
   { seed: seed35 as SeedFile, coverage: "crowdsourced" },
-  { seed: seed36 as SeedFile, coverage: "crowdsourced" },
-  { seed: seed37 as SeedFile, coverage: "official" },
+  { seed: seed36 as SeedFile, coverage: "official" },
+  { seed: seed37 as SeedFile, coverage: "crowdsourced" },
   { seed: seed38 as SeedFile, coverage: "crowdsourced" },
-  { seed: seed39 as SeedFile, coverage: "crowdsourced" },
+  { seed: seed39 as SeedFile, coverage: "official" },
   { seed: seed40 as SeedFile, coverage: "crowdsourced" },
   { seed: seed41 as SeedFile, coverage: "crowdsourced" },
   { seed: seed42 as SeedFile, coverage: "crowdsourced" },
@@ -3829,8 +3829,8 @@ export const seeds: SeedEntry[] = [
   { seed: seed53 as SeedFile, coverage: "crowdsourced" },
   { seed: seed54 as SeedFile, coverage: "crowdsourced" },
   { seed: seed55 as SeedFile, coverage: "crowdsourced" },
-  { seed: seed56 as SeedFile, coverage: "official" },
-  { seed: seed57 as SeedFile, coverage: "crowdsourced" },
+  { seed: seed56 as SeedFile, coverage: "crowdsourced" },
+  { seed: seed57 as SeedFile, coverage: "official" },
   { seed: seed58 as SeedFile, coverage: "crowdsourced" },
   { seed: seed59 as SeedFile, coverage: "crowdsourced" },
   { seed: seed60 as SeedFile, coverage: "crowdsourced" },

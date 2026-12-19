@@ -424,6 +424,11 @@ export const nl: Messages = {
   "users.unverified": "Adres onbevestigd",
   "users.startPassword": "Startwachtwoord",
   "users.created": "aangemaakt op {date}",
+  "adminOperator.title": "Colofon",
+  "adminOperator.intro": "Naam en adres zoals ze in het colofon staan. Alleen in de database opgeslagen.",
+  "adminOperator.name": "Naam",
+  "adminOperator.address": "Adres (één gegeven per regel)",
+  "adminOperator.invalid": "Controleer naam en adres.",
   "adminMail.title": "E-mail versturen",
   "adminMail.intro":
     "Voor “wachtwoord vergeten” en het wijzigen van het e-mailadres. Zonder deze gegevens zijn beide functies verborgen.",

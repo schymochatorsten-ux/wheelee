@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T05:31:27.587Z",
+  "updatedAt": "2026-12-19T13:15:08.338Z",
   "records": [
     {
       "rank": 1,
@@ -153,13 +153,13 @@
       "population": 586271,
       "ags": "04011000",
       "plan": "osm",
-      "usedSource": "OpenStreetMap",
-      "usedUrl": "Overpass, OSM relation/62559 (Bremen, Deutschland)",
+      "usedSource": "amtlich (GEOJSON)",
+      "usedUrl": "https://vmz.bremen.de/geojson/pois-handicapped-parking.geojson",
       "status": "fertig",
-      "locations": 112,
-      "spaces": 187,
-      "attemptedAt": "2026-10-08T21:46:54.566Z",
-      "message": null
+      "locations": 290,
+      "spaces": 531,
+      "attemptedAt": "2026-12-19T13:09:43.306Z",
+      "message": "6 Objekte ohne Geometrie übersprungen"
     },
     {
       "rank": 11,
@@ -313,12 +313,12 @@
       "population": 318035,
       "ags": "08222000",
       "plan": "osm",
-      "usedSource": "OpenStreetMap",
-      "usedUrl": "Overpass, OSM relation/62691 (Mannheim, Baden-Württemberg, Deutschland)",
+      "usedSource": "amtlich (WFS)",
+      "usedUrl": "https://www.gis-mannheim.de/mannheim/mod_ogc/wfs_getmap.php?mapfile=barrierefrei_parken&service=WFS&version=2.0.0&request=GetFeature&typeNames=ms%3Abarrierefrei_parken",
       "status": "fertig",
-      "locations": 86,
-      "spaces": 139,
-      "attemptedAt": "2026-10-08T22:11:48.949Z",
+      "locations": 251,
+      "spaces": 252,
+      "attemptedAt": "2026-12-19T13:15:08.338Z",
       "message": null
     },
     {

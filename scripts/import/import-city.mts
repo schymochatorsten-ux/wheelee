@@ -444,6 +444,8 @@ async function importCity(city: GermanCity): Promise<void> {
           continue;
         }
 
+        if ("prepare" in official) await (official as ManualSource).prepare?.(result.features);
+
         const sourceLabel = `${official.title} – ${city.name} (${official.license})`;
         const { spots, skipped, fields } = toSpots(
           city,
