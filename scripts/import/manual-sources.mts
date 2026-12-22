@@ -161,10 +161,16 @@ const BREMEN: ManualSource = {
  * Stadt am 15.12.2026 als Bezugsweg genannt. Der Dienst meldet
  * „AccessConstraints: none“, eine Lizenz nennt er nicht. `a06_Anzahl` ist die
  * Stellplatzzahl (1 oder 2; `a07_Anzahl` ist überall 1).
+ *
+ * **Lizenz belegt am 2026-12-22**: Der Dienst selbst nennt keine, wohl aber
+ * der Metadatensatz (`mod_metadata/ajax/gethtml.php?id=60`, Herkunft 76.33
+ * Verkehrsausstattung): „Datenlizenz Deutschland Namensnennung 2.0“. Auf diesen
+ * Satz verwies Herr Krämer am 2026-12-21 („aus den Metadaten können Sie alles
+ * erfahren“). Der Quellenvermerk steht in `data/mannheim.overrides.json`.
  */
 const MANNHEIM: ManualSource = {
   title: "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement)",
-  license: "nicht angegeben",
+  license: "Datenlizenz Deutschland – Namensnennung – Version 2.0",
   resources: [
     {
       format: "WFS",

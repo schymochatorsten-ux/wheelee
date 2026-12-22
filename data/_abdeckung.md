@@ -1,6 +1,6 @@
 # Abdeckung
 
-Stand: 2026-12-19
+Stand: 2026-12-22
 
 Erzeugt von `npm run report:abdeckung`. Nicht von Hand bearbeiten.
 
@@ -28,7 +28,7 @@ zweite auf „wie vielen Menschen nützt es schon".**
 | Importversuch fehlgeschlagen | 0 |
 
 Davon aus amtlicher Quelle: **27**, der Rest aus OpenStreetMap.
-Erfasst sind **38.744 Standorte** mit **64.575 Stellplätzen**.
+Erfasst sind **38.745 Standorte** mit **64.576 Stellplätzen**.
 
 ## Nach Bundesland
 

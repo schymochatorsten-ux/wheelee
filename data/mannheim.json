@@ -7,9 +7,11 @@
       "lng": 8.479833214267627
     }
   },
-  "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)",
-  "license": null,
-  "generatedAt": "2026-12-19",
+  "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)",
+  "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+  "sourceNote": "Datengrundlage: Stadt Mannheim, Fachbereich Geoinformation und Stadtplanung (Verkehrsausstattung)",
+  "sourceUrl": "https://www.gis-mannheim.de/mannheim/mod_metadata/ajax/gethtml.php?id=60",
+  "generatedAt": "2026-12-22",
   "spots": [
     {
       "id": "mannheim-2ca3b11602",
@@ -24,7 +26,7 @@
       "lat": 49.48538489823459,
       "lng": 8.46288207258401,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-20e350b884",
@@ -39,7 +41,7 @@
       "lat": 49.49793079849469,
       "lng": 8.466714289764425,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-65088235f1",
@@ -54,7 +56,7 @@
       "lat": 49.525116721050935,
       "lng": 8.48544171649739,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-d71bc15504",
@@ -69,7 +71,7 @@
       "lat": 49.524619779330116,
       "lng": 8.485155902777652,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-09fb1a1232",
@@ -84,7 +86,7 @@
       "lat": 49.52426230925693,
       "lng": 8.484936363501923,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-005a59429e",
@@ -99,7 +101,7 @@
       "lat": 49.51619910495611,
       "lng": 8.521431458728578,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-cccd28d3ea",
@@ -114,7 +116,7 @@
       "lat": 49.516177570646,
       "lng": 8.52147915217292,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-8d95681d24",
@@ -129,7 +131,7 @@
       "lat": 49.47746942169748,
       "lng": 8.495092590752286,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-bca5bc674d",
@@ -144,7 +146,7 @@
       "lat": 49.4774541011033,
       "lng": 8.495139476322747,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-b6f740cc78",
@@ -159,7 +161,7 @@
       "lat": 49.4928812470438,
       "lng": 8.494334404281345,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-0ff2071603",
@@ -174,7 +176,7 @@
       "lat": 49.49291612202076,
       "lng": 8.494398601141786,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-d333f531b3",
@@ -189,7 +191,7 @@
       "lat": 49.49384894432412,
       "lng": 8.493928971146318,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-c7de99e70c",
@@ -204,7 +206,7 @@
       "lat": 49.4902219925274,
       "lng": 8.492700689867643,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-328ad6066b",
@@ -219,7 +221,7 @@
       "lat": 49.49676812266152,
       "lng": 8.472047473974198,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-bc81a9a303",
@@ -234,7 +236,7 @@
       "lat": 49.496827517297284,
       "lng": 8.472093098235035,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-197dddc369",
@@ -249,7 +251,7 @@
       "lat": 49.482845122489806,
       "lng": 8.491344524279857,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-eeeb87512a",
@@ -264,7 +266,7 @@
       "lat": 49.50822275323616,
       "lng": 8.512823084590297,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-56a40cc41c",
@@ -279,7 +281,7 @@
       "lat": 49.47491972525886,
       "lng": 8.504224836602779,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-75ab46b128",
@@ -294,7 +296,7 @@
       "lat": 49.477936782651945,
       "lng": 8.481534344499039,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-dde82f646d",
@@ -309,7 +311,7 @@
       "lat": 49.501940852710995,
       "lng": 8.479871359120873,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-7626766d95",
@@ -324,7 +326,7 @@
       "lat": 49.50166354111198,
       "lng": 8.479797521727257,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-d652662f67",
@@ -339,7 +341,7 @@
       "lat": 49.50169670279518,
       "lng": 8.479804973542816,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-734c4ca874",
@@ -354,7 +356,7 @@
       "lat": 49.50172611957281,
       "lng": 8.479815752153067,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-dd047e9a2a",
@@ -369,7 +371,7 @@
       "lat": 49.50175781714466,
       "lng": 8.479823661472096,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-b9e45cad49",
@@ -384,7 +386,7 @@
       "lat": 49.50178952210527,
       "lng": 8.479833214267627,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-f6a73ac4fc",
@@ -399,7 +401,7 @@
       "lat": 49.4821282442795,
       "lng": 8.480011092090017,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-20cc27676e",
@@ -414,7 +416,7 @@
       "lat": 49.48149353946075,
       "lng": 8.481647300867806,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-8ea30abec5",
@@ -429,7 +431,7 @@
       "lat": 49.47939997237324,
       "lng": 8.487024814619035,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-8521d842cd",
@@ -444,7 +446,7 @@
       "lat": 49.486938052148574,
       "lng": 8.460950598315604,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-74dbf3b8bc",
@@ -459,7 +461,7 @@
       "lat": 49.486695239551395,
       "lng": 8.460137736451808,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-f00e94510b",
@@ -474,7 +476,7 @@
       "lat": 49.46346566183785,
       "lng": 8.55455807988847,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-5fa9507c0b",
@@ -489,7 +491,7 @@
       "lat": 49.52709234273473,
       "lng": 8.505299086104507,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-70463280db",
@@ -504,7 +506,7 @@
       "lat": 49.52714807345156,
       "lng": 8.50514732243299,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-08ed161749",
@@ -519,7 +521,7 @@
       "lat": 49.48900272819883,
       "lng": 8.482083238105163,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-baff849ca7",
@@ -534,7 +536,7 @@
       "lat": 49.489014318222,
       "lng": 8.48204006340673,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-ead7832d74",
@@ -549,7 +551,7 @@
       "lat": 49.51396744438002,
       "lng": 8.527123552188385,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-2351802668",
@@ -564,7 +566,7 @@
       "lat": 49.51391098157307,
       "lng": 8.52699981951552,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-a30a594b90",
@@ -579,7 +581,7 @@
       "lat": 49.48068608396887,
       "lng": 8.473084735778313,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-1fd058f0e3",
@@ -594,7 +596,7 @@
       "lat": 49.48096948971583,
       "lng": 8.472124535607279,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-0aaf4530b0",
@@ -609,7 +611,7 @@
       "lat": 49.45462985669203,
       "lng": 8.514747154562516,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-57de295684",
@@ -624,7 +626,7 @@
       "lat": 49.54261835997242,
       "lng": 8.477388459518632,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-8fd7f76ac8",
@@ -639,7 +641,7 @@
       "lat": 49.49659140646113,
       "lng": 8.474552076995591,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-55448d07d0",
@@ -654,7 +656,7 @@
       "lat": 49.49522667212809,
       "lng": 8.494127873147093,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-830a013ffe",
@@ -669,7 +671,7 @@
       "lat": 49.48980091224703,
       "lng": 8.479616578129068,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-4004b92c77",
@@ -684,7 +686,7 @@
       "lat": 49.48885567049227,
       "lng": 8.462727811730737,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-5b2e4e86f8",
@@ -699,7 +701,7 @@
       "lat": 49.48941970756078,
       "lng": 8.461453486565503,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-b4fcf792a3",
@@ -714,7 +716,7 @@
       "lat": 49.49747373636787,
       "lng": 8.466329079841374,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-ab808241f9",
@@ -729,7 +731,7 @@
       "lat": 49.45053876400016,
       "lng": 8.504221939199455,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-08f692b507",
@@ -744,7 +746,7 @@
       "lat": 49.43232143800851,
       "lng": 8.529950719779192,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-1ab3c3f8b5",
@@ -759,7 +761,7 @@
       "lat": 49.43268295169377,
       "lng": 8.529675455090334,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-b872918a64",
@@ -774,7 +776,7 @@
       "lat": 49.48886024550268,
       "lng": 8.464974476380808,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-2a05f81e6b",
@@ -789,7 +791,7 @@
       "lat": 49.488735476445044,
       "lng": 8.465737258049474,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-ff7f0b42cf",
@@ -804,7 +806,7 @@
       "lat": 49.48942830068921,
       "lng": 8.463259829066525,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-7756778c14",
@@ -819,7 +821,7 @@
       "lat": 49.47482871802743,
       "lng": 8.468324789959262,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-b2d10d8001",
@@ -834,7 +836,7 @@
       "lat": 49.488797853555816,
       "lng": 8.46579122989042,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-8191c5f980",
@@ -849,7 +851,7 @@
       "lat": 49.48950456620488,
       "lng": 8.466461794831678,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-5d0ce28d07",
@@ -864,7 +866,7 @@
       "lat": 49.47661732185045,
       "lng": 8.520670587094774,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-f2bbebd766",
@@ -879,7 +881,7 @@
       "lat": 49.47661635974881,
       "lng": 8.520757507769764,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-46c7fb1718",
@@ -894,7 +896,7 @@
       "lat": 49.4931513138128,
       "lng": 8.492617886699664,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-0ff36818fa",
@@ -909,7 +911,7 @@
       "lat": 49.49358194264685,
       "lng": 8.492283262444378,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-a6ec59bfbc",
@@ -924,7 +926,7 @@
       "lat": 49.46671138440829,
       "lng": 8.56005778938986,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-68508437a7",
@@ -939,7 +941,7 @@
       "lat": 49.47834219814419,
       "lng": 8.496708527590782,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-060ae0acec",
@@ -954,7 +956,7 @@
       "lat": 49.478243582862966,
       "lng": 8.496856488936869,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-a6b4850c43",
@@ -969,7 +971,7 @@
       "lat": 49.49530646278961,
       "lng": 8.503511814505721,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-468ba9fc0a",
@@ -984,7 +986,7 @@
       "lat": 49.48263720764178,
       "lng": 8.476867866803119,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-25cb5341f2",
@@ -999,7 +1001,7 @@
       "lat": 49.48797338105213,
       "lng": 8.47633178042845,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-1f2c97215f",
@@ -1014,7 +1016,7 @@
       "lat": 49.489043267348315,
       "lng": 8.47623546432223,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-85d5d927e6",
@@ -1029,7 +1031,7 @@
       "lat": 49.452811595639005,
       "lng": 8.488240753648514,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-256e360543",
@@ -1044,7 +1046,7 @@
       "lat": 49.4536989077212,
       "lng": 8.493838270518255,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-1674a4469a",
@@ -1059,7 +1061,7 @@
       "lat": 49.500268500972645,
       "lng": 8.461212900174894,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-078f3139c9",
@@ -1074,7 +1076,7 @@
       "lat": 49.50028852940085,
       "lng": 8.461177448707538,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-6293ee933d",
@@ -1089,7 +1091,7 @@
       "lat": 49.500303158007206,
       "lng": 8.46115296710805,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-3a6e2d16c9",
@@ -1104,7 +1106,7 @@
       "lat": 49.50025171126407,
       "lng": 8.461240747697232,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-8fb2e47c8d",
@@ -1119,7 +1121,7 @@
       "lat": 49.48988569681239,
       "lng": 8.465847437551146,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-2ebf5b6d94",
@@ -1134,7 +1136,7 @@
       "lat": 49.51024045022898,
       "lng": 8.514447978465025,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-d743c12471",
@@ -1149,7 +1151,7 @@
       "lat": 49.50973317482656,
       "lng": 8.514263505486005,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-8e89807956",
@@ -1164,7 +1166,7 @@
       "lat": 49.4378609152877,
       "lng": 8.571927903105838,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-e2ec16236d",
@@ -1179,7 +1181,7 @@
       "lat": 49.437828995164814,
       "lng": 8.57185339365522,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-d10ca419a7",
@@ -1194,7 +1196,7 @@
       "lat": 49.498918881182036,
       "lng": 8.47866170116198,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-becea631e0",
@@ -1209,7 +1211,7 @@
       "lat": 49.465338213604554,
       "lng": 8.50916599410425,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-a966d7a2b0",
@@ -1224,7 +1226,7 @@
       "lat": 49.46536752744789,
       "lng": 8.509191274609032,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-8977937b50",
@@ -1239,7 +1241,7 @@
       "lat": 49.47617936227274,
       "lng": 8.46731036560599,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-5c632bd637",
@@ -1254,7 +1256,7 @@
       "lat": 49.49608967787415,
       "lng": 8.548780782917458,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-d74ddbd8bb",
@@ -1269,7 +1271,7 @@
       "lat": 49.491029730271215,
       "lng": 8.465381607959714,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-7dc1f1f2d1",
@@ -1284,7 +1286,7 @@
       "lat": 49.49102255228373,
       "lng": 8.465406900046156,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-eb9ecbfe00",
@@ -1299,7 +1301,7 @@
       "lat": 49.513311091321135,
       "lng": 8.509392739150101,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-59ad084b45",
@@ -1314,7 +1316,7 @@
       "lat": 49.493183598155255,
       "lng": 8.45686245324686,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-7474618db3",
@@ -1329,7 +1331,7 @@
       "lat": 49.525424668094445,
       "lng": 8.489030033671572,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-a66732a22f",
@@ -1344,7 +1346,7 @@
       "lat": 49.487074323492635,
       "lng": 8.528767530003371,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-666d735e8d",
@@ -1359,7 +1361,7 @@
       "lat": 49.47999870758629,
       "lng": 8.473848979818454,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-7ecf00d98e",
@@ -1374,7 +1376,7 @@
       "lat": 49.47930296284662,
       "lng": 8.472051322784473,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-ff211c23a2",
@@ -1389,7 +1391,7 @@
       "lat": 49.479310000564695,
       "lng": 8.471973304209083,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-9a3f1ec6db",
@@ -1404,7 +1406,7 @@
       "lat": 49.49316292740316,
       "lng": 8.480092388967012,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-baf97a9222",
@@ -1419,7 +1421,7 @@
       "lat": 49.49963502108857,
       "lng": 8.488271818353358,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-33650cbd13",
@@ -1434,7 +1436,7 @@
       "lat": 49.49622120949276,
       "lng": 8.509485872808096,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-261099e269",
@@ -1449,7 +1451,7 @@
       "lat": 49.45973429998986,
       "lng": 8.562696872777721,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-b79efe315d",
@@ -1464,7 +1466,7 @@
       "lat": 49.51222261482874,
       "lng": 8.541427412940633,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-babe80bafb",
@@ -1479,7 +1481,7 @@
       "lat": 49.49363681218937,
       "lng": 8.464879287132236,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-152155ad81",
@@ -1494,7 +1496,7 @@
       "lat": 49.49588080091134,
       "lng": 8.476751012070286,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-6c6099ae0a",
@@ -1509,7 +1511,7 @@
       "lat": 49.495938563888245,
       "lng": 8.476629216528568,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-fa26d1c183",
@@ -1524,7 +1526,7 @@
       "lat": 49.49620694622674,
       "lng": 8.475954000222014,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-1ae980f1e5",
@@ -1539,7 +1541,7 @@
       "lat": 49.48248988314166,
       "lng": 8.483957632812947,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-4c1dd200fc",
@@ -1554,7 +1556,7 @@
       "lat": 49.45762529295004,
       "lng": 8.56511839255853,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-68d353d30b",
@@ -1569,7 +1571,7 @@
       "lat": 49.483062139704536,
       "lng": 8.468933001599455,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-e0fe08b46f",
@@ -1584,7 +1586,7 @@
       "lat": 49.484062342755344,
       "lng": 8.46511524336568,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-7e54124a5d",
@@ -1599,7 +1601,7 @@
       "lat": 49.481736783865166,
       "lng": 8.46761232781099,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-38def24349",
@@ -1614,7 +1616,7 @@
       "lat": 49.51229881789152,
       "lng": 8.518155088070419,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-3f7cf60769",
@@ -1629,7 +1631,7 @@
       "lat": 49.49660545002653,
       "lng": 8.486179302156852,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-9e0940322d",
@@ -1644,7 +1646,7 @@
       "lat": 49.49760398054263,
       "lng": 8.477772252448496,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-89eebeafe6",
@@ -1659,7 +1661,7 @@
       "lat": 49.4975933551469,
       "lng": 8.477743819994204,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-117ee4d369",
@@ -1674,7 +1676,7 @@
       "lat": 49.497781297958205,
       "lng": 8.480940352641433,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-f4c8393e5f",
@@ -1689,7 +1691,7 @@
       "lat": 49.4970208850262,
       "lng": 8.470694430699673,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-1ff3b1a6f3",
@@ -1704,7 +1706,7 @@
       "lat": 49.49817790561623,
       "lng": 8.471014531207539,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-ea49f96856",
@@ -1719,7 +1721,7 @@
       "lat": 49.542821734277275,
       "lng": 8.47763576540964,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-b2dcf530e9",
@@ -1734,7 +1736,7 @@
       "lat": 49.477571301329,
       "lng": 8.467126922395485,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-72e1ae092d",
@@ -1749,7 +1751,7 @@
       "lat": 49.477580590339834,
       "lng": 8.46709508507329,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-767e8c5fe2",
@@ -1764,7 +1766,7 @@
       "lat": 49.499837114707,
       "lng": 8.470745483583928,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-6d8e53aa28",
@@ -1779,7 +1781,7 @@
       "lat": 49.49622793744698,
       "lng": 8.493291040623417,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-f4cf6b595a",
@@ -1794,7 +1796,7 @@
       "lat": 49.49617690840594,
       "lng": 8.493350369230908,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-14acc9ee1d",
@@ -1809,7 +1811,7 @@
       "lat": 49.4957988985441,
       "lng": 8.493808718032676,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-f0ac444b47",
@@ -1824,7 +1826,7 @@
       "lat": 49.45563617365394,
       "lng": 8.486043503512255,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-d011f8d9a1",
@@ -1839,7 +1841,7 @@
       "lat": 49.499193055319054,
       "lng": 8.46580835471988,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-ecfc1b55b5",
@@ -1854,7 +1856,7 @@
       "lat": 49.49919246970574,
       "lng": 8.465852955439368,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-a49ae68463",
@@ -1869,7 +1871,7 @@
       "lat": 49.499016454423874,
       "lng": 8.46427660444372,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-5b5e1d3fff",
@@ -1884,7 +1886,7 @@
       "lat": 49.484337106642236,
       "lng": 8.466226315822341,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-f648a21841",
@@ -1899,7 +1901,7 @@
       "lat": 49.48476837688494,
       "lng": 8.46639396031414,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-6646dff9a9",
@@ -1914,7 +1916,7 @@
       "lat": 49.48400592802578,
       "lng": 8.46731435966779,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-cd832bc3e0",
@@ -1929,7 +1931,7 @@
       "lat": 49.48265420273697,
       "lng": 8.472495282131606,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-5678913193",
@@ -1944,7 +1946,7 @@
       "lat": 49.482202387061065,
       "lng": 8.471732299046966,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-d572231a03",
@@ -1959,7 +1961,7 @@
       "lat": 49.48240394137403,
       "lng": 8.471207786352307,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-06a12642f8",
@@ -1974,7 +1976,7 @@
       "lat": 49.50706074646986,
       "lng": 8.510335657843772,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-73c849e430",
@@ -1989,7 +1991,7 @@
       "lat": 49.447153071543056,
       "lng": 8.491745757900787,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-0b8d67c348",
@@ -2004,7 +2006,7 @@
       "lat": 49.50383267095402,
       "lng": 8.527767768366154,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-ce6523495e",
@@ -2019,7 +2021,7 @@
       "lat": 49.496997817912245,
       "lng": 8.47454503288546,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-0e2a7d26f8",
@@ -2034,7 +2036,7 @@
       "lat": 49.50108831293556,
       "lng": 8.476225977602628,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-4e771ddd68",
@@ -2049,7 +2051,7 @@
       "lat": 49.468890665487145,
       "lng": 8.470884799435783,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-d2c1d9e8ea",
@@ -2064,7 +2066,7 @@
       "lat": 49.472436187611656,
       "lng": 8.469364134178207,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-bfb1fc3d8b",
@@ -2079,7 +2081,7 @@
       "lat": 49.46123295461894,
       "lng": 8.564673436574587,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-be55e55a46",
@@ -2094,7 +2096,7 @@
       "lat": 49.46804044275901,
       "lng": 8.470009895060238,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-db0e962b95",
@@ -2109,7 +2111,7 @@
       "lat": 49.50511045707718,
       "lng": 8.514244023078843,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-fbce3052cc",
@@ -2124,7 +2126,7 @@
       "lat": 49.44457857563447,
       "lng": 8.524294228001752,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-964c70ee94",
@@ -2139,7 +2141,7 @@
       "lat": 49.482599379583064,
       "lng": 8.473439173300166,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-1afb0367fa",
@@ -2154,7 +2156,7 @@
       "lat": 49.542058756350784,
       "lng": 8.450981742275363,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-6c2782766c",
@@ -2169,7 +2171,7 @@
       "lat": 49.455603092909485,
       "lng": 8.5038266724488,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-246f7cc627",
@@ -2184,7 +2186,7 @@
       "lat": 49.496101026768905,
       "lng": 8.54963187949402,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-42ac6b0022",
@@ -2199,7 +2201,7 @@
       "lat": 49.49636778500172,
       "lng": 8.54859948648098,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-a996d20acc",
@@ -2214,7 +2216,7 @@
       "lat": 49.489164199192984,
       "lng": 8.478787530635973,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-2c78c64b67",
@@ -2229,7 +2231,7 @@
       "lat": 49.5000337144235,
       "lng": 8.480236332516927,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-4b5f4d84ef",
@@ -2244,7 +2246,7 @@
       "lat": 49.485431468506505,
       "lng": 8.46853440017409,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-bdd98e816f",
@@ -2259,7 +2261,7 @@
       "lat": 49.48538917105303,
       "lng": 8.468494514874557,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-eac4b13eb1",
@@ -2274,7 +2276,7 @@
       "lat": 49.485216986211505,
       "lng": 8.469469429509852,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-476edfbf59",
@@ -2289,7 +2291,7 @@
       "lat": 49.48547500004008,
       "lng": 8.469325108920218,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-24e920806e",
@@ -2304,7 +2306,7 @@
       "lat": 49.48348558010585,
       "lng": 8.471325777705664,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-fb437de519",
@@ -2319,7 +2321,7 @@
       "lat": 49.48345481021358,
       "lng": 8.47140488686807,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-0e744035bf",
@@ -2334,7 +2336,7 @@
       "lat": 49.48644695094819,
       "lng": 8.531550063734006,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-c46cab01b3",
@@ -2349,7 +2351,7 @@
       "lat": 49.434955251091445,
       "lng": 8.524905711754698,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-f7728ac56f",
@@ -2364,7 +2366,7 @@
       "lat": 49.43556508423541,
       "lng": 8.526741985360573,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-5ba22b9a30",
@@ -2379,7 +2381,7 @@
       "lat": 49.46389067501059,
       "lng": 8.489051243868786,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-17218763db",
@@ -2394,7 +2396,7 @@
       "lat": 49.48642849418635,
       "lng": 8.467054862128494,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-465a947a3c",
@@ -2409,7 +2411,7 @@
       "lat": 49.48645876304875,
       "lng": 8.46698088706503,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-e124782826",
@@ -2424,7 +2426,7 @@
       "lat": 49.514754073527506,
       "lng": 8.497213087585472,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-48d4014074",
@@ -2439,7 +2441,7 @@
       "lat": 49.5147548466696,
       "lng": 8.497163318226363,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-a5b4327753",
@@ -2454,7 +2456,7 @@
       "lat": 49.486410063877145,
       "lng": 8.471798890986697,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-d20f1b49c9",
@@ -2469,7 +2471,7 @@
       "lat": 49.48537362953553,
       "lng": 8.474473985562682,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-15a9af82e4",
@@ -2484,7 +2486,7 @@
       "lat": 49.504325496246956,
       "lng": 8.471639602389843,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-52428dc4db",
@@ -2499,7 +2501,7 @@
       "lat": 49.504249581492395,
       "lng": 8.471620364857575,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-bad2c029f7",
@@ -2514,7 +2516,7 @@
       "lat": 49.43221140371506,
       "lng": 8.526495975250542,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-8e7ef23795",
@@ -2529,7 +2531,7 @@
       "lat": 49.488147162737256,
       "lng": 8.467692018230968,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-475b8ba4c9",
@@ -2544,7 +2546,7 @@
       "lat": 49.48699909985263,
       "lng": 8.4711186133824,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-b34ebaf9bd",
@@ -2559,7 +2561,7 @@
       "lat": 49.486951145828655,
       "lng": 8.471074864311515,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-8951a8c85b",
@@ -2574,7 +2576,7 @@
       "lat": 49.48940199419536,
       "lng": 8.468845780201562,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-d732ce67c2",
@@ -2589,7 +2591,7 @@
       "lat": 49.4877143064901,
       "lng": 8.471219641499518,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-2fc83d64d0",
@@ -2604,7 +2606,7 @@
       "lat": 49.48769437025774,
       "lng": 8.471268071449774,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-fef5486fb6",
@@ -2619,7 +2621,7 @@
       "lat": 49.48772376632437,
       "lng": 8.47271074674976,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-3990c7a4c1",
@@ -2634,7 +2636,7 @@
       "lat": 49.43304214028214,
       "lng": 8.527706926858562,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-c084f60fc3",
@@ -2649,7 +2651,7 @@
       "lat": 49.42904517951427,
       "lng": 8.530811170753486,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-e8f7deb72d",
@@ -2664,7 +2666,7 @@
       "lat": 49.48899724551117,
       "lng": 8.480022938456315,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-ed6f71e7fe",
@@ -2679,7 +2681,7 @@
       "lat": 49.42424961713195,
       "lng": 8.535754973467927,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-cc610e4c2e",
@@ -2694,7 +2696,7 @@
       "lat": 49.42427426759722,
       "lng": 8.535726886080369,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-097f2afeec",
@@ -2709,7 +2711,7 @@
       "lat": 49.42971988678423,
       "lng": 8.532717759956082,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-1088806225",
@@ -2724,7 +2726,7 @@
       "lat": 49.453635797553545,
       "lng": 8.490155801342748,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-118baa40ed",
@@ -2739,7 +2741,7 @@
       "lat": 49.45371698161681,
       "lng": 8.489824336760151,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-9801e3acd8",
@@ -2754,7 +2756,7 @@
       "lat": 49.45385708189554,
       "lng": 8.4885502541478,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-ef5e88b0a8",
@@ -2769,7 +2771,7 @@
       "lat": 49.45386979991632,
       "lng": 8.488462602194247,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-6283260d08",
@@ -2784,7 +2786,7 @@
       "lat": 49.45385465762039,
       "lng": 8.489135362267353,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-2329cf137f",
@@ -2799,7 +2801,7 @@
       "lat": 49.453402709111295,
       "lng": 8.490571777358953,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-53743c3d7c",
@@ -2814,7 +2816,7 @@
       "lat": 49.45332492477933,
       "lng": 8.536076736215545,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-bae758510e",
@@ -2829,7 +2831,7 @@
       "lat": 49.49753384976079,
       "lng": 8.548121331657253,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-982b6344e7",
@@ -2844,7 +2846,7 @@
       "lat": 49.497505019189624,
       "lng": 8.549248305720637,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-a6d5be3c0a",
@@ -2859,7 +2861,7 @@
       "lat": 49.54038117970357,
       "lng": 8.446101927525405,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-9ef14b89b7",
@@ -2874,7 +2876,7 @@
       "lat": 49.540360980314325,
       "lng": 8.446040550386929,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-25d4e2f744",
@@ -2889,7 +2891,7 @@
       "lat": 49.54286761462357,
       "lng": 8.448152450862286,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-92edd20596",
@@ -2904,7 +2906,7 @@
       "lat": 49.49760789703197,
       "lng": 8.473366117966336,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-271a9b2798",
@@ -2919,7 +2921,7 @@
       "lat": 49.49866745947977,
       "lng": 8.472980885742128,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-4ac350345d",
@@ -2934,7 +2936,7 @@
       "lat": 49.48097931296608,
       "lng": 8.468075843812528,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-d18fc1c916",
@@ -2949,7 +2951,7 @@
       "lat": 49.45545782225097,
       "lng": 8.488746987702724,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-8dc57f873a",
@@ -2964,7 +2966,7 @@
       "lat": 49.48768650907164,
       "lng": 8.52648584915668,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-6779648d7e",
@@ -2979,7 +2981,7 @@
       "lat": 49.480789741674315,
       "lng": 8.474550060211584,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-354e1ec658",
@@ -2994,7 +2996,7 @@
       "lat": 49.46468852718292,
       "lng": 8.566181339438566,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-81134607b8",
@@ -3009,7 +3011,7 @@
       "lat": 49.466621754141364,
       "lng": 8.564140724502906,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-5a588bb6cb",
@@ -3024,7 +3026,7 @@
       "lat": 49.480472855898775,
       "lng": 8.47905567844394,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-b8e85c94ec",
@@ -3039,7 +3041,7 @@
       "lat": 49.48099082035992,
       "lng": 8.476762013050749,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-ffcc8398c0",
@@ -3054,7 +3056,7 @@
       "lat": 49.49402211494532,
       "lng": 8.461633326390468,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-1c8a53a286",
@@ -3069,7 +3071,7 @@
       "lat": 49.493990458912236,
       "lng": 8.461619160230459,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-66bdd1ca46",
@@ -3084,7 +3086,7 @@
       "lat": 49.48357518089016,
       "lng": 8.48209746944924,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-c2bae622cf",
@@ -3099,7 +3101,7 @@
       "lat": 49.523489497450484,
       "lng": 8.484639199769202,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-8ed8813c75",
@@ -3114,7 +3116,7 @@
       "lat": 49.523465138524756,
       "lng": 8.484618812596546,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-db8c04b4f4",
@@ -3129,7 +3131,7 @@
       "lat": 49.464609309677904,
       "lng": 8.474561701819233,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-d46c82786d",
@@ -3144,7 +3146,7 @@
       "lat": 49.46463025656899,
       "lng": 8.471097601364454,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-f8cd02bc00",
@@ -3159,7 +3161,7 @@
       "lat": 49.464630875232075,
       "lng": 8.47101062171544,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-9c038d8f3d",
@@ -3174,7 +3176,7 @@
       "lat": 49.46463056324164,
       "lng": 8.471054511793666,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-ee05973e98",
@@ -3189,7 +3191,7 @@
       "lat": 49.541515231621354,
       "lng": 8.450424039786338,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-23ff4b28fc",
@@ -3204,7 +3206,7 @@
       "lat": 49.46150818608806,
       "lng": 8.477630318560788,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-9b819e56a8",
@@ -3219,7 +3221,7 @@
       "lat": 49.4586119946097,
       "lng": 8.479794564156611,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-64c8a152ff",
@@ -3234,7 +3236,7 @@
       "lat": 49.44551248884109,
       "lng": 8.52532357743026,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-339c5a15a9",
@@ -3249,7 +3251,7 @@
       "lat": 49.447330433106,
       "lng": 8.450885820993463,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-752298d996",
@@ -3264,7 +3266,7 @@
       "lat": 49.44739682376087,
       "lng": 8.450896916469192,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-851f58e287",
@@ -3279,7 +3281,7 @@
       "lat": 49.447359117517045,
       "lng": 8.450895171624786,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-2a420c7252",
@@ -3294,7 +3296,7 @@
       "lat": 49.486362723534356,
       "lng": 8.479604296197422,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-1da7fb4b90",
@@ -3309,7 +3311,7 @@
       "lat": 49.486412690701165,
       "lng": 8.47965238093115,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-d488f8191a",
@@ -3324,7 +3326,7 @@
       "lat": 49.48996280076492,
       "lng": 8.471605574215458,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-e2db46e89c",
@@ -3339,7 +3341,7 @@
       "lat": 49.49604961502602,
       "lng": 8.524314025620555,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-aef4db30f5",
@@ -3354,7 +3356,7 @@
       "lat": 49.49682237542621,
       "lng": 8.524984035133297,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-acad80065a",
@@ -3369,7 +3371,7 @@
       "lat": 49.47969487087554,
       "lng": 8.471454319025499,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-7bae213224",
@@ -3384,7 +3386,7 @@
       "lat": 49.47966745920822,
       "lng": 8.471429792518647,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-56fecb4e2e",
@@ -3399,7 +3401,7 @@
       "lat": 49.48288017508877,
       "lng": 8.474582804253489,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-115225ab4b",
@@ -3414,7 +3416,7 @@
       "lat": 49.483206948186435,
       "lng": 8.474885153598876,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-4d6cb9d4f1",
@@ -3429,7 +3431,7 @@
       "lat": 49.478403808156095,
       "lng": 8.504153165845565,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-ede221c8ef",
@@ -3444,7 +3446,7 @@
       "lat": 49.47839522908782,
       "lng": 8.504107489844092,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-3bc560e2d7",
@@ -3459,7 +3461,7 @@
       "lat": 49.47838587007584,
       "lng": 8.504054035878601,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-7f67696605",
@@ -3474,7 +3476,7 @@
       "lat": 49.47837757991576,
       "lng": 8.504006520967149,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-d197dcd47a",
@@ -3489,7 +3491,7 @@
       "lat": 49.478369289795396,
       "lng": 8.503959019875978,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-69bed2d7b2",
@@ -3504,7 +3506,7 @@
       "lat": 49.47836371577495,
       "lng": 8.50391563277526,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-65f7ee245f",
@@ -3519,7 +3521,7 @@
       "lat": 49.47835678361861,
       "lng": 8.503870174894645,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-a0dc72a9fa",
@@ -3534,7 +3536,7 @@
       "lat": 49.47835118291959,
       "lng": 8.503820575969641,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-a4d65212b5",
@@ -3549,7 +3551,7 @@
       "lat": 49.47771749344389,
       "lng": 8.497930114118807,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-015a68131a",
@@ -3564,7 +3566,7 @@
       "lat": 49.51825466463059,
       "lng": 8.524437833172781,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-287078fbea",
@@ -3579,7 +3581,7 @@
       "lat": 49.492293686580474,
       "lng": 8.471516867255408,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-0890bd19a9",
@@ -3594,7 +3596,7 @@
       "lat": 49.49100684847018,
       "lng": 8.471518873876681,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-4590bc3b0e",
@@ -3609,7 +3611,7 @@
       "lat": 49.49674976909284,
       "lng": 8.484082556176876,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-576a1387c7",
@@ -3624,7 +3626,7 @@
       "lat": 49.550295125833586,
       "lng": 8.452541480288707,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-3c6a4d524a",
@@ -3639,7 +3641,7 @@
       "lat": 49.550274713625726,
       "lng": 8.452455302314362,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-7983a79dac",
@@ -3654,7 +3656,7 @@
       "lat": 49.441908465248275,
       "lng": 8.578050564983549,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-f2fe9bee07",
@@ -3669,7 +3671,7 @@
       "lat": 49.48148882525708,
       "lng": 8.475142087510605,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-0fa4863826",
@@ -3684,7 +3686,7 @@
       "lat": 49.439918637192065,
       "lng": 8.529590850821391,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-89cf84f270",
@@ -3699,7 +3701,7 @@
       "lat": 49.53619233542177,
       "lng": 8.495123336136391,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-cc5b23eef9",
@@ -3714,7 +3716,7 @@
       "lat": 49.484937926129504,
       "lng": 8.480215813354842,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-e54fb75c5a",
@@ -3729,7 +3731,7 @@
       "lat": 49.43324876950163,
       "lng": 8.527752304739712,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-f5f77c20f6",
@@ -3744,7 +3746,7 @@
       "lat": 49.4737536330094,
       "lng": 8.469217568374972,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-811cc60bfe",
@@ -3759,7 +3761,7 @@
       "lat": 49.46179267184612,
       "lng": 8.570335694215869,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     },
     {
       "id": "mannheim-1e66a32969",
@@ -3774,7 +3776,7 @@
       "lat": 49.461815846720064,
       "lng": 8.5702980106901,
       "geoAccuracy": "house",
-      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (nicht angegeben)"
+      "source": "Barrierefreie Parkplätze (Stadt Mannheim, Geodatenmanagement) – Mannheim (Datenlizenz Deutschland – Namensnennung – Version 2.0)"
     }
   ]
 }
