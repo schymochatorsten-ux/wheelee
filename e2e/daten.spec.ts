@@ -118,10 +118,147 @@ test.describe("Downloads", () => {
     );
     await expect(page.getByText("Angaben ohne Gewähr", { exact: false }).first()).toBeVisible();
     // Was es nicht gibt, steht da – und wer fehlt.
-    await expect(page.getByText(/keine Schnittstelle/u)).toBeVisible();
+    await expect(page.getByText(/Schreibschnittstelle gibt es nicht/u)).toBeVisible();
     await expect(page.getByText(/Bottrop, Bremen, Mannheim/u)).toBeVisible();
+    await expect(page.getByTestId("land-nw-xlsx")).toHaveAttribute(
+      "href",
+      "/daten/land/wheelee-land-nw.xlsx",
+    );
   });
 
+  test("Bundesländer: eigener Pfad, nur bekannte Kürzel, nie unter dem Pfad der Städte", async ({
+    request,
+  }) => {
+    const nrw = await request.get("/daten/land/wheelee-land-nw.csv");
+    expect(nrw.status()).toBe(200);
+    expect((await nrw.text()).split("\r\n").length).toBeGreaterThan(1000);
+    for (const url of [
+      "/daten/land/wheelee-land-xx.csv",
+      "/daten/stadt/wheelee-land-nw.csv",
+      "/daten/wheelee-land-nw.csv",
+      "/daten/land/wheelee-koeln.csv",
+    ]) {
+      expect((await request.get(url)).status(), url).toBe(404);
+    }
+  });
+
+  test("weitere Formate: NDJSON, GPX, KML, GeoPackage", async ({ request }) => {
+    const ndjson = await (await request.get("/daten/stadt/wheelee-berlin.ndjson")).text();
+    expect(JSON.parse(ndjson.split("\n")[0]).type).toBe("Feature");
+
+    const gpx = await (await request.get("/daten/stadt/wheelee-berlin.gpx")).text();
+    expect(gpx).toContain('<gpx version="1.1"');
+    expect(gpx).toContain("Angaben ohne Gewähr");
+
+    const kml = await (await request.get("/daten/stadt/wheelee-berlin.kml")).text();
+    expect(kml).toContain("<kml ");
+    expect(kml).toContain("<Placemark>");
+
+    const gpkg = await request.get("/daten/stadt/wheelee-berlin.gpkg");
+    expect(gpkg.status()).toBe(200);
+    expect((await gpkg.body()).subarray(0, 15).toString("ascii")).toBe("SQLite format 3");
+  });
+});
+
+test.describe("Schnittstelle /api/v1", () => {
+  test("der Einstieg nennt Stand, Hinweise und die Adressen der Abfragen", async ({ request }) => {
+    const response = await request.get("/api/v1");
+    expect(response.status()).toBe(200);
+    expect(response.headers()["access-control-allow-origin"]).toBe("*");
+    const json = await response.json();
+    expect(json.meta.disclaimer).toMatch(/ohne Gewähr/u);
+    expect(json.meta.license).toContain("ODbL");
+    expect(json.meta.last_changed).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
+    expect(json.links.spots).toBe("/api/v1/spots");
+  });
+
+  test("Städte und Länder: keine gesperrte Stadt, sechzehn Länder", async ({ request }) => {
+    const json = await (await request.get("/api/v1/cities")).json();
+    const slugs = json.cities.map((city: { slug: string }) => city.slug);
+    for (const blocked of GESPERRT) expect(slugs, blocked).not.toContain(blocked);
+    expect(slugs).toContain("berlin");
+    expect(json.states).toHaveLength(16);
+  });
+
+  test("Standorte: Filter, Blättern, GeoJSON und Fehlermeldungen", async ({ request }) => {
+    const page = await (await request.get("/api/v1/spots?city=berlin&limit=2")).json();
+    expect(page.spots).toHaveLength(2);
+    expect(page.total).toBeGreaterThan(2);
+    expect(page.next).toContain("offset=2");
+    expect(page.spots[0].license).toBeTruthy();
+    expect(page.spots[0].attribution).toBeTruthy();
+
+    const geo = await (
+      await request.get("/api/v1/spots?city=berlin&limit=1&format=geojson")
+    ).json();
+    expect(geo.type).toBe("FeatureCollection");
+    expect(geo.features[0].geometry.coordinates).toHaveLength(2);
+    expect(geo.disclaimer).toMatch(/ohne Gewähr/u);
+
+    const one = await (await request.get(`/api/v1/spots/${page.spots[0].id}`)).json();
+    expect(one.spot.id).toBe(page.spots[0].id);
+
+    for (const blocked of GESPERRT) {
+      const empty = await (await request.get(`/api/v1/spots?city=${blocked}`)).json();
+      expect(empty.total, blocked).toBe(0);
+    }
+    expect((await request.get("/api/v1/spots/gibt-es-nicht")).status()).toBe(404);
+    for (const bad of ["limit=0", "bbox=1,2", "state=xx", "format=xml"]) {
+      expect((await request.get(`/api/v1/spots?${bad}`)).status(), bad).toBe(400);
+    }
+  });
+
+  test("ETag, 304 und Preflight für Browser-Anwendungen", async ({ request }) => {
+    const first = await request.get("/api/v1/spots?city=berlin&limit=1");
+    const etag = first.headers()["etag"];
+    expect(etag).toBeTruthy();
+    const again = await request.get("/api/v1/spots?city=berlin&limit=1", {
+      headers: { "If-None-Match": etag },
+    });
+    expect(again.status()).toBe(304);
+
+    const preflight = await request.fetch("/api/v1/spots", { method: "OPTIONS" });
+    expect(preflight.status()).toBe(204);
+    expect(preflight.headers()["access-control-allow-methods"]).toContain("GET");
+  });
+
+  test("die OpenAPI-Beschreibung nennt nur Pfade, die antworten", async ({ request }) => {
+    const doc = await (await request.get("/api/v1/openapi.json")).json();
+    expect(doc.openapi).toBe("3.1.0");
+    for (const route of Object.keys(doc.paths)) {
+      const url = route.replace("{id}", "gibt-es-nicht");
+      const status = (await request.get(url)).status();
+      // 404 nur für den unbekannten Standort, alles andere antwortet.
+      expect(status === 200 || (route.includes("{id}") && status === 404), route).toBe(true);
+    }
+  });
+
+  test("die Änderungsliste antwortet, die Seite zeigt Liste und Archiv", async ({
+    page,
+    request,
+  }) => {
+    const json = await (await request.get("/api/v1/changes?limit=5")).json();
+    expect(Array.isArray(json.changes)).toBe(true);
+    expect((await request.get("/api/v1/changes?since=gestern")).status()).toBe(400);
+
+    await page.goto("/daten/aenderungen");
+    await expect(
+      page.getByRole("heading", { name: "Änderungen und Archiv", level: 1 }),
+    ).toBeVisible();
+    const link = page.getByTestId("archive-list").getByRole("link").first();
+    await expect(link).toHaveAttribute(
+      "href",
+      /\/daten\/archiv\/wheelee-\d{4}-\d{2}-\d{2}\.geojson\.gz$/u,
+    );
+    const archived = await request.get((await link.getAttribute("href")) as string);
+    expect(archived.status()).toBe(200);
+    expect((await archived.body()).subarray(0, 2).toString("hex")).toBe("1f8b");
+    expect((await request.get("/daten/archiv/wheelee-2000-01-01.geojson.gz")).status()).toBe(404);
+    expect((await request.get("/daten/archiv/test.sqlite")).status()).toBe(404);
+  });
+});
+
+test.describe("Downloads (Rest)", () => {
   test("die Stadtseite bietet den Download an, wo es erlaubt ist, und sonst nicht", async ({
     page,
   }) => {

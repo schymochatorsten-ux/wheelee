@@ -8,6 +8,7 @@ import {
   type CityInfo,
 } from "../parking/spots";
 import { exportDecision, exportLicenseName } from "./policy";
+import { STATES, stateOfCity, stateOfScope } from "./states";
 import { SCHEMA_VERSION, type Certainty, type ExportRecord } from "./fields";
 
 /**
@@ -165,7 +166,11 @@ export function buildExport(scope: string): ExportData | null {
 
   const index = cities();
   const all = scope === ALL;
-  if (!all && !isExportable(scope)) return null;
+  const state = stateOfScope(scope);
+  // Ein Gebiet ist der Gesamtbestand, ein Bundesland oder eine einzelne, freigegebene Stadt.
+  if (!all && !state && !isExportable(scope)) return null;
+  const inScope = (city: string): boolean =>
+    all || (state ? stateOfCity(city) === state : city === scope);
 
   const hiddenIds = new Set(hidden.map((entry) => entry.spotId));
   const records: ExportRecord[] = [];
@@ -173,7 +178,7 @@ export function buildExport(scope: string): ExportData | null {
   const groups = new Map<string, SourceGroup>();
 
   for (const spot of seedSpotsForExport()) {
-    if (!all && spot.city !== scope) continue;
+    if (!inScope(spot.city)) continue;
     if (hiddenIds.has(spot.id)) continue;
     const city = index.get(spot.city);
     if (!city || !exportDecision(city.slug, city.license).allowed || !city.license) continue;
@@ -209,7 +214,7 @@ export function buildExport(scope: string): ExportData | null {
   // jüngste Ausblendung in ihnen.
   const dates = [...included].map((slug) => (index.get(slug) as CityInfo).importedAt.slice(0, 10));
   for (const entry of hidden) {
-    if (included.has(entry.city) || (!all && entry.city === scope)) {
+    if (included.has(entry.city) || (!all && inScope(entry.city))) {
       dates.push(entry.decidedAt.slice(0, 10));
     }
   }
@@ -217,7 +222,7 @@ export function buildExport(scope: string): ExportData | null {
 
   const meta: ExportMeta = {
     scope,
-    title: all ? "Deutschland" : (index.get(scope) as CityInfo).name,
+    title: all ? "Deutschland" : state ? STATES[state] : (index.get(scope) as CityInfo).name,
     schemaVersion: SCHEMA_VERSION,
     generatedAt: new Date().toISOString(),
     lastChanged,

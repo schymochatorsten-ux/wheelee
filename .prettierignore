@@ -6,6 +6,8 @@ package-lock.json
 data/**/*.json
 # Von Skripten erzeugte Berichte – sie werden geschrieben, nicht gepflegt.
 data/*.md
+# Von `npm run import:states` erzeugt
+src/lib/export/states.generated.ts
 # Playwright-Artefakte eines Testlaufs
 test-results
 playwright-report

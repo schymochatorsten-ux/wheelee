@@ -413,8 +413,9 @@ export default function Datenschutz() {
         <p className="mt-2">
           Dasselbe gilt für das <Link href="/daten">Herunterladen der Daten</Link>: Es braucht kein
           Konto und setzt kein Cookie; die IP-Adresse wird nur im Arbeitsspeicher gezählt, damit
-          niemand den Server mit Abrufen überlastet, und nirgends gespeichert. Wer eine Datei
-          abruft, wird nicht aufgezeichnet.
+          niemand den Server mit Abrufen überlastet, und nirgends gespeichert. Wer eine Datei oder
+          die Schnittstelle abruft, wird nicht aufgezeichnet; in der Datenbank steht nur eine Summe
+          je Tag und Art des Abrufs („Excel: 12 Abrufe“), ohne Adresse und ohne Browserkennung.
         </p>
         <p className="mt-2">
           Der Server schreibt ein knappes Betriebsprotokoll, damit Störungen überhaupt auffallen.

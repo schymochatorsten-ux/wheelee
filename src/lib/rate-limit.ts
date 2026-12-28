@@ -168,6 +168,8 @@ export const LIMITS = {
    * Wer alle Städte einzeln holen will, nimmt den Gesamtbestand.
    */
   download: { max: 60, windowMs: 10 * 60_000 },
+  /** Abfragen der Schnittstelle `/api/v1` (22.3), je Herkunft: großzügig, aber nicht unbegrenzt. */
+  api: { max: 300, windowMs: 10 * 60_000 },
   geocodeAll: { max: 50, windowMs: 60_000 },
 } as const;
 

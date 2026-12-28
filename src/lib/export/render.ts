@@ -2,6 +2,8 @@ import type { ExportData } from "./build";
 import { toCsv } from "./csv";
 import { toGeoJson } from "./geojson";
 import { licensesText, readme, sourcesJson } from "./notices";
+import { toGeoPackage } from "./gpkg";
+import { toGpx, toKml, toNdjson } from "./geo-formats";
 import { toXlsx } from "./xlsx";
 import { zip } from "./zip";
 
@@ -13,7 +15,17 @@ import { zip } from "./zip";
  * dieselbe Datei wird von allen abgerufen.
  */
 
-export const FORMATS = ["geojson", "csv", "csv-excel", "xlsx", "zip"] as const;
+export const FORMATS = [
+  "geojson",
+  "csv",
+  "csv-excel",
+  "xlsx",
+  "zip",
+  "ndjson",
+  "gpx",
+  "kml",
+  "gpkg",
+] as const;
 export type Format = (typeof FORMATS)[number];
 
 interface FormatInfo {
@@ -40,6 +52,22 @@ export const FORMAT_INFO: Record<Format, FormatInfo> = {
     label: "Excel (XLSX)",
   },
   zip: { extension: "zip", contentType: "application/zip", label: "Paket (ZIP)" },
+  ndjson: {
+    extension: "ndjson",
+    contentType: "application/x-ndjson; charset=utf-8",
+    label: "NDJSON",
+  },
+  gpx: { extension: "gpx", contentType: "application/gpx+xml; charset=utf-8", label: "GPX" },
+  kml: {
+    extension: "kml",
+    contentType: "application/vnd.google-earth.kml+xml; charset=utf-8",
+    label: "KML",
+  },
+  gpkg: {
+    extension: "gpkg",
+    contentType: "application/geopackage+sqlite3",
+    label: "GeoPackage",
+  },
 };
 
 /** Dateiname ohne Endung: `wheelee-koeln`, `wheelee-deutschland`. */
@@ -87,6 +115,18 @@ export function render(data: ExportData, format: Format): Buffer {
       break;
     case "xlsx":
       output = toXlsx(records, meta);
+      break;
+    case "ndjson":
+      output = toNdjson(records);
+      break;
+    case "gpx":
+      output = toGpx(records, meta);
+      break;
+    case "kml":
+      output = toKml(records, meta);
+      break;
+    case "gpkg":
+      output = toGeoPackage(records, meta);
       break;
     case "zip": {
       // Das Paket trägt die Hinweise bei sich: In einer CSV-Datei ist dafür kein Platz.

@@ -1,6 +1,7 @@
 import { COLUMNS, type ExportRecord } from "./fields";
 import type { ExportMeta } from "./build";
 import { noticeLines } from "./notices";
+import { escapeXml } from "./xml";
 import { zip } from "./zip";
 
 /**
@@ -20,17 +21,6 @@ import { zip } from "./zip";
  * Nicht erlaubte Zeichen (Steuerzeichen) würden die Datei für Excel
  * beschädigt aussehen lassen; sie werden entfernt.
  */
-
-const INVALID_XML = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/gu;
-
-function escapeXml(text: string): string {
-  return text
-    .replace(INVALID_XML, "")
-    .replace(/&/gu, "&amp;")
-    .replace(/</gu, "&lt;")
-    .replace(/>/gu, "&gt;")
-    .replace(/"/gu, "&quot;");
-}
 
 /** Spaltenbuchstaben: 0 → A, 25 → Z, 26 → AA. */
 export function columnName(index: number): string {

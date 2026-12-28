@@ -3,6 +3,9 @@ import Link from "next/link";
 import { LegalPage } from "@/components/LegalPage";
 import { ALL, buildExport, excludedCityNames } from "@/lib/export/build";
 import { FORMAT_INFO, fileName, type Format } from "@/lib/export/render";
+import { ensureTracked } from "@/lib/export/response";
+import { readDownloads } from "@/lib/export/state";
+import { STATES } from "@/lib/export/states";
 
 /**
  * Daten herunterladen (ToDo 22.3).
@@ -11,15 +14,14 @@ import { FORMAT_INFO, fileName, type Format } from "@/lib/export/render";
  * richtet sich an Menschen, die damit etwas bauen, und der Wortlaut (Lizenz,
  * Haftung) soll an einer Stelle stehen und nicht neunmal übersetzt werden.
  *
- * **Die Seite sagt, was es noch nicht gibt** (Schnittstelle, Änderungsliste,
- * gemeldete Plätze, Bundesländer) – ein Angebot, das mehr verspricht, als es
- * hält, wäre schlimmer als ein kleines.
+ * **Die Seite sagt, was es nicht gibt** (gemeldete Plätze, gesperrte Städte) –
+ * ein Angebot, das mehr verspricht, als es hält, wäre schlimmer als ein kleines.
  */
 
 export const metadata: Metadata = {
   title: "Daten herunterladen – wheelee",
   description:
-    "Die Behindertenparkplätze von wheelee als GeoJSON, CSV und Excel herunterladen – kostenlos, mit Quelle und Lizenz je Eintrag und mit Datum der letzten Änderung.",
+    "Die Behindertenparkplätze von wheelee als GeoJSON, CSV, Excel und über eine Schnittstelle abrufen – kostenlos, mit Quelle und Lizenz je Eintrag, Änderungsliste und Datum der letzten Änderung.",
   alternates: { canonical: "/daten" },
 };
 
@@ -37,8 +39,17 @@ const DOWNLOADS: readonly { format: Format; what: string }[] = [
     format: "geojson",
     what: "Für Karten und Programme (RFC 7946): Koordinaten als [Länge, Breite].",
   },
-  { format: "zip", what: "Alle Formate zusammen mit LIESMICH, LIZENZEN.txt und SOURCES.json." },
+  { format: "ndjson", what: "Ein GeoJSON-Feature je Zeile, zum Einlesen Zeile für Zeile." },
+  { format: "gpkg", what: "Für QGIS, ArcGIS und ogr2ogr (GeoPackage 1.3, Tabelle „hinweise“)." },
+  { format: "kml", what: "Für Google Earth und Karten-Apps." },
+  { format: "gpx", what: "Wegpunkte für Navigationsgeräte und Wander-Apps." },
+  {
+    format: "zip",
+    what: "GeoJSON, CSV, Excel-CSV und XLSX zusammen mit LIESMICH, LIZENZEN.txt und SOURCES.json.",
+  },
 ];
+
+const STATE_FORMATS: readonly Format[] = ["xlsx", "csv-excel", "csv", "geojson", "gpkg"];
 
 const FIELDS: readonly [string, string][] = [
   ["id", "Beständige Kennung des Standorts"],
@@ -59,9 +70,16 @@ const FIELDS: readonly [string, string][] = [
 ];
 
 export default function Daten() {
+  ensureTracked();
   const all = buildExport(ALL);
   const excluded = excludedCityNames();
   const stand = all?.meta.lastChanged;
+  let stats: ReturnType<typeof readDownloads> | null = null;
+  try {
+    stats = readDownloads();
+  } catch {
+    stats = null;
+  }
 
   return (
     <LegalPage title="Daten herunterladen" updated="2026-12-28">
@@ -76,6 +94,9 @@ export default function Daten() {
           <p className="mt-3">
             Stand: <strong>{stand}</strong> (letzte inhaltliche Änderung) · {all.meta.count}{" "}
             Standorte mit {all.meta.spaces} Stellplätzen in {all.meta.cities} Städten und Gemeinden.
+            Was sich geändert hat, steht in der{" "}
+            <Link href="/daten/aenderungen">Änderungsliste</Link>; ältere Stände im{" "}
+            <Link href="/daten/aenderungen#archiv">Archiv</Link>.
           </p>
         )}
       </section>
@@ -120,8 +141,45 @@ export default function Daten() {
       </section>
 
       <section>
-        <h2>2. Eine einzelne Stadt</h2>
-        <p>
+        <h2>2. Ein Bundesland oder eine Stadt</h2>
+        <table className="mt-2 w-full text-left text-sm">
+          <caption className="sr-only">Downloads je Bundesland</caption>
+          <thead>
+            <tr>
+              <th scope="col" className="pr-3 pb-1">
+                Bundesland
+              </th>
+              <th scope="col" className="pb-1">
+                Formate
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {Object.entries(STATES).map(([code, name]) => (
+              <tr key={code} className="align-top">
+                <th scope="row" className="pr-3 pb-1 font-medium">
+                  {name}
+                </th>
+                <td className="pb-1">
+                  {STATE_FORMATS.map((format, index) => (
+                    <span key={format}>
+                      {index > 0 ? " · " : ""}
+                      <a
+                        href={`/daten/land/${fileName(`land-${code}`, format)}`}
+                        download
+                        className="underline"
+                        data-testid={`land-${code}-${format}`}
+                      >
+                        {FORMAT_INFO[format].label}
+                      </a>
+                    </span>
+                  ))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-3">
           Auf der Seite jeder Stadt (<Link href="/parkplaetze">Alle Städte</Link>) steht ein Block
           „Diese Stadt herunterladen“. Die Adresse ist immer gleich aufgebaut, mit dem Kürzel der
           Stadt aus ihrer Seitenadresse:
@@ -131,16 +189,45 @@ export default function Daten() {
 https://wheelee.de/daten/stadt/wheelee-<kürzel>.csv
 https://wheelee.de/daten/stadt/wheelee-<kürzel>-excel.csv
 https://wheelee.de/daten/stadt/wheelee-<kürzel>.xlsx
-https://wheelee.de/daten/stadt/wheelee-<kürzel>.zip`}
+https://wheelee.de/daten/land/wheelee-land-<land>.geojson`}
         </pre>
         <p>
-          Wer viele Städte braucht, nimmt den Gesamtbestand: Abrufe werden je Herkunft gedrosselt
-          (60 in zehn Minuten).
+          Dieselben Endungen gibt es für alle Formate der Tabelle oben. Abrufe werden je Herkunft
+          gedrosselt (60 in zehn Minuten); wer viele Städte braucht, nimmt den Gesamtbestand oder
+          die Schnittstelle.
         </p>
       </section>
 
       <section>
-        <h2>3. Wie aktuell die Daten sind</h2>
+        <h2>3. Schnittstelle (API)</h2>
+        <p>
+          Für Werkzeuge, die gezielt abfragen: <code>/api/v1</code>, nur lesend, ohne Schlüssel, mit
+          CORS (aus dem Browser anderer Seiten abrufbar). Antworten sind JSON; jede trägt Lizenz,
+          Hinweis und Stand im Umschlag <code>meta</code>. Beschreibung nach OpenAPI 3.1:{" "}
+          <a href="/api/v1/openapi.json" className="underline">
+            /api/v1/openapi.json
+          </a>
+          .
+        </p>
+        <pre className="mt-2 rounded-lg bg-neutral-100 p-3 text-xs break-all whitespace-pre-wrap dark:bg-neutral-800">
+          {`GET /api/v1/cities                      Städte, Länder, Adressen der Downloads
+GET /api/v1/spots?city=koeln            Standorte einer Stadt
+GET /api/v1/spots?state=nw&limit=500    Standorte eines Bundeslands, blätternd
+GET /api/v1/spots?bbox=8.5,50.0,8.8,50.2&format=geojson
+GET /api/v1/spots?near=50.11,8.68&radius=500
+GET /api/v1/spots/{id}                  Ein Standort
+GET /api/v1/changes?since=2026-12-01    Änderungsliste`}
+        </pre>
+        <p>
+          Wie bei den Downloads antwortet die Schnittstelle mit <code>ETag</code> und{" "}
+          <code>Last-Modified</code> (Datum der letzten inhaltlichen Änderung) und mit{" "}
+          <code>304</code>, wenn sich nichts geändert hat. Abfragen werden je Herkunft gedrosselt
+          (300 in zehn Minuten).
+        </p>
+      </section>
+
+      <section>
+        <h2>4. Wie aktuell die Daten sind</h2>
         <p>
           Was „aktuell“ heißt, hängt von der Quelle ab. wheelee prüft die Quellen so (jede Nacht
           gegen halb fünf):
@@ -187,14 +274,16 @@ https://wheelee.de/daten/stadt/wheelee-<kürzel>.zip`}
         <p>
           Die Dateien ändern sich nur, wenn sich etwas geändert hat. Das Datum der letzten
           inhaltlichen Änderung steht oben auf dieser Seite, in jeder Datei (
-          <code>last_changed</code> im GeoJSON, Blatt „Hinweise“ in Excel, LIESMICH im Paket) und in
-          den Kopfzeilen <code>Last-Modified</code> und <code>ETag</code>: Wer regelmäßig abruft,
-          bekommt <code>304</code>, solange sich nichts geändert hat.
+          <code>last_changed</code> im GeoJSON und in der Schnittstelle, Blatt „Hinweise“ in Excel,
+          LIESMICH im Paket) und in den Kopfzeilen <code>Last-Modified</code> und <code>ETag</code>.
+          Das Datum rückt auch vor, wenn eine Quelle erneut abgerufen wurde, ohne dass sich Einträge
+          geändert haben; was sich tatsächlich geändert hat, steht in der{" "}
+          <Link href="/daten/aenderungen">Änderungsliste</Link>.
         </p>
       </section>
 
       <section>
-        <h2>4. Lizenz und Vermerk – was du tun musst</h2>
+        <h2>5. Lizenz und Vermerk – was du tun musst</h2>
         <ul className="mt-2">
           <li>
             <strong>Quelle und Lizenz mitführen.</strong> Jede Zeile nennt sie (
@@ -215,7 +304,7 @@ https://wheelee.de/daten/stadt/wheelee-<kürzel>.zip`}
             . Das heißt vor allem: Quelle nennen, und wer die Datenbank verändert und weitergibt,
             gibt sie unter derselben Lizenz weiter. Kommerzielle Nutzung ist erlaubt.
           </li>
-          <li>
+          <li id="haftung">
             <strong>Angaben ohne Gewähr.</strong> Die Daten sind eine Momentaufnahme fremder Quellen
             und können veraltet oder unvollständig sein; ein Parkplatz kann aufgehoben, verlegt oder
             belegt sein. Vor Ort gilt die Beschilderung. Gib diesen Hinweis an die Nutzer:innen
@@ -230,7 +319,7 @@ https://wheelee.de/daten/stadt/wheelee-<kürzel>.zip`}
       </section>
 
       <section>
-        <h2>5. Was (noch) nicht dabei ist</h2>
+        <h2>6. Was (noch) nicht dabei ist</h2>
         <ul className="mt-2">
           {excluded.length > 0 && (
             <li>
@@ -244,16 +333,14 @@ https://wheelee.de/daten/stadt/wheelee-<kürzel>.zip`}
             Zusage gilt erst seit dem 28.12.2026).
           </li>
           <li>
-            Es gibt noch <strong>keine Schnittstelle</strong> (API), keine Auswahl nach Bundesland,
-            keine Änderungsliste und keine weiteren Formate (KML, GPX, GeoPackage). Das kommt, wenn
-            es gebraucht wird – sag gern, was du brauchst (<Link href="/impressum">Impressum</Link>
-            ).
+            Eine Schreibschnittstelle gibt es nicht: Neue Parkplätze und Korrekturen kommen über die
+            App.
           </li>
         </ul>
       </section>
 
       <section>
-        <h2>6. Die Felder</h2>
+        <h2>7. Die Felder</h2>
         <p>
           Eine Zeile je Standort, in allen Formaten dieselben Namen. Felder werden in dieser Fassung
           (Schema 1) nicht umbenannt oder entfernt; Neues kommt als zusätzliche Spalte am Ende.
@@ -284,14 +371,21 @@ https://wheelee.de/daten/stadt/wheelee-<kürzel>.zip`}
       </section>
 
       <section>
-        <h2>7. Fehler melden</h2>
+        <h2>8. Fehler melden</h2>
         <p>
           Findest du einen aufgehobenen, falschen oder fehlenden Parkplatz, melde ihn bitte in der
           App oder über das <Link href="/impressum">Impressum</Link> – <strong>nicht</strong> bei
           der Stadt. Jede Korrektur wirkt in allen Werkzeugen weiter, die auf den Daten aufbauen.
           Soll ein Eintrag aus den Downloads verschwinden, schreib uns; er wird innerhalb von sieben
-          Tagen entfernt.
+          Tagen entfernt, auch aus dem Archiv.
         </p>
+        {stats && stats.total > 0 && (
+          <p className="text-sm text-neutral-600 dark:text-neutral-400">
+            Wie oft abgerufen wird: {stats.last30Days} Abrufe in den letzten 30 Tagen, {stats.total}{" "}
+            seit dem {stats.since}. Gezählt werden nur Tag und Art des Abrufs, nichts über die
+            Abrufenden.
+          </p>
+        )}
       </section>
     </LegalPage>
   );

@@ -138,10 +138,10 @@ export default function Nutzungsbedingungen() {
       <section>
         <h2>4. Die Daten von wheelee weitergeben</h2>
         <p>
-          wheelee stellt die Daten für andere bereit: <strong>zum Herunterladen</strong> als
-          GeoJSON, CSV und Excel, siehe <Link href="/daten">Daten herunterladen</Link>. Eine
-          Schnittstelle (API) <strong>gibt es noch nicht</strong>; sobald es sie gibt, steht es dort
-          und auf der Seite <Link href="/quellen">Quellen und Lizenzen</Link>. Wichtig:
+          wheelee stellt die Daten für andere bereit: <strong>zum Herunterladen</strong> (GeoJSON,
+          CSV, Excel und weitere Formate) und über eine <strong>Schnittstelle</strong> (API), siehe{" "}
+          <Link href="/daten">Daten herunterladen</Link>. Welche Quellen dahinterstehen, steht auf
+          der Seite <Link href="/quellen">Quellen und Lizenzen</Link>. Wichtig:
         </p>
         <ul className="mt-2">
           <li>

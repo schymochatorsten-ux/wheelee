@@ -452,7 +452,51 @@ const MIGRATIONS: readonly string[] = [
     updated_by TEXT REFERENCES account(id) ON DELETE SET NULL
   );
   `,
+  // Downloads (ToDo 22.3): Änderungsliste, letzter bekannter Stand je Eintrag und Abrufzähler.
+  // Nichts davon betrifft Personen: Der Zähler kennt nur Tag und Format.
+  `
+  -- Je Standort ein Hash seines Inhalts, damit der nächste Lauf sagen kann, was sich geändert hat.
+  CREATE TABLE export_record (
+    id           TEXT PRIMARY KEY,
+    city         TEXT NOT NULL,
+    municipality TEXT NOT NULL,
+    hash         TEXT NOT NULL
+  );
+  CREATE INDEX export_record_city ON export_record(city);
+
+  -- Eine Zeile: welche Fassung der Daten zuletzt eingetragen wurde.
+  CREATE TABLE export_state (
+    id           INTEGER PRIMARY KEY CHECK (id = 1),
+    data_version TEXT NOT NULL,
+    tracked_on   TEXT NOT NULL
+  );
+
+  -- Die Änderungsliste: je Tag und Stadt, wie viele Standorte dazukamen, wegfielen oder sich änderten.
+  CREATE TABLE export_change (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    changed_on   TEXT NOT NULL,
+    city         TEXT NOT NULL,
+    municipality TEXT NOT NULL,
+    added        INTEGER NOT NULL,
+    removed      INTEGER NOT NULL,
+    changed      INTEGER NOT NULL
+  );
+  CREATE INDEX export_change_day ON export_change(changed_on DESC);
+
+  -- Abrufe je Tag und Art, ohne Kennung und ohne Adresse.
+  CREATE TABLE download_day (
+    day  TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    hits INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (day, kind)
+  );
+  `,
 ];
+
+/** Der Ordner, in dem die Datenbank liegt – im Container das Volume. Dort liegt auch das Archiv der Downloads. */
+export function dataDirectory(): string {
+  return path.dirname(databaseFile());
+}
 
 let database: DatabaseSync | null = null;
 
