@@ -120,6 +120,8 @@ export const en: Messages = {
   "report.positionMissing": "The map has not loaded yet – please wait a moment.",
   "report.submit": "Report",
   "report.sending": "Reporting …",
+  "report.terms":
+    "By submitting you agree to the {link}: what you report about the spot may be passed on to others, without your name or account.",
   "report.cancel": "Cancel",
   "report.close": "Close",
   "report.done":
@@ -235,6 +237,7 @@ export const en: Messages = {
   "settings.legal": "More",
   "settings.imprint": "Imprint",
   "settings.privacy": "Privacy policy",
+  "settings.terms": "Terms of use",
   "settings.sources": "Sources and licences",
   "settings.coverage": "Data coverage",
   "settings.info": "About wheelee",
@@ -343,6 +346,7 @@ export const en: Messages = {
   "account.mustChange":
     "Your password is a temporary one. Please set your own now; until then admin rights are not enabled.",
   "account.password": "Password",
+  "account.terms": "By creating an account you accept the {link}.",
   "account.passwordHelp":
     "At least {min} characters. Length counts for more than special characters – a sentence you can remember is better than {example}.",
   "account.forgotNote":
@@ -424,7 +428,8 @@ export const en: Messages = {
   "users.startPassword": "Start password",
   "users.created": "created {date}",
   "adminOperator.title": "Legal notice",
-  "adminOperator.intro": "Name and postal address as shown in the legal notice. Stored only in the database.",
+  "adminOperator.intro":
+    "Name and postal address as shown in the legal notice. Stored only in the database.",
   "adminOperator.name": "Name",
   "adminOperator.address": "Postal address (one item per line)",
   "adminOperator.invalid": "Please check name and address.",
@@ -676,7 +681,7 @@ export const en: Messages = {
   "api.unknownRating": "Unknown rating.",
 
   "legal.germanOnly":
-    "The imprint and the privacy policy are available in German only, and the German text is the binding one.",
+    "The imprint, the privacy policy and the terms of use are available in German only, and the German text is the binding one.",
 
   "disclaimer.short":
     "No guarantee of accuracy: a parking space may have been removed, moved or be occupied right now.",

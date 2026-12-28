@@ -268,6 +268,7 @@ export function SettingsPanel({
               { href: "/parkplaetze", label: t("settings.cities") },
               { href: "/impressum", label: t("settings.imprint") },
               { href: "/datenschutz", label: t("settings.privacy") },
+              { href: "/nutzungsbedingungen", label: t("settings.terms") },
               { href: "/quellen", label: t("settings.sources") },
               { href: "/abdeckung", label: t("settings.coverage") },
             ].map((entry) => (

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { useT } from "@/i18n/context";
 import { useMailEnabled } from "@/hooks/useMailEnabled";
@@ -748,6 +749,20 @@ export function AccountPanel({ user, onUserChange, onShowSpot, position }: Accou
       {error && (
         <p role="alert" className="text-sm font-medium text-red-700 dark:text-red-400">
           {error}
+        </p>
+      )}
+
+      {/* Die Nutzungsbedingungen gelten ab dem Anlegen (ToDo 22.1) – deshalb vor dem Knopf. */}
+      {mode === "registrieren" && (
+        <p className="text-xs text-neutral-500">
+          {tr("account.terms", {
+            link: (
+              // Neuer Tab: Das halb ausgefüllte Formular soll bleiben.
+              <Link href="/nutzungsbedingungen" target="_blank" className="underline">
+                {t("settings.terms")}
+              </Link>
+            ),
+          })}
         </p>
       )}
 

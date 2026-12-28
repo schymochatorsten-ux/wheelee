@@ -115,6 +115,8 @@ export const de = {
   "report.positionMissing": "Die Karte ist noch nicht geladen – bitte kurz warten.",
   "report.submit": "Melden",
   "report.sending": "Wird gemeldet …",
+  "report.terms":
+    "Mit dem Melden stimmen Sie den {link} zu: Ihre Angaben zum Parkplatz dürfen weitergegeben werden – ohne Ihren Namen und ohne Ihr Konto.",
   "report.cancel": "Abbrechen",
   "report.close": "Schließen",
   "report.done":
@@ -220,6 +222,7 @@ export const de = {
   "settings.legal": "Mehr",
   "settings.imprint": "Impressum",
   "settings.privacy": "Datenschutzerklärung",
+  "settings.terms": "Nutzungsbedingungen",
   "settings.sources": "Quellen und Lizenzen",
   "settings.coverage": "Datenabdeckung",
   "settings.info": "Über wheelee",
@@ -333,6 +336,7 @@ export const de = {
   "account.mustChange":
     "Dein Passwort ist ein Startpasswort. Bitte vergib jetzt ein eigenes; bis dahin sind keine Verwaltungsrechte freigeschaltet.",
   "account.password": "Passwort",
+  "account.terms": "Mit dem Anlegen eines Kontos gelten die {link}.",
   "account.passwordHelp":
     "Mindestens {min} Zeichen. Länge zählt mehr als Sonderzeichen – ein Satz, den du dir merken kannst, ist besser als {example}.",
   "account.forgotNote":
@@ -417,7 +421,8 @@ export const de = {
   "users.startPassword": "Startpasswort",
   "users.created": "angelegt {date}",
   "adminOperator.title": "Impressum",
-  "adminOperator.intro": "Name und Anschrift, wie sie im Impressum stehen sollen. Gespeichert nur in der Datenbank.",
+  "adminOperator.intro":
+    "Name und Anschrift, wie sie im Impressum stehen sollen. Gespeichert nur in der Datenbank.",
   "adminOperator.name": "Name",
   "adminOperator.address": "Anschrift (je Zeile eine Angabe)",
   "adminOperator.invalid": "Bitte Name und Anschrift prüfen.",
@@ -654,7 +659,7 @@ export const de = {
   // Nur in anderen Sprachen sichtbar (15.1): Hinweis, dass der Rechtstext
   // deutsch bleibt. Hier der Sinn, den jede Übersetzung treffen muss.
   "legal.germanOnly":
-    "Impressum und Datenschutzerklärung gibt es nur auf Deutsch; maßgeblich ist die deutsche Fassung.",
+    "Impressum, Datenschutzerklärung und Nutzungsbedingungen gibt es nur auf Deutsch; maßgeblich ist die deutsche Fassung.",
 
   // Haftungshinweis (DataDisclaimer). Sinn, den jede Übersetzung treffen muss:
   // Die Daten können veraltet sein; vor Ort gilt die Beschilderung, nicht die App.

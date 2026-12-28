@@ -39,7 +39,7 @@ export default function Impressum() {
   const betreiber = operator();
 
   return (
-    <LegalPage title="Impressum" updated="2026-12-19">
+    <LegalPage title="Impressum" updated="2026-12-28">
       {betreiber && (
         <section>
           <h2>Kontakt</h2>
@@ -98,6 +98,10 @@ export default function Impressum() {
           <li>
             Parkplatzdaten der Städte: jeweils unter der Lizenz der herausgebenden Stadt. Die Quelle
             steht in der App an jedem einzelnen Parkplatz.
+          </li>
+          <li>
+            Von Nutzer:innen gemeldete Parkplätze: Weitergabe nach den{" "}
+            <Link href="/nutzungsbedingungen">Nutzungsbedingungen</Link>.
           </li>
           <li>
             Gemeindeverzeichnis: © Bundesamt für Kartographie und Geodäsie (2026),{" "}

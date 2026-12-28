@@ -123,6 +123,8 @@ export const fr: Messages = {
   "report.positionMissing": "La carte n'est pas encore chargée – veuillez patienter.",
   "report.submit": "Signaler",
   "report.sending": "Envoi …",
+  "report.terms":
+    "En envoyant, vous acceptez les {link} : vos indications sur la place peuvent être transmises à des tiers, sans votre nom ni votre compte.",
   "report.cancel": "Annuler",
   "report.close": "Fermer",
   "report.done":
@@ -240,6 +242,7 @@ export const fr: Messages = {
   "settings.legal": "Plus",
   "settings.imprint": "Mentions légales (Impressum)",
   "settings.privacy": "Politique de confidentialité",
+  "settings.terms": "Conditions d’utilisation",
   "settings.sources": "Sources et licences",
   "settings.coverage": "Couverture des données",
   "settings.info": "À propos de wheelee",
@@ -353,6 +356,7 @@ export const fr: Messages = {
   "account.mustChange":
     "Votre mot de passe est provisoire. Choisissez-en un dès maintenant ; d’ici là, les droits d’administration restent désactivés.",
   "account.password": "Mot de passe",
+  "account.terms": "En créant un compte, vous acceptez les {link}.",
   "account.passwordHelp":
     "Au moins {min} caractères. La longueur compte plus que les caractères spéciaux – une phrase facile à retenir vaut mieux que {example}.",
   "account.forgotNote":
@@ -437,7 +441,8 @@ export const fr: Messages = {
   "users.startPassword": "Mot de passe initial",
   "users.created": "créé le {date}",
   "adminOperator.title": "Mentions légales",
-  "adminOperator.intro": "Nom et adresse tels qu’affichés dans les mentions légales. Enregistrés uniquement dans la base de données.",
+  "adminOperator.intro":
+    "Nom et adresse tels qu’affichés dans les mentions légales. Enregistrés uniquement dans la base de données.",
   "adminOperator.name": "Nom",
   "adminOperator.address": "Adresse (un élément par ligne)",
   "adminOperator.invalid": "Vérifiez le nom et l’adresse.",
@@ -664,7 +669,7 @@ export const fr: Messages = {
   "legal.lastRunNever": "Dernière mise à jour (exécution nocturne) : pas encore exécutée",
 
   "legal.germanOnly":
-    "Les mentions légales et la politique de confidentialité n'existent qu'en allemand ; la version allemande fait foi.",
+    "Les mentions légales, la politique de confidentialité et les conditions d’utilisation n’existent qu’en allemand ; la version allemande fait foi.",
 
   "disclaimer.short":
     "Sans garantie : une place peut être supprimée, déplacée ou actuellement occupée.",

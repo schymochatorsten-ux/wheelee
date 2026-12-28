@@ -123,6 +123,8 @@ export const es: Messages = {
   "report.positionMissing": "El mapa aún no se ha cargado; espere un momento.",
   "report.submit": "Comunicar",
   "report.sending": "Enviando …",
+  "report.terms":
+    "Al enviar aceptas las {link}: lo que indiques sobre la plaza puede compartirse con terceros, sin tu nombre ni tu cuenta.",
   "report.cancel": "Cancelar",
   "report.close": "Cerrar",
   "report.done":
@@ -238,6 +240,7 @@ export const es: Messages = {
   "settings.legal": "Más",
   "settings.imprint": "Aviso legal (Impressum)",
   "settings.privacy": "Política de privacidad",
+  "settings.terms": "Condiciones de uso",
   "settings.sources": "Fuentes y licencias",
   "settings.coverage": "Cobertura de datos",
   "settings.info": "Acerca de wheelee",
@@ -347,6 +350,7 @@ export const es: Messages = {
   "account.mustChange":
     "Tu contraseña es provisional. Elige ahora una propia; hasta entonces no se activan los derechos de administración.",
   "account.password": "Contraseña",
+  "account.terms": "Al crear una cuenta aceptas las {link}.",
   "account.passwordHelp":
     "Al menos {min} caracteres. La longitud cuenta más que los caracteres especiales: una frase que puedas recordar es mejor que {example}.",
   "account.forgotNote":
@@ -428,7 +432,8 @@ export const es: Messages = {
   "users.startPassword": "Contraseña inicial",
   "users.created": "creada el {date}",
   "adminOperator.title": "Aviso legal",
-  "adminOperator.intro": "Nombre y dirección tal como aparecen en el aviso legal. Solo se guardan en la base de datos.",
+  "adminOperator.intro":
+    "Nombre y dirección tal como aparecen en el aviso legal. Solo se guardan en la base de datos.",
   "adminOperator.name": "Nombre",
   "adminOperator.address": "Dirección (un dato por línea)",
   "adminOperator.invalid": "Comprueba el nombre y la dirección.",
@@ -688,7 +693,7 @@ export const es: Messages = {
   "api.unknownRating": "Valoración desconocida.",
 
   "legal.germanOnly":
-    "El aviso legal (Impressum) y la política de privacidad solo existen en alemán, y la versión alemana es la que vale.",
+    "El aviso legal (Impressum), la política de privacidad y las condiciones de uso solo existen en alemán, y la versión alemana es la que vale.",
 
   "disclaimer.short":
     "Sin garantía de exactitud: una plaza de aparcamiento puede haberse suprimido, trasladado o estar ocupada en este momento.",

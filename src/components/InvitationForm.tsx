@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useT } from "@/i18n/context";
+import { useRich } from "@/i18n/rich";
 import { primaryButton } from "./ui/styles";
 
 /**
@@ -16,6 +17,7 @@ import { primaryButton } from "./ui/styles";
  */
 export function InvitationForm() {
   const t = useT();
+  const tr = useRich();
   const [token, setToken] = useState<string | null>(null);
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -88,6 +90,16 @@ export function InvitationForm() {
             />
           </label>
           {error ? <p role="alert">{error}</p> : null}
+          {/* Auch hier entsteht ein Konto (ToDo 22.1). Neuer Tab: Das Token ist schon aus der Adresszeile entfernt. */}
+          <p className="text-xs text-neutral-500">
+            {tr("account.terms", {
+              link: (
+                <Link href="/nutzungsbedingungen" target="_blank" className="underline">
+                  {t("settings.terms")}
+                </Link>
+              ),
+            })}
+          </p>
           <button type="submit" disabled={busy} className={primaryButton}>
             {t("invitation.submit")}
           </button>

@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useT } from "@/i18n/context";
+import { useRich } from "@/i18n/rich";
 import {
   fieldClass,
   floatingPanel,
@@ -42,6 +44,7 @@ interface ReportSpotFormProps {
 
 export function ReportSpotForm({ center, signedIn, onClose, onReported }: ReportSpotFormProps) {
   const t = useT();
+  const tr = useRich();
   const [label, setLabel] = useState("");
   const [spaces, setSpaces] = useState("1");
   const [note, setNote] = useState("");
@@ -203,6 +206,21 @@ export function ReportSpotForm({ center, signedIn, onClose, onReported }: Report
             oder für mehr gehalten, als sie ist.
           */}
           <p className={hintClass}>{t("report.afterwards")}</p>
+          {/*
+            **Die Zusage zur Weitergabe wird hier eingeholt, vor dem Abschicken**
+            (ToDo 22.1). Ein Hinweis im Nachhinein wäre keine Einwilligung; der
+            Link führt zu den Nutzungsbedingungen, die erklären, wofür.
+          */}
+          <p className={hintClass}>
+            {tr("report.terms", {
+              link: (
+                // Neuer Tab: Die halb ausgefüllte Meldung soll bleiben.
+                <Link href="/nutzungsbedingungen" target="_blank" className="underline">
+                  {t("settings.terms")}
+                </Link>
+              ),
+            })}
+          </p>
         </form>
       )}
     </section>

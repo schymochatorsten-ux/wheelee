@@ -123,6 +123,8 @@ export const pl: Messages = {
   "report.positionMissing": "Mapa jeszcze się nie wczytała – chwilę cierpliwości.",
   "report.submit": "Zgłoś",
   "report.sending": "Wysyłanie …",
+  "report.terms":
+    "Zgłaszając, akceptujesz {link}: Twoje dane o miejscu mogą być przekazywane dalej, bez Twojego imienia i konta.",
   "report.cancel": "Anuluj",
   "report.close": "Zamknij",
   "report.done":
@@ -238,6 +240,7 @@ export const pl: Messages = {
   "settings.legal": "Więcej",
   "settings.imprint": "Impressum (nota prawna)",
   "settings.privacy": "Polityka prywatności",
+  "settings.terms": "Warunki korzystania",
   "settings.sources": "Źródła i licencje",
   "settings.coverage": "Pokrycie danych",
   "settings.info": "O wheelee",
@@ -347,6 +350,7 @@ export const pl: Messages = {
   "account.mustChange":
     "Hasło jest tymczasowe. Ustaw teraz własne; do tego czasu uprawnienia administratora są wyłączone.",
   "account.password": "Hasło",
+  "account.terms": "Zakładając konto, akceptujesz {link}.",
   "account.passwordHelp":
     "Co najmniej {min} znaków. Długość liczy się bardziej niż znaki specjalne – zdanie, które zapamiętasz, jest lepsze niż {example}.",
   "account.forgotNote":
@@ -428,7 +432,8 @@ export const pl: Messages = {
   "users.startPassword": "Hasło początkowe",
   "users.created": "utworzono {date}",
   "adminOperator.title": "Nota prawna",
-  "adminOperator.intro": "Imię, nazwisko i adres widoczne w nocie prawnej. Zapisywane tylko w bazie danych.",
+  "adminOperator.intro":
+    "Imię, nazwisko i adres widoczne w nocie prawnej. Zapisywane tylko w bazie danych.",
   "adminOperator.name": "Imię i nazwisko",
   "adminOperator.address": "Adres (każda informacja w osobnym wierszu)",
   "adminOperator.invalid": "Sprawdź imię, nazwisko i adres.",
@@ -680,7 +685,7 @@ export const pl: Messages = {
   "api.unknownRating": "Nieznana ocena.",
 
   "legal.germanOnly":
-    "Impressum (nota prawna) i polityka prywatności są dostępne tylko po niemiecku, a obowiązuje tekst niemiecki.",
+    "Impressum (nota prawna), polityka prywatności i warunki korzystania są dostępne tylko po niemiecku, a obowiązuje tekst niemiecki.",
 
   "disclaimer.short":
     "Brak gwarancji dokładności: miejsce parkingowe mogło zostać zlikwidowane, przeniesione lub być właśnie zajęte.",

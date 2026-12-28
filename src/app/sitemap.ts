@@ -18,7 +18,14 @@ const BASE = "https://wheelee.de";
 export default function sitemap(): MetadataRoute.Sitemap {
   // `/parkplaetze` ist das Verzeichnis (19.17) – der Weg, auf dem eine
   // Suchmaschine die Stadtseiten über Links statt nur über diese Datei findet.
-  const fixed = ["/", "/info", "/parkplaetze", "/quellen", "/abdeckung"].map((path) => ({
+  const fixed = [
+    "/",
+    "/info",
+    "/parkplaetze",
+    "/quellen",
+    "/abdeckung",
+    "/nutzungsbedingungen",
+  ].map((path) => ({
     url: `${BASE}${path === "/" ? "" : path}`,
     changeFrequency: "weekly" as const,
     priority: path === "/" ? 1 : path === "/parkplaetze" ? 0.7 : 0.5,

@@ -122,6 +122,8 @@ export const ru: Messages = {
   "report.positionMissing": "Карта ещё не загружена – подождите немного.",
   "report.submit": "Сообщить",
   "report.sending": "Отправка …",
+  "report.terms":
+    "Отправляя сообщение, вы принимаете {link}: ваши сведения о парковке могут передаваться другим, без вашего имени и аккаунта.",
   "report.cancel": "Отмена",
   "report.close": "Закрыть",
   "report.done":
@@ -237,6 +239,7 @@ export const ru: Messages = {
   "settings.legal": "Ещё",
   "settings.imprint": "Impressum (выходные данные)",
   "settings.privacy": "Политика конфиденциальности",
+  "settings.terms": "Условия использования",
   "settings.sources": "Источники и лицензии",
   "settings.coverage": "Охват данных",
   "settings.info": "О wheelee",
@@ -346,6 +349,7 @@ export const ru: Messages = {
   "account.mustChange":
     "Ваш пароль временный. Задайте сейчас собственный; до этого права администратора отключены.",
   "account.password": "Пароль",
+  "account.terms": "Создавая аккаунт, вы принимаете {link}.",
   "account.passwordHelp":
     "Не менее {min} символов. Длина важнее спецсимволов – фраза, которую вы запомните, лучше, чем {example}.",
   "account.forgotNote":
@@ -428,7 +432,8 @@ export const ru: Messages = {
   "users.startPassword": "Начальный пароль",
   "users.created": "создана {date}",
   "adminOperator.title": "Выходные данные",
-  "adminOperator.intro": "Имя и адрес, как они указаны в выходных данных. Хранятся только в базе данных.",
+  "adminOperator.intro":
+    "Имя и адрес, как они указаны в выходных данных. Хранятся только в базе данных.",
   "adminOperator.name": "Имя",
   "adminOperator.address": "Адрес (по одной записи в строке)",
   "adminOperator.invalid": "Проверьте имя и адрес.",
@@ -684,7 +689,7 @@ export const ru: Messages = {
   "api.unknownRating": "Неизвестная оценка.",
 
   "legal.germanOnly":
-    "Impressum (выходные данные) и политика конфиденциальности доступны только на немецком, и действует немецкий текст.",
+    "Impressum (выходные данные), политика конфиденциальности и условия использования доступны только на немецком, и действует немецкий текст.",
 
   "disclaimer.short":
     "Точность не гарантируется: парковочное место может быть ликвидировано, перенесено или занято в данный момент.",

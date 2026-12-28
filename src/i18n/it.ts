@@ -119,6 +119,8 @@ export const it: Messages = {
   "report.positionMissing": "La mappa non è ancora caricata – attenda un momento.",
   "report.submit": "Segnala",
   "report.sending": "Invio …",
+  "report.terms":
+    "Inviando accetti le {link}: le informazioni sul posto possono essere trasmesse a terzi, senza il tuo nome né il tuo account.",
   "report.cancel": "Annulla",
   "report.close": "Chiudi",
   "report.done":
@@ -234,6 +236,7 @@ export const it: Messages = {
   "settings.legal": "Altro",
   "settings.imprint": "Impressum (note legali)",
   "settings.privacy": "Informativa sulla privacy",
+  "settings.terms": "Condizioni d’uso",
   "settings.sources": "Fonti e licenze",
   "settings.coverage": "Copertura dei dati",
   "settings.info": "Informazioni su wheelee",
@@ -343,6 +346,7 @@ export const it: Messages = {
   "account.mustChange":
     "La tua password è provvisoria. Scegline subito una tua; fino ad allora i diritti di amministrazione restano disattivati.",
   "account.password": "Password",
+  "account.terms": "Creando un account accetti le {link}.",
   "account.passwordHelp":
     "Almeno {min} caratteri. La lunghezza conta più dei caratteri speciali – una frase che ricordi è meglio di {example}.",
   "account.forgotNote":
@@ -426,7 +430,8 @@ export const it: Messages = {
   "users.startPassword": "Password iniziale",
   "users.created": "creato il {date}",
   "adminOperator.title": "Note legali",
-  "adminOperator.intro": "Nome e indirizzo come appaiono nelle note legali. Salvati solo nel database.",
+  "adminOperator.intro":
+    "Nome e indirizzo come appaiono nelle note legali. Salvati solo nel database.",
   "adminOperator.name": "Nome",
   "adminOperator.address": "Indirizzo (un dato per riga)",
   "adminOperator.invalid": "Controlla nome e indirizzo.",
@@ -682,7 +687,7 @@ export const it: Messages = {
   "api.unknownRating": "Valutazione sconosciuta.",
 
   "legal.germanOnly":
-    "Le note legali (Impressum) e l’informativa sulla privacy sono disponibili solo in tedesco, e fa fede il testo tedesco.",
+    "Le note legali (Impressum), l’informativa sulla privacy e le condizioni d’uso sono disponibili solo in tedesco, e fa fede il testo tedesco.",
 
   "disclaimer.short":
     "Nessuna garanzia di esattezza: un parcheggio può essere stato rimosso, spostato o essere occupato in questo momento.",

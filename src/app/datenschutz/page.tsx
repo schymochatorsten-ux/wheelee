@@ -72,7 +72,7 @@ export default function Datenschutz() {
   const notifyEnabled = mailEnabled && (Boolean(mailConfig?.notifyEmail?.trim()) || hasAdmins);
 
   return (
-    <LegalPage title="Datenschutzerklärung" updated="2026-12-19">
+    <LegalPage title="Datenschutzerklärung" updated="2026-12-28">
       <section>
         <p className="rounded-xl bg-neutral-100/70 p-3 dark:bg-neutral-800/40">
           <strong>Das Wichtigste zuerst:</strong> Dein Standort verlässt dein Gerät nicht. Er wird
@@ -357,7 +357,9 @@ export default function Datenschutz() {
           Parkplatz eintragen. Gespeichert werden die Stelle (die Mitte der Karte), deine
           Bezeichnung, die Zahl der Stellplätze, dein freiwilliger Hinweis, dein Konto und der
           Zeitpunkt. <strong>Die Angaben zum Parkplatz werden sofort öffentlich angezeigt</strong> –
-          gekennzeichnet als unsicher, bis andere sie bestätigen.{" "}
+          gekennzeichnet als unsicher, bis andere sie bestätigen. Sie dürfen nach den{" "}
+          <Link href="/nutzungsbedingungen">Nutzungsbedingungen</Link> auch an Dritte weitergegeben
+          werden – ohne dein Konto und ohne deinen Namen.{" "}
           <strong>Wer gemeldet hat, sieht niemand</strong>: Dein Konto steht nur in der Datenbank
           und wird nicht angezeigt; die Betreiber:innen sehen es in der Verwaltung. Bedenke, dass
           die Stelle verrät, wo ein Parkplatz ist – nicht, wo du bist oder warst. Löschst du dein
@@ -512,14 +514,16 @@ export default function Datenschutz() {
           {/* Die Verweise auf den Versanddienstleister sind am 2026-11-11
               entfallen; die Begründung steht in Abschnitt 6. */}
           Deine Daten werden nicht verkauft, nicht für Werbung genutzt und nicht an Dritte
-          weitergegeben. Die Daten, die die App selbst speichert (Konten, Bewertungen,
-          Rückmeldungen), liegen auf einem Server in Deutschland und werden von uns nicht in ein
-          Drittland übermittelt. <strong>Eine Ausnahme liegt außerhalb unseres Servers:</strong> Die
-          Kartenkacheln (Abschnitt 3) lädt dein Browser direkt von der OpenStreetMap Foundation, die
-          ihren Sitz im Vereinigten Königreich hat und für die Auslieferung weitere Dienstleister
-          einsetzen kann, auch außerhalb der EU. Welche, steht in deren Datenschutzerklärung; wir
-          haben darauf keinen Einfluss. Eine automatisierte Entscheidungsfindung oder ein Profiling
-          nach Art. 22 DSGVO findet nicht statt.
+          weitergegeben. (Die Parkplatzdaten selbst sind keine Daten über dich; für sie gelten die{" "}
+          <Link href="/nutzungsbedingungen">Nutzungsbedingungen</Link>.) Die Daten, die die App
+          selbst speichert (Konten, Bewertungen, Rückmeldungen), liegen auf einem Server in
+          Deutschland und werden von uns nicht in ein Drittland übermittelt.{" "}
+          <strong>Eine Ausnahme liegt außerhalb unseres Servers:</strong> Die Kartenkacheln
+          (Abschnitt 3) lädt dein Browser direkt von der OpenStreetMap Foundation, die ihren Sitz im
+          Vereinigten Königreich hat und für die Auslieferung weitere Dienstleister einsetzen kann,
+          auch außerhalb der EU. Welche, steht in deren Datenschutzerklärung; wir haben darauf
+          keinen Einfluss. Eine automatisierte Entscheidungsfindung oder ein Profiling nach Art. 22
+          DSGVO findet nicht statt.
         </p>
       </section>
 

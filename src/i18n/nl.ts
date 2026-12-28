@@ -121,6 +121,8 @@ export const nl: Messages = {
   "report.positionMissing": "De kaart is nog niet geladen – een ogenblik geduld.",
   "report.submit": "Melden",
   "report.sending": "Versturen …",
+  "report.terms":
+    "Door te melden ga je akkoord met de {link}: je gegevens over de parkeerplaats mogen worden doorgegeven, zonder je naam of account.",
   "report.cancel": "Annuleren",
   "report.close": "Sluiten",
   "report.done":
@@ -236,6 +238,7 @@ export const nl: Messages = {
   "settings.legal": "Meer",
   "settings.imprint": "Impressum (colofon)",
   "settings.privacy": "Privacyverklaring",
+  "settings.terms": "Gebruiksvoorwaarden",
   "settings.sources": "Bronnen en licenties",
   "settings.coverage": "Gegevensdekking",
   "settings.info": "Over wheelee",
@@ -345,6 +348,7 @@ export const nl: Messages = {
   "account.mustChange":
     "Je wachtwoord is tijdelijk. Kies nu een eigen wachtwoord; tot die tijd zijn de beheerdersrechten niet actief.",
   "account.password": "Wachtwoord",
+  "account.terms": "Door een account aan te maken ga je akkoord met de {link}.",
   "account.passwordHelp":
     "Minstens {min} tekens. De lengte telt meer dan speciale tekens – een zin die je kunt onthouden is beter dan {example}.",
   "account.forgotNote":
@@ -425,7 +429,8 @@ export const nl: Messages = {
   "users.startPassword": "Startwachtwoord",
   "users.created": "aangemaakt op {date}",
   "adminOperator.title": "Colofon",
-  "adminOperator.intro": "Naam en adres zoals ze in het colofon staan. Alleen in de database opgeslagen.",
+  "adminOperator.intro":
+    "Naam en adres zoals ze in het colofon staan. Alleen in de database opgeslagen.",
   "adminOperator.name": "Naam",
   "adminOperator.address": "Adres (één gegeven per regel)",
   "adminOperator.invalid": "Controleer naam en adres.",
@@ -680,7 +685,7 @@ export const nl: Messages = {
   "api.unknownRating": "Onbekende beoordeling.",
 
   "legal.germanOnly":
-    "Het Impressum (colofon) en de privacyverklaring zijn alleen in het Duits beschikbaar, en de Duitse tekst is bindend.",
+    "Het Impressum (colofon), de privacyverklaring en de gebruiksvoorwaarden zijn alleen in het Duits beschikbaar, en de Duitse tekst is bindend.",
 
   "disclaimer.short":
     "Geen garantie op juistheid: de parkeerplaats kan zijn opgeheven, verplaatst of op dit moment bezet zijn.",

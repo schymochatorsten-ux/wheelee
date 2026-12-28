@@ -122,6 +122,8 @@ export const pt: Messages = {
   "report.positionMissing": "O mapa ainda não carregou – aguarde um momento.",
   "report.submit": "Comunicar",
   "report.sending": "A enviar …",
+  "report.terms":
+    "Ao enviar, aceita os {link}: as suas indicações sobre o lugar podem ser partilhadas com terceiros, sem o seu nome nem a sua conta.",
   "report.cancel": "Cancelar",
   "report.close": "Fechar",
   "report.done":
@@ -237,6 +239,7 @@ export const pt: Messages = {
   "settings.legal": "Mais",
   "settings.imprint": "Impressum (identificação legal)",
   "settings.privacy": "Política de privacidade",
+  "settings.terms": "Termos de utilização",
   "settings.sources": "Fontes e licenças",
   "settings.coverage": "Cobertura de dados",
   "settings.info": "Sobre o wheelee",
@@ -347,6 +350,7 @@ export const pt: Messages = {
   "account.mustChange":
     "A sua palavra-passe é provisória. Defina agora uma própria; até lá, os direitos de administração ficam desativados.",
   "account.password": "Palavra-passe",
+  "account.terms": "Ao criar uma conta, aceita os {link}.",
   "account.passwordHelp":
     "Pelo menos {min} caracteres. O comprimento conta mais do que os caracteres especiais – uma frase que consiga memorizar é melhor do que {example}.",
   "account.forgotNote":
@@ -428,7 +432,8 @@ export const pt: Messages = {
   "users.startPassword": "Palavra-passe inicial",
   "users.created": "criada em {date}",
   "adminOperator.title": "Identificação legal",
-  "adminOperator.intro": "Nome e morada tal como aparecem na identificação legal. Guardados apenas na base de dados.",
+  "adminOperator.intro":
+    "Nome e morada tal como aparecem na identificação legal. Guardados apenas na base de dados.",
   "adminOperator.name": "Nome",
   "adminOperator.address": "Morada (um dado por linha)",
   "adminOperator.invalid": "Verifique o nome e a morada.",
@@ -685,7 +690,7 @@ export const pt: Messages = {
   "api.unknownRating": "Avaliação desconhecida.",
 
   "legal.germanOnly":
-    "O Impressum (identificação legal) e a política de privacidade só estão disponíveis em alemão, e vale o texto alemão.",
+    "O Impressum (identificação legal), a política de privacidade e os termos de utilização só estão disponíveis em alemão, e vale o texto alemão.",
 
   "disclaimer.short":
     "Sem garantia de exatidão: o lugar de estacionamento pode ter sido suprimido, mudado ou estar ocupado neste momento.",

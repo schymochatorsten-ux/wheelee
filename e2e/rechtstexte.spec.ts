@@ -77,6 +77,57 @@ test.describe("Rechtstexte", () => {
     await expect(page.getByText(/nicht in der App selbst löschen/u)).toHaveCount(0);
   });
 
+  test("die Nutzungsbedingungen nennen den Zweck der Weitergabe und die Rolle der Rückmeldungen (ToDo 22.1)", async ({
+    page,
+  }) => {
+    await page.goto("/nutzungsbedingungen");
+    await expect(
+      page.getByRole("heading", { name: "Nutzungsbedingungen", level: 1 }),
+    ).toBeVisible();
+
+    // Der Grund steht ausdrücklich da: andere sollen eigene Werkzeuge bauen können,
+    // und deshalb zählt jede Rückmeldung.
+    await expect(page.getByText(/andere eigene Werkzeuge auf diesen Daten bauen/u)).toBeVisible();
+    await expect(page.getByText(/warum jede Rückmeldung zählt/u)).toBeVisible();
+
+    // Die Zusage deckt die Weitergabe, nicht den Namen.
+    await expect(
+      page.getByText(/Dein Name und dein Konto werden nicht weitergegeben/u),
+    ).toBeVisible();
+    await expect(page.getByText(/Das gibt es noch nicht/u)).toBeVisible();
+  });
+
+  test("das Anlegen eines Kontos verweist vor dem Absenden auf die Nutzungsbedingungen (ToDo 22.1)", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await ansicht(page, "Konto");
+
+    // Beim Anmelden steht der Hinweis nicht, er gilt für das Anlegen.
+    await expect(page.getByText(/Mit dem Anlegen eines Kontos gelten/u)).toHaveCount(0);
+
+    await page.getByRole("radio", { name: "Konto anlegen" }).click();
+    const hinweis = page.getByText(/Mit dem Anlegen eines Kontos gelten/u);
+    await expect(hinweis).toBeVisible();
+
+    // Neuer Tab, damit das ausgefüllte Formular bleibt.
+    const link = hinweis.getByRole("link", { name: "Nutzungsbedingungen" });
+    await expect(link).toHaveAttribute("href", "/nutzungsbedingungen");
+    await expect(link).toHaveAttribute("target", "_blank");
+  });
+
+  test("die Nutzungsbedingungen sind aus den Einstellungen erreichbar", async ({ page }) => {
+    await page.goto("/");
+    await devLeisteDurchklickbarMachen(page);
+    await ansicht(page, "Einstellungen");
+
+    const mehr = page.getByRole("navigation", { name: "Mehr" });
+    await mehr.getByRole("link", { name: "Nutzungsbedingungen" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Nutzungsbedingungen", level: 1 }),
+    ).toBeVisible();
+  });
+
   test("erfinden keine Betreiberangaben, wenn keine hinterlegt sind", async ({ page }) => {
     /*
      * Der eigentliche Punkt dieses Tests. Die Versuchung wäre, Platzhalter
