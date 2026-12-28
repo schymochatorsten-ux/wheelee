@@ -438,6 +438,10 @@ export const pl: Messages = {
   "adminOperator.name": "Imię i nazwisko",
   "adminOperator.address": "Adres (każda informacja w osobnym wierszu)",
   "adminOperator.invalid": "Sprawdź imię, nazwisko i adres.",
+  "adminExport.title": "Pobieranie",
+  "adminExport.intro": "Ustawienie udostępniania danych (pliki do pobrania i API).",
+  "adminExport.includeReported": "Uwzględnij miejsca zgłoszone przez użytkowników",
+  "adminExport.invalid": "Sprawdź wartość.",
   "adminMail.title": "Wysyłka e-maili",
   "adminMail.intro":
     "Do „nie pamiętam hasła” i zmiany adresu e-mail. Bez tych danych obie funkcje są ukryte.",

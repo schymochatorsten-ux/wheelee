@@ -427,6 +427,10 @@ export const de = {
   "adminOperator.name": "Name",
   "adminOperator.address": "Anschrift (je Zeile eine Angabe)",
   "adminOperator.invalid": "Bitte Name und Anschrift prüfen.",
+  "adminExport.title": "Downloads",
+  "adminExport.intro": "Einstellung für die Weitergabe der Daten (Downloads und Schnittstelle).",
+  "adminExport.includeReported": "Von Nutzer:innen gemeldete Parkplätze mit weitergeben",
+  "adminExport.invalid": "Bitte die Angabe prüfen.",
   "adminMail.title": "Mailversand",
   "adminMail.intro":
     "Für „Passwort vergessen“ und das Ändern der E-Mail-Adresse. Ohne diese Angaben sind beide Funktionen ausgeblendet.",

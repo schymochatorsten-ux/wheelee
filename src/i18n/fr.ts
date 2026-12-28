@@ -447,6 +447,10 @@ export const fr: Messages = {
   "adminOperator.name": "Nom",
   "adminOperator.address": "Adresse (un élément par ligne)",
   "adminOperator.invalid": "Vérifiez le nom et l’adresse.",
+  "adminExport.title": "Téléchargements",
+  "adminExport.intro": "Réglage pour la mise à disposition des données (téléchargements et API).",
+  "adminExport.includeReported": "Inclure les places signalées par les utilisateurs",
+  "adminExport.invalid": "Veuillez vérifier la valeur.",
   "adminMail.title": "Envoi de courriels",
   "adminMail.intro":
     "Pour « mot de passe oublié » et le changement d’adresse e-mail. Sans ces données, les deux fonctions sont masquées.",

@@ -438,6 +438,10 @@ export const ru: Messages = {
   "adminOperator.name": "Имя",
   "adminOperator.address": "Адрес (по одной записи в строке)",
   "adminOperator.invalid": "Проверьте имя и адрес.",
+  "adminExport.title": "Загрузки",
+  "adminExport.intro": "Настройка передачи данных (загрузки и API).",
+  "adminExport.includeReported": "Передавать места, о которых сообщили пользователи",
+  "adminExport.invalid": "Проверьте значение.",
   "adminMail.title": "Отправка писем",
   "adminMail.intro":
     "Для «забыли пароль» и смены адреса электронной почты. Без этих данных обе функции скрыты.",

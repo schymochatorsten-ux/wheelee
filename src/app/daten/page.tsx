@@ -60,8 +60,14 @@ const FIELDS: readonly [string, string][] = [
   ["space_count", "Zahl der Stellplätze am Standort"],
   ["lat / lng", "Koordinate (WGS 84); im GeoJSON in der Geometrie"],
   ["geo_accuracy", "house, street oder approximate: wie genau die Koordinate ist"],
-  ["origin", "import (amtliche Liste der Stadt) oder osm (OpenStreetMap)"],
-  ["certainty", "Wie sicher es den Platz gibt (z. B. von beiden Quellen bestätigt)"],
+  [
+    "origin",
+    "import (amtliche Liste der Stadt), osm (OpenStreetMap) oder reported (von Nutzer:innen gemeldet)",
+  ],
+  [
+    "certainty",
+    "Wie sicher es den Platz gibt (z. B. von beiden Quellen bestätigt; reported / confirmed_by_users bei gemeldeten Plätzen)",
+  ],
   ["source / source_url", "Wer die Daten bereitstellt und wo der Datensatz liegt"],
   ["license / license_url", "Lizenz dieses Eintrags und ihr Text"],
   ["attribution", "Der Quellenvermerk, den du mitführen musst – im Wortlaut"],
@@ -329,8 +335,10 @@ GET /api/v1/changes?since=2026-12-01    Änderungsliste`}
             </li>
           )}
           <li>
-            <strong>Von Nutzer:innen gemeldete Parkplätze</strong> sind noch nicht enthalten (ihre
-            Zusage gilt erst seit dem 28.12.2026).
+            <strong>Von Nutzer:innen gemeldete Parkplätze</strong> sind enthalten (
+            <code>origin = reported</code>), solange sie nicht verworfen wurden. Freitext, Konto und
+            Stimmen bleiben draußen; Lage, Anschrift und Zahl der Stellplätze gehen unter der ODbL
+            hinaus, wie die Nutzungsbedingungen es vorsehen.
           </li>
           <li>
             Eine Schreibschnittstelle gibt es nicht: Neue Parkplätze und Korrekturen kommen über die

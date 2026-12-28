@@ -438,6 +438,10 @@ export const pt: Messages = {
   "adminOperator.name": "Nome",
   "adminOperator.address": "Morada (um dado por linha)",
   "adminOperator.invalid": "Verifique o nome e a morada.",
+  "adminExport.title": "Transferências",
+  "adminExport.intro": "Definição para a cedência dos dados (transferências e API).",
+  "adminExport.includeReported": "Incluir os lugares comunicados por utilizadores",
+  "adminExport.invalid": "Verifique o valor.",
   "adminMail.title": "Envio de e-mail",
   "adminMail.intro":
     "Para «esqueci-me da palavra-passe» e a alteração do endereço de e-mail. Sem estes dados, ambas as funções estão ocultas.",

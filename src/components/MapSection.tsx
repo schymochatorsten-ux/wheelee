@@ -44,6 +44,7 @@ import { AdminUsers } from "./AdminUsers";
 import { AdminVisits } from "./AdminVisits";
 import { AdminMail } from "./AdminMail";
 import { AdminOperator } from "./AdminOperator";
+import { AdminExport } from "./AdminExport";
 
 /**
  * Hält Karte, Liste und Detailansicht zusammen: Standort anfragen,
@@ -1321,6 +1322,7 @@ export function MapSection({ initialNearby, defaultCity, user: initialUser }: Ma
                 Prüflisten darüber, die bei jedem Öffnen zählen. */}
               <AdminMail />
               <AdminOperator />
+              <AdminExport />
             </div>
           </div>
         ) : view === "account" ? (

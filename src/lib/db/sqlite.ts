@@ -491,6 +491,15 @@ const MIGRATIONS: readonly string[] = [
     PRIMARY KEY (day, kind)
   );
   `,
+  // Einstellungen der Downloads, in der Verwaltung gepflegt (ToDo 22.3): ein Schlüssel, ein Wert.
+  `
+  CREATE TABLE export_setting (
+    key        TEXT PRIMARY KEY,
+    value      TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    updated_by TEXT REFERENCES account(id) ON DELETE SET NULL
+  );
+  `,
 ];
 
 /** Der Ordner, in dem die Datenbank liegt – im Container das Volume. Dort liegt auch das Archiv der Downloads. */

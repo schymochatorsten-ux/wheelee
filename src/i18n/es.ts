@@ -438,6 +438,10 @@ export const es: Messages = {
   "adminOperator.name": "Nombre",
   "adminOperator.address": "Dirección (un dato por línea)",
   "adminOperator.invalid": "Comprueba el nombre y la dirección.",
+  "adminExport.title": "Descargas",
+  "adminExport.intro": "Ajuste para la cesión de los datos (descargas e interfaz).",
+  "adminExport.includeReported": "Incluir las plazas notificadas por usuarios",
+  "adminExport.invalid": "Compruebe el valor.",
   "adminMail.title": "Envío de correo",
   "adminMail.intro":
     "Para «he olvidado mi contraseña» y el cambio de dirección de correo. Sin estos datos ambas funciones están ocultas.",

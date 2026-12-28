@@ -436,6 +436,10 @@ export const it: Messages = {
   "adminOperator.name": "Nome",
   "adminOperator.address": "Indirizzo (un dato per riga)",
   "adminOperator.invalid": "Controlla nome e indirizzo.",
+  "adminExport.title": "Download",
+  "adminExport.intro": "Impostazione per la messa a disposizione dei dati (download e API).",
+  "adminExport.includeReported": "Includere i parcheggi segnalati dagli utenti",
+  "adminExport.invalid": "Controlla il valore.",
   "adminMail.title": "Invio di e-mail",
   "adminMail.intro":
     "Per «password dimenticata» e la modifica dell’indirizzo e-mail. Senza questi dati entrambe le funzioni sono nascoste.",

@@ -434,6 +434,10 @@ export const en: Messages = {
   "adminOperator.name": "Name",
   "adminOperator.address": "Postal address (one item per line)",
   "adminOperator.invalid": "Please check name and address.",
+  "adminExport.title": "Downloads",
+  "adminExport.intro": "Setting for passing the data on (downloads and API).",
+  "adminExport.includeReported": "Include parking spaces reported by users",
+  "adminExport.invalid": "Please check the value.",
   "adminMail.title": "Sending mail",
   "adminMail.intro":
     "For “forgot password” and changing the email address. Without these details both functions are hidden.",

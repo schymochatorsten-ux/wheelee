@@ -40,6 +40,19 @@ const ALLOWED_LICENSES: readonly RegExp[] = [
   /^Creative Commons Zero|^CC0\b/u,
 ];
 
+/**
+ * Ab wann gemeldete Plätze weitergegeben werden dürfen: dem Tag, an dem die
+ * Nutzungsbedingungen mit der Zusage online gingen (22.1). Was früher gemeldet
+ * wurde, deckt sie nicht. Es gibt derzeit nichts davor (Torsten, 2026-12-28);
+ * die Grenze bleibt als Sicherung.
+ */
+export const REPORTED_FROM = "2026-12-28T00:00:00.000Z";
+
+/** Quellenvermerk und Lizenz der gemeldeten Plätze, wie die Nutzungsbedingungen sie vorsehen. */
+export const REPORTED_SOURCE = "Meldung aus der App";
+export const REPORTED_ATTRIBUTION =
+  "Gemeldet von Nutzer:innen von wheelee.de (Open Database License (ODbL))";
+
 export type ExportDecision = { allowed: true } | { allowed: false; reason: string };
 
 /** Darf diese Stadt mit dieser Lizenz in die Downloads? */

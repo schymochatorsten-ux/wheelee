@@ -435,6 +435,10 @@ export const nl: Messages = {
   "adminOperator.name": "Naam",
   "adminOperator.address": "Adres (één gegeven per regel)",
   "adminOperator.invalid": "Controleer naam en adres.",
+  "adminExport.title": "Downloads",
+  "adminExport.intro": "Instelling voor het doorgeven van de gegevens (downloads en API).",
+  "adminExport.includeReported": "Door gebruikers gemelde parkeerplaatsen meenemen",
+  "adminExport.invalid": "Controleer de waarde.",
   "adminMail.title": "E-mail versturen",
   "adminMail.intro":
     "Voor “wachtwoord vergeten” en het wijzigen van het e-mailadres. Zonder deze gegevens zijn beide functies verborgen.",

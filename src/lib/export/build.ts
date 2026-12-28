@@ -7,7 +7,16 @@ import {
   seedSpotsForExport,
   type CityInfo,
 } from "../parking/spots";
-import { exportDecision, exportLicenseName } from "./policy";
+import { includeReportedSpots } from "../db/export-setting";
+import { userSpotsForExport, type ReportedForExport } from "../db/user-spots";
+import {
+  exportDecision,
+  exportLicenseName,
+  ODBL_NAME,
+  REPORTED_ATTRIBUTION,
+  REPORTED_FROM,
+  REPORTED_SOURCE,
+} from "./policy";
 import { STATES, stateOfCity, stateOfScope } from "./states";
 import { SCHEMA_VERSION, type Certainty, type ExportRecord } from "./fields";
 
@@ -19,8 +28,9 @@ import { SCHEMA_VERSION, type Certainty, type ExportRecord } from "./fields";
  * Ausblenden von Plätzen, die gemeldet und von Hand oder durch Stimmen
  * entfernt wurden.
  *
- * **Nicht enthalten:** gemeldete Plätze (Freitexte mit möglichem Personenbezug,
- * Zusage erst seit 2026-12-28), Bewertungen, Konten, Rückmeldungen.
+ * **Gemeldete Plätze** sind dabei (Entscheidung Torsten 2026-12-28), solange der
+ * Schalter in der Verwaltung an ist, ab dem Tag der Zusage und ohne Freitext.
+ * **Nicht enthalten:** Bewertungen, Konten, Rückmeldungen.
  */
 
 /** Der Gesamtbestand heißt in Adressen und Dateinamen so. */
@@ -129,6 +139,76 @@ function toRecord(spot: ParkingSpot, city: CityInfo, license: string): ExportRec
   };
 }
 
+interface ReportedEntry {
+  spot: ParkingSpot;
+  city: CityInfo;
+  reportedOn: string;
+  confirmed: boolean;
+}
+
+/**
+ * Die gemeldeten Plätze, die weitergegeben werden: nur wenn der Schalter in der
+ * Verwaltung es erlaubt, nur ab dem Tag der Zusage (`REPORTED_FROM`), nur in
+ * freigegebenen Städten, nicht die ausgeblendeten (`userSpotsForExport` kennt nur
+ * `offen` und `bestätigt`).
+ */
+function reportedForExport(index: Map<string, CityInfo>): ReportedEntry[] {
+  if (!includeReportedSpots()) return [];
+  let rows: ReportedForExport[];
+  try {
+    rows = userSpotsForExport(REPORTED_FROM);
+  } catch {
+    // Keine Datenbank erreichbar (Test, Skript, erster Start): nichts Gemeldetes.
+    return [];
+  }
+  const entries: ReportedEntry[] = [];
+  for (const row of rows) {
+    const city = index.get(row.spot.city);
+    if (!city || !exportDecision(city.slug, city.license).allowed) continue;
+    entries.push({ spot: row.spot, city, reportedOn: row.reportedOn, confirmed: row.confirmed });
+  }
+  return entries;
+}
+
+/**
+ * Ein gemeldeter Platz als Datensatz. **Der Freitext (`note`) bleibt draußen**: Er
+ * ist der einzige Ort, an dem jemand Personenbezogenes hineinschreiben könnte
+ * (Name, Kennzeichen, „vor meinem Haus“); Anschrift und Lage sind Sache der
+ * Karte, nicht der Person. Kein Konto, keine Kennung, keine Stimmenzahl.
+ */
+function toReportedRecord(
+  spot: ParkingSpot,
+  city: CityInfo,
+  reportedOn: string,
+  confirmed: boolean,
+): ExportRecord | null {
+  if (spot.lat === null || spot.lng === null) return null;
+  return {
+    id: spot.id,
+    city: city.slug,
+    municipality: city.name,
+    label: spot.label,
+    street: spot.street,
+    house_number: spot.houseNumber,
+    note: null,
+    district: null,
+    space_count: spot.spotCount,
+    time_restriction: null,
+    lat: spot.lat,
+    lng: spot.lng,
+    geo_accuracy: spot.geoAccuracy,
+    origin: "reported",
+    certainty: confirmed ? "confirmed_by_users" : "reported",
+    source: REPORTED_SOURCE,
+    license: ODBL_NAME,
+    license_url: licenseUrlOf(ODBL_NAME),
+    attribution: REPORTED_ATTRIBUTION,
+    source_url: null,
+    modified: false,
+    imported_at: reportedOn,
+  };
+}
+
 function compare(a: ExportRecord, b: ExportRecord): number {
   if (a.city !== b.city) return a.city < b.city ? -1 : 1;
   if (a.label !== b.label) return a.label < b.label ? -1 : 1;
@@ -153,18 +233,22 @@ const MAX_ENTRIES = 40;
  */
 export function buildExport(scope: string): ExportData | null {
   const hidden = hiddenSeedDecisions();
+  const index = cities();
+  const reported = reportedForExport(index);
   const fingerprint = sha(
-    hidden
-      .map((entry) => `${entry.spotId}@${entry.decidedAt}`)
-      .sort()
-      .join("|"),
+    [
+      ...hidden.map((entry) => `${entry.spotId}@${entry.decidedAt}`).sort(),
+      // Gemeldete Plätze ändern sich ohne Neubau: Anlegen, Bestätigen, Verwerfen, Schalter.
+      ...reported
+        .map((entry) => `${entry.spot.id}@${entry.confirmed ? 1 : 0}@${entry.spot.spotCount}`)
+        .sort(),
+    ].join("|"),
     8,
   );
   const key = `${scope}|${fingerprint}`;
   const hit = cache.get(key);
   if (hit) return hit;
 
-  const index = cities();
   const all = scope === ALL;
   const state = stateOfScope(scope);
   // Ein Gebiet ist der Gesamtbestand, ein Bundesland oder eine einzelne, freigegebene Stadt.
@@ -176,6 +260,32 @@ export function buildExport(scope: string): ExportData | null {
   const records: ExportRecord[] = [];
   const included = new Set<string>();
   const groups = new Map<string, SourceGroup>();
+
+  for (const { spot, city, reportedOn, confirmed } of reported) {
+    if (!inScope(spot.city)) continue;
+    const record = toReportedRecord(spot, city, reportedOn, confirmed);
+    if (!record) continue;
+    records.push(record);
+    included.add(city.slug);
+    const groupKey = `${REPORTED_ATTRIBUTION}\u0000${ODBL_NAME}`;
+    let group = groups.get(groupKey);
+    if (!group) {
+      group = {
+        attribution: REPORTED_ATTRIBUTION,
+        license: ODBL_NAME,
+        licenseUrl: licenseUrlOf(ODBL_NAME),
+        sourceUrl: null,
+        modified: false,
+        cityCount: 0,
+        cities: [],
+      };
+      groups.set(groupKey, group);
+    }
+    if (!group.cities.includes(city.slug)) {
+      group.cities.push(city.slug);
+      group.cityCount += 1;
+    }
+  }
 
   for (const spot of seedSpotsForExport()) {
     if (!inScope(spot.city)) continue;

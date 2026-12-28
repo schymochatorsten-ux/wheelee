@@ -234,6 +234,53 @@ export function visibleUserSpots(): ParkingSpot[] {
   });
 }
 
+/** Ein gemeldeter Platz für die Downloads: der Platz und der Tag, an dem er gemeldet wurde. */
+export interface ReportedForExport {
+  spot: ParkingSpot;
+  /** `JJJJ-MM-TT` */
+  reportedOn: string;
+  confirmed: boolean;
+}
+
+/**
+ * Die gemeldeten Plätze, die weitergegeben werden dürfen (ToDo 22.3): sichtbar
+ * (`offen` oder `bestätigt`, nicht `verworfen`) und **gemeldet am oder nach `since`**
+ * – dem Tag, an dem die Nutzungsbedingungen die Weitergabe zusagen ließen. Davor
+ * gemeldete Plätze sind durch sie nicht gedeckt; die Grenze steht hier im Code,
+ * auch wenn es keine gibt, damit es nie von einer Gewohnheit abhängt.
+ *
+ * Kein Konto, keine Kontokennung, kein Zählerstand verlässt die Funktion.
+ */
+export function userSpotsForExport(since: string): ReportedForExport[] {
+  const rows = db()
+    .prepare(`${SELECT} WHERE u.status IN ('offen', 'bestaetigt') AND u.created_at >= ?`)
+    .all(since) as unknown as Raw[];
+
+  return rows.map((raw) => {
+    const row = toRow(raw);
+    return {
+      reportedOn: row.createdAt.slice(0, 10),
+      confirmed: row.status === "bestaetigt",
+      spot: {
+        id: userSpotId(row.id),
+        city: row.city,
+        label: row.label,
+        street: row.street,
+        houseNumber: row.houseNumber,
+        note: row.note,
+        timeRestriction: null,
+        district: "",
+        spotCount: row.spotCount,
+        lat: row.lat,
+        lng: row.lng,
+        geoAccuracy: "house",
+        source: "Meldung aus der App",
+        origin: row.status === "offen" ? "gemeldet" : "import",
+      } satisfies ParkingSpot,
+    };
+  });
+}
+
 /** Von Hand entscheiden: bestätigen oder verwerfen. */
 export function decideUserSpot(
   id: string,

@@ -26,7 +26,11 @@ export type Certainty =
   /** Aus OpenStreetMap-Daten einer Stadt ohne amtliche Liste. */
   | "osm"
   /** Die Quelle ließ offen, ob es den Platz gibt. */
-  | "uncertain";
+  | "uncertain"
+  /** Von Nutzer:innen gemeldet, noch nicht von weiteren bestätigt. */
+  | "reported"
+  /** Von Nutzer:innen gemeldet und von weiteren bestätigt. */
+  | "confirmed_by_users";
 
 export interface ExportRecord {
   id: string;
@@ -43,7 +47,7 @@ export interface ExportRecord {
   lat: number;
   lng: number;
   geo_accuracy: GeoAccuracy;
-  origin: "import" | "osm";
+  origin: "import" | "osm" | "reported";
   certainty: Certainty;
   source: string;
   license: string;
