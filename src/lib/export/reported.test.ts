@@ -7,6 +7,7 @@ import { includeReportedSpots, setIncludeReportedSpots } from "../db/export-sett
 import { closeDb, db } from "../db/sqlite";
 import { addUserSpot, decideUserSpot } from "../db/user-spots";
 import { ALL, buildExport, resetExportCache } from "./build";
+import { render } from "./render";
 
 /**
  * Gemeldete Plätze in den Downloads (ToDo 22.3, Entscheidung Torsten 2026-12-28:
@@ -113,6 +114,30 @@ describe("gemeldete Plätze im Export", () => {
     addUserSpot(account, { ...EINGABE, city: "bremen" });
     addUserSpot(account, { ...EINGABE, label: "Anderswo 1", city: "gibt-es-nicht" });
     expect(reported()).toHaveLength(0);
+  });
+
+  it("entschärft feindliche Texte in jedem Format (Formel, Steuerzeichen, Markup)", () => {
+    addUserSpot(konto(), {
+      ...EINGABE,
+      label: '=HYPERLINK("http://evil.example")\u0001 <b>&"x"</b>',
+      street: "@Straße\u0007",
+    });
+    const data = buildExport(ALL)!;
+
+    const csv = render(data, "csv")
+      .toString("utf8")
+      .split("\r\n")
+      .find((line) => line.includes("evil.example"))!;
+    expect(csv).toContain("\"'=HYPERLINK(");
+
+    for (const format of ["gpx", "kml"] as const) {
+      const xml = render(data, format).toString("utf8");
+      expect(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/u.test(xml)).toBe(false);
+      expect(xml).not.toContain("<b>&");
+    }
+    for (const line of render(data, "ndjson").toString("utf8").trim().split("\n")) JSON.parse(line);
+    JSON.parse(render(data, "geojson").toString("utf8"));
+    expect(render(data, "geojson").toString("utf8")).not.toContain("Kennzeichen");
   });
 
   it("gilt auch für Stadt und Land, nicht für fremde Gebiete", () => {

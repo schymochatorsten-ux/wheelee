@@ -77,6 +77,8 @@ test.describe("Zugang zu den Verwaltungsrouten", () => {
     ["GET", "/api/admin/accounts"],
     ["GET", "/api/admin/operator"],
     ["PUT", "/api/admin/operator"],
+    ["GET", "/api/admin/export"],
+    ["PUT", "/api/admin/export"],
     ["PATCH", "/api/admin/accounts/gibt-es-nicht"],
     ["DELETE", "/api/admin/accounts/gibt-es-nicht"],
     ["POST", "/api/admin/invitations"],
@@ -358,6 +360,32 @@ test.describe("Verwaltung", () => {
     expect((await admin.get("/api/admin/accounts")).status()).toBe(200);
     await admin.dispose();
   });
+});
+
+test("der Schalter für gemeldete Plätze in den Downloads wirkt und lässt sich zurücknehmen (ToDo 22.3)", async ({
+  page,
+}) => {
+  await adminAnlegen(page.request);
+  await verwaltungOeffnen(page);
+  const block = page.locator("section", { has: page.getByRole("heading", { name: "Downloads" }) });
+  const schalter = block.getByRole("checkbox", { name: /gemeldete Parkplätze/u });
+  try {
+    // Vorgabe: an.
+    await expect(schalter).toBeChecked();
+    await schalter.click();
+    await expect(schalter).not.toBeChecked();
+    await expect(block.getByRole("status")).toBeVisible();
+    const aus = await (await page.request.get("/api/admin/export")).json();
+    expect(aus.includeReported).toBe(false);
+
+    // Ungültige Eingaben werden abgelehnt.
+    const falsch = await page.request.put("/api/admin/export", { data: { includeReported: "ja" } });
+    expect(falsch.status()).toBe(400);
+  } finally {
+    await page.request.put("/api/admin/export", { data: { includeReported: true } });
+  }
+  const an = await (await page.request.get("/api/admin/export")).json();
+  expect(an.includeReported).toBe(true);
 });
 
 test("Name und Anschrift aus der Verwaltung stehen im Impressum (ToDo 10.2a)", async ({ page }) => {
