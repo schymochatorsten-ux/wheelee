@@ -240,6 +240,11 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Die Downloads (22.3) sind Dateien von mehreren Megabyte: Sie gehören nicht in
+  // den Zwischenspeicher der Seite, und ein „letzter bekannter Stand" einer
+  // Datei, die „Stand" im Namen ihrer Hinweise trägt, wäre irreführend.
+  if (url.pathname.startsWith("/daten/")) return;
+
   // Die Städteliste (19.9) gehört zu den Daten: im Funkloch die letzte Antwort.
   if (url.pathname.startsWith("/api/spots") || url.pathname === "/api/cities") {
     event.respondWith(networkFirst(request, DATA_CACHE, answerFromCities));

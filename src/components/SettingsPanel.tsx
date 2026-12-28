@@ -270,6 +270,7 @@ export function SettingsPanel({
               { href: "/datenschutz", label: t("settings.privacy") },
               { href: "/nutzungsbedingungen", label: t("settings.terms") },
               { href: "/quellen", label: t("settings.sources") },
+              { href: "/daten", label: t("settings.data") },
               { href: "/abdeckung", label: t("settings.coverage") },
             ].map((entry) => (
               <Link

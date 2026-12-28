@@ -411,6 +411,12 @@ export default function Datenschutz() {
           ist der Zähler verfallen.
         </p>
         <p className="mt-2">
+          Dasselbe gilt für das <Link href="/daten">Herunterladen der Daten</Link>: Es braucht kein
+          Konto und setzt kein Cookie; die IP-Adresse wird nur im Arbeitsspeicher gezählt, damit
+          niemand den Server mit Abrufen überlastet, und nirgends gespeichert. Wer eine Datei
+          abruft, wird nicht aufgezeichnet.
+        </p>
+        <p className="mt-2">
           Der Server schreibt ein knappes Betriebsprotokoll, damit Störungen überhaupt auffallen.
           Darin stehen Zeitpunkt, Art der Anfrage, der aufgerufene Pfad, die Antwortnummer, die
           Dauer und bei einem Absturz dessen Art und Stelle im Programm.{" "}

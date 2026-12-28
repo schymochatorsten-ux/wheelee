@@ -4,7 +4,7 @@ import { attributionOf, licenseOf } from "./license";
 import { confirmationOf, osmOnlySpots } from "./confirmation";
 import { cellKey, cellSize } from "./grid";
 import { seeds } from "./seeds.generated";
-import { hiddenSpotIds } from "../db/spot-state";
+import { hiddenSpotIds, spotDecisions } from "../db/spot-state";
 import { visibleUserSpots } from "../db/user-spots";
 
 /**
@@ -165,6 +165,39 @@ function allSpots(): ParkingSpot[] {
 
   const alle = withUserSpots();
   return hidden.size === 0 ? alle : alle.filter((spot) => !hidden.has(spot.id));
+}
+
+/**
+ * Der Seed-Bestand für den Export (ToDo 22.3): Importe und „nur OSM“, **ohne**
+ * gemeldete Plätze und **ohne** das Ausblenden – das tut der Export selbst, weil
+ * er den Zeitpunkt der Entscheidung für das Änderungsdatum braucht.
+ *
+ * Gemeldete Plätze fehlen mit Absicht: Ihre Freitexte können Personenbezug
+ * haben, und die Zusage zur Weitergabe gilt erst seit dem 2026-12-28.
+ */
+export function seedSpotsForExport(): ParkingSpot[] {
+  return seedSpots();
+}
+
+let seedCityById: Map<string, string> | null = null;
+
+/**
+ * Welche Seed-Plätze ausgeblendet sind, mit Stadt und Zeitpunkt der
+ * Entscheidung. Ohne Datenbank: leer (wie `allSpots`).
+ */
+export function hiddenSeedDecisions(): { spotId: string; city: string; decidedAt: string }[] {
+  let decisions;
+  try {
+    decisions = spotDecisions("hidden");
+  } catch {
+    return [];
+  }
+  seedCityById ??= new Map(seedSpots().map((spot) => [spot.id, spot.city]));
+  const known = seedCityById;
+  return decisions.flatMap((decision) => {
+    const city = known.get(decision.spotId);
+    return city ? [{ spotId: decision.spotId, city, decidedAt: decision.decidedAt }] : [];
+  });
 }
 
 /** Seed-Bestand plus gemeldete Plätze, **ohne** das Ausblenden anzuwenden. */

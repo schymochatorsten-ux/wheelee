@@ -223,6 +223,7 @@ export const de = {
   "settings.imprint": "Impressum",
   "settings.privacy": "Datenschutzerklärung",
   "settings.terms": "Nutzungsbedingungen",
+  "settings.data": "Daten herunterladen",
   "settings.sources": "Quellen und Lizenzen",
   "settings.coverage": "Datenabdeckung",
   "settings.info": "Über wheelee",
@@ -633,6 +634,8 @@ export const de = {
     "Die Daten stammen aus OpenStreetMap und sind unvollständig; fehlende Einträge bedeuten nicht, dass es dort keine Plätze gibt.",
   "city.list": "Standorte in {city}",
   "city.openMap": "Auf der Karte öffnen",
+  "city.download": "Diese Stadt herunterladen",
+  "city.downloadHint": "Kostenlos, mit Quelle und Lizenz je Eintrag.",
   "city.nearby": "Städte in der Nähe",
   "city.description":
     "Behindertenparkplätze in {city}: {spots} Standorte mit {spaces} Stellplätzen auf der Karte, mit Entfernung und Navigation. Kostenlos, ohne Anmeldung.",

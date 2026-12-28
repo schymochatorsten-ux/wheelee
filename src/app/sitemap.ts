@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/quellen",
     "/abdeckung",
     "/nutzungsbedingungen",
+    "/daten",
   ].map((path) => ({
     url: `${BASE}${path === "/" ? "" : path}`,
     changeFrequency: "weekly" as const,

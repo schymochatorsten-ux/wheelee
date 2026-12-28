@@ -240,6 +240,7 @@ export const ru: Messages = {
   "settings.imprint": "Impressum (выходные данные)",
   "settings.privacy": "Политика конфиденциальности",
   "settings.terms": "Условия использования",
+  "settings.data": "Скачать данные",
   "settings.sources": "Источники и лицензии",
   "settings.coverage": "Охват данных",
   "settings.info": "О wheelee",
@@ -633,6 +634,8 @@ export const ru: Messages = {
     "Данные взяты из OpenStreetMap и неполны; отсутствие записи не означает, что мест там нет.",
   "city.list": "Места: {city}",
   "city.openMap": "Открыть на карте",
+  "city.download": "Скачать этот город",
+  "city.downloadHint": "Бесплатно, с источником и лицензией для каждой записи.",
   "city.nearby": "Населённые пункты поблизости",
   "city.description":
     "Парковки для инвалидов: {city}. {spots} мест, парковочных мест: {spaces}, на карте с расстоянием и навигацией. Бесплатно, без регистрации.",

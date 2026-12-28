@@ -44,6 +44,17 @@ test.describe("Suchmaschinen", () => {
     );
   });
 
+  test("bei Lizenzen mit Namensnennung steht der Veränderungshinweis im Vermerk (ToDo 22.5)", async ({
+    page,
+  }) => {
+    await page.goto("/quellen");
+    const hamburg = page.getByRole("listitem").filter({ hasText: "Stadt: Hamburg" });
+    await expect(hamburg).toContainText("Daten von wheelee.de bearbeitet");
+    // Wo die Lizenz nichts verlangt, steht er nicht.
+    const berlin = page.getByRole("listitem").filter({ hasText: "Stadt: Berlin" });
+    await expect(berlin).not.toContainText("Daten von wheelee.de bearbeitet");
+  });
+
   test("die Sitemap führt feste Seiten und Städte auf", async ({ request }) => {
     const response = await request.get("/sitemap.xml");
     expect(response.ok()).toBe(true);

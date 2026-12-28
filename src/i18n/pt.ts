@@ -240,6 +240,7 @@ export const pt: Messages = {
   "settings.imprint": "Impressum (identificação legal)",
   "settings.privacy": "Política de privacidade",
   "settings.terms": "Termos de utilização",
+  "settings.data": "Descarregar dados",
   "settings.sources": "Fontes e licenças",
   "settings.coverage": "Cobertura de dados",
   "settings.info": "Sobre o wheelee",
@@ -633,6 +634,8 @@ export const pt: Messages = {
     "Os dados provêm do OpenStreetMap e estão incompletos; uma entrada em falta não significa que não haja lugares.",
   "city.list": "Locais em {city}",
   "city.openMap": "Abrir no mapa",
+  "city.download": "Descarregar esta cidade",
+  "city.downloadHint": "Grátis, com fonte e licença em cada entrada.",
   "city.nearby": "Localidades próximas",
   "city.description":
     "Estacionamento para pessoas com deficiência em {city}: {spots} locais com {spaces} lugares num mapa, com distância e navegação. Gratuito, sem registo.",

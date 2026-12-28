@@ -243,6 +243,7 @@ export const fr: Messages = {
   "settings.imprint": "Mentions légales (Impressum)",
   "settings.privacy": "Politique de confidentialité",
   "settings.terms": "Conditions d’utilisation",
+  "settings.data": "Télécharger les données",
   "settings.sources": "Sources et licences",
   "settings.coverage": "Couverture des données",
   "settings.info": "À propos de wheelee",
@@ -645,6 +646,8 @@ export const fr: Messages = {
     "Les données proviennent d’OpenStreetMap et sont incomplètes ; une entrée manquante ne signifie pas qu’il n’y a pas de places.",
   "city.list": "Emplacements à {city}",
   "city.openMap": "Ouvrir sur la carte",
+  "city.download": "Télécharger cette ville",
+  "city.downloadHint": "Gratuit, avec source et licence pour chaque entrée.",
   "city.nearby": "Communes à proximité",
   "city.description":
     "Places de stationnement handicapé à {city} : {spots} emplacements avec {spaces} places sur une carte, avec distance et navigation. Gratuit, sans inscription.",

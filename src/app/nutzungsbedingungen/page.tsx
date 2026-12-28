@@ -13,9 +13,11 @@ import { LegalPage } from "@/components/LegalPage";
  * eingeholt wird: `ReportSpotForm` und das Registrierformular verweisen
  * hierher, bevor etwas abgeschickt wird.
  *
- * **Was hier nicht steht:** Zugriffswege, Formate, Preise. Es gibt noch keine
- * Schnittstelle; der Text verspricht deshalb keine, sondern nennt den Zweck.
- * Das Konzept steht in `AAAPrivat/Datenbereitstellung.md`.
+ * **Was hier nicht steht:** Formate, Adressen, Preise – das steht auf `/daten`.
+ * Es gibt noch keine Schnittstelle; der Text verspricht deshalb keine, sondern
+ * nennt den Zweck. Der Abschnitt 4 trägt seit 2026-12-28 auch die Haftungs- und
+ * Gewährhinweise für die Downloads (ToDo 22.4). Das Konzept steht in
+ * `AAAPrivat/Datenbereitstellung.md`.
  *
  * **Keine Rechtsberatung.** Der Text sagt, was gewollt ist; ob er als
  * Lizenzeinräumung trägt, gehört einmal von jemandem angesehen, der das
@@ -136,10 +138,10 @@ export default function Nutzungsbedingungen() {
       <section>
         <h2>4. Die Daten von wheelee weitergeben</h2>
         <p>
-          wheelee möchte die Daten künftig für andere bereitstellen – als Schnittstelle und zum
-          Herunterladen. <strong>Das gibt es noch nicht;</strong> sobald es das gibt, steht hier und
-          auf der Seite <Link href="/quellen">Quellen und Lizenzen</Link>, wie. Wichtig ist schon
-          jetzt:
+          wheelee stellt die Daten für andere bereit: <strong>zum Herunterladen</strong> als
+          GeoJSON, CSV und Excel, siehe <Link href="/daten">Daten herunterladen</Link>. Eine
+          Schnittstelle (API) <strong>gibt es noch nicht</strong>; sobald es sie gibt, steht es dort
+          und auf der Seite <Link href="/quellen">Quellen und Lizenzen</Link>. Wichtig:
         </p>
         <ul className="mt-2">
           <li>
@@ -157,6 +159,27 @@ export default function Nutzungsbedingungen() {
           <li>
             Wer die Daten nutzt, weist bitte darauf hin, dass vor Ort die Beschilderung gilt und
             keine Gewähr für die Angaben besteht.
+          </li>
+          <li>
+            <strong>Keine Gewähr, keine Zusage.</strong> Die Daten sind eine Momentaufnahme fremder
+            Quellen und können veraltet, unvollständig oder falsch sein. wheelee haftet für ihre
+            Richtigkeit, Vollständigkeit und Aktualität nicht und nicht für Schäden, die durch ihre
+            Nutzung – auch in Werkzeugen anderer – entstehen, soweit das Gesetz es zulässt; die
+            Haftung für Vorsatz, grobe Fahrlässigkeit, Verletzung von Leben, Körper und Gesundheit
+            und nach zwingendem Recht bleibt unberührt. Auf Verfügbarkeit, Fortbestand und
+            Unterstützung des Angebots besteht kein Anspruch; es kann jederzeit geändert,
+            eingeschränkt oder eingestellt werden.
+          </li>
+          <li>
+            Die Städte und Stellen, aus deren Daten dies entsteht, unterstützen weder wheelee noch
+            die Weitergabe. Für Werkzeuge anderer, die auf den Daten aufbauen, ist wheelee nicht
+            verantwortlich.
+          </li>
+          <li>
+            Soll ein Eintrag nicht weitergegeben werden (etwa, weil er einen Ort betrifft, der nicht
+            öffentlich sein soll, oder weil eine Quelle widerspricht), reicht eine Nachricht über
+            das <Link href="/impressum">Impressum</Link>; er wird innerhalb von sieben Tagen aus den
+            Downloads genommen. Was schon abgerufen wurde, kann wheelee nicht zurückholen.
           </li>
         </ul>
       </section>

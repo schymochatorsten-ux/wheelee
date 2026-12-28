@@ -238,6 +238,7 @@ export const en: Messages = {
   "settings.imprint": "Imprint",
   "settings.privacy": "Privacy policy",
   "settings.terms": "Terms of use",
+  "settings.data": "Download data",
   "settings.sources": "Sources and licences",
   "settings.coverage": "Data coverage",
   "settings.info": "About wheelee",
@@ -625,6 +626,8 @@ export const en: Messages = {
     "The data comes from OpenStreetMap and is incomplete; a missing entry does not mean there are no spaces there.",
   "city.list": "Locations in {city}",
   "city.openMap": "Open on the map",
+  "city.download": "Download this city",
+  "city.downloadHint": "Free, with source and licence for every entry.",
   "city.nearby": "Nearby towns",
   "city.description":
     "Disabled parking in {city}: {spots} locations with {spaces} spaces on a map, with distance and navigation. Free, no sign-up.",

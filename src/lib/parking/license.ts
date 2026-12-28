@@ -78,7 +78,33 @@ export function attributionOf(seed: {
   const note = seed.sourceNote?.trim();
   const named = note ? `${title} – ${note}` : title;
   const license = licenseOf(seed);
-  return license ? `${named} (${license})` : named;
+  // Der Veränderungshinweis steht **vor** der Lizenz: `quellen/page.tsx` schneidet
+  // die Lizenz am Ende ab und setzt sie selbst dahinter.
+  const changed = requiresChangeNotice(license) ? ` – ${CHANGE_NOTICE}` : "";
+  return license ? `${named}${changed} (${license})` : named;
+}
+
+/** Der Hinweis, den eine Lizenz mit Namensnennung für bearbeitete Daten verlangt. */
+export const CHANGE_NOTICE = "Daten von wheelee.de bearbeitet";
+
+/**
+ * Verlangt die Lizenz, Änderungen im Quellenvermerk kenntlich zu machen
+ * (ToDo 22.5)?
+ *
+ * **Die Datenlizenz Deutschland – Namensnennung 2.0 sagt es in Absatz 3**
+ * („Veränderungen, Bearbeitungen, neue Gestaltungen oder sonstige Abwandlungen
+ * sind im Quellenvermerk mit dem Hinweis zu versehen, dass die Daten geändert
+ * wurden“; gelesen am 2026-12-28 auf govdata.de/dl-de/by-2-0), CC BY 4.0 in
+ * Abschnitt 3 a) 1. B). wheelee bearbeitet: Straße und Hausnummer werden aus der
+ * Bezeichnung gelöst, Koordinaten und Straßennamen ergänzt, Felder
+ * vereinheitlicht. **Bis zum 2026-12-28 stand das nirgends.**
+ *
+ * Nicht betroffen: Zero und CC0 (keine Bedingung) und ODbL (verlangt es für die
+ * Weitergabe der Datenbank, nicht für den Vermerk; OpenStreetMap bekommt seinen
+ * eigenen).
+ */
+export function requiresChangeNotice(license: string | null): boolean {
+  return license !== null && /Namensnennung|\bCC BY\b/u.test(license);
 }
 
 /**

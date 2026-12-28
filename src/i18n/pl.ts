@@ -241,6 +241,7 @@ export const pl: Messages = {
   "settings.imprint": "Impressum (nota prawna)",
   "settings.privacy": "Polityka prywatności",
   "settings.terms": "Warunki korzystania",
+  "settings.data": "Pobierz dane",
   "settings.sources": "Źródła i licencje",
   "settings.coverage": "Pokrycie danych",
   "settings.info": "O wheelee",
@@ -630,6 +631,8 @@ export const pl: Messages = {
     "Dane pochodzą z OpenStreetMap i są niekompletne; brak wpisu nie oznacza, że nie ma tam miejsc.",
   "city.list": "Lokalizacje: {city}",
   "city.openMap": "Otwórz na mapie",
+  "city.download": "Pobierz to miasto",
+  "city.downloadHint": "Za darmo, ze źródłem i licencją przy każdym wpisie.",
   "city.nearby": "Miejscowości w pobliżu",
   "city.description":
     "Miejsca parkingowe dla osób niepełnosprawnych: {city}. {spots} lokalizacji z {spaces} miejscami na mapie, z odległością i nawigacją. Za darmo, bez rejestracji.",

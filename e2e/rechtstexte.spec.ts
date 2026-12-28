@@ -94,7 +94,14 @@ test.describe("Rechtstexte", () => {
     await expect(
       page.getByText(/Dein Name und dein Konto werden nicht weitergegeben/u),
     ).toBeVisible();
-    await expect(page.getByText(/Das gibt es noch nicht/u)).toBeVisible();
+
+    // Seit 22.3 gibt es Downloads, noch keine Schnittstelle; die Haftungshinweise stehen da.
+    await expect(page.getByRole("link", { name: "Daten herunterladen" })).toHaveAttribute(
+      "href",
+      "/daten",
+    );
+    await expect(page.getByText(/Keine Gewähr, keine Zusage/u)).toBeVisible();
+    await expect(page.getByText(/gibt es noch nicht/u)).toBeVisible();
   });
 
   test("das Anlegen eines Kontos verweist vor dem Absenden auf die Nutzungsbedingungen (ToDo 22.1)", async ({

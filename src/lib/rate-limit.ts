@@ -160,6 +160,14 @@ export const LIMITS = {
    * knapp unter einer Anfrage je Sekunde.
    */
   geocode: { max: 40, windowMs: 60_000 },
+
+  /*
+   * Downloads (22.3), je Herkunft. Die Dateien liegen nach dem ersten Abruf im
+   * Speicher; die Grenze schützt davor, dass jemand Stadt für Stadt in einer
+   * Schleife abruft und den Server mit dem Erzeugen von Dateien beschäftigt.
+   * Wer alle Städte einzeln holen will, nimmt den Gesamtbestand.
+   */
+  download: { max: 60, windowMs: 10 * 60_000 },
   geocodeAll: { max: 50, windowMs: 60_000 },
 } as const;
 

@@ -239,6 +239,7 @@ export const nl: Messages = {
   "settings.imprint": "Impressum (colofon)",
   "settings.privacy": "Privacyverklaring",
   "settings.terms": "Gebruiksvoorwaarden",
+  "settings.data": "Gegevens downloaden",
   "settings.sources": "Bronnen en licenties",
   "settings.coverage": "Gegevensdekking",
   "settings.info": "Over wheelee",
@@ -629,6 +630,8 @@ export const nl: Messages = {
     "De gegevens komen uit OpenStreetMap en zijn onvolledig; een ontbrekend item betekent niet dat er geen plaatsen zijn.",
   "city.list": "Locaties in {city}",
   "city.openMap": "Openen op de kaart",
+  "city.download": "Deze stad downloaden",
+  "city.downloadHint": "Gratis, met bron en licentie bij elk item.",
   "city.nearby": "Plaatsen in de buurt",
   "city.description":
     "Gehandicaptenparkeerplaatsen in {city}: {spots} locaties met {spaces} parkeervakken op een kaart, met afstand en navigatie. Gratis, zonder account.",

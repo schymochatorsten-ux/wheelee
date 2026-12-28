@@ -7,6 +7,11 @@ import { getLocale } from "@/i18n/server";
 import { cardSurface, primaryButton } from "@/components/ui/styles";
 import { spotTitle } from "@/lib/parking/display";
 import { getCities, spotsOfCity } from "@/lib/parking/spots";
+import { isExportable } from "@/lib/export/build";
+import { FORMAT_INFO, fileName, type Format } from "@/lib/export/render";
+
+/** Was die Stadtseite zum Herunterladen anbietet (das Paket gibt es auf `/daten`). */
+const CITY_DOWNLOADS: readonly Format[] = ["xlsx", "csv-excel", "csv", "geojson"];
 
 /**
  * Eine Seite je Stadt (ToDo 19.12): „Behindertenparkplätze in Hamburg“.
@@ -200,6 +205,39 @@ export default async function CityPage({ params }: Props) {
             ))}
           </ul>
         </section>
+
+        {/*
+          Der Download einer Stadt (22.3) – nur, wo die Stadt weitergegeben werden
+          darf (Lizenzfilter in `lib/export/policy.ts`). Die Formate heißen überall
+          gleich und werden nicht übersetzt.
+        */}
+        {isExportable(slug) && (
+          <section className="mt-6" aria-labelledby="city-download">
+            <h2 id="city-download" className="text-base font-semibold">
+              {t("city.download")}
+            </h2>
+            <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+              {t("city.downloadHint")}{" "}
+              <Link href="/daten" className="underline">
+                {t("settings.data")}
+              </Link>
+            </p>
+            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              {CITY_DOWNLOADS.map((format) => (
+                <li key={format}>
+                  <a
+                    href={`/daten/stadt/${fileName(slug, format)}`}
+                    download
+                    className="underline"
+                    data-testid={`city-download-${format}`}
+                  >
+                    {FORMAT_INFO[format].label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="mt-6">
           <h2 className="text-base font-semibold">{t("city.nearby")}</h2>

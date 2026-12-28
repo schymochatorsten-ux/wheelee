@@ -70,6 +70,7 @@ for (const modus of ["light", "dark"] as const) {
       "/abdeckung",
       "/datenschutz",
       "/nutzungsbedingungen",
+      "/daten",
     ]) {
       test(`Seite ${pfad}`, async ({ page }) => {
         await page.goto(pfad);

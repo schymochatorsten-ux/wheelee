@@ -77,6 +77,11 @@ export default function Impressum() {
           bemerkt, hilft am meisten mit einer Rückmeldung – sie ist die einzige Quelle, die solche
           Änderungen überhaupt bemerkt.
         </p>
+        <p>
+          Dasselbe gilt für die <Link href="/daten">heruntergeladenen Daten</Link> und für Werkzeuge
+          anderer, die auf ihnen aufbauen; Näheres in den{" "}
+          <Link href="/nutzungsbedingungen">Nutzungsbedingungen</Link>.
+        </p>
       </section>
 
       <section>

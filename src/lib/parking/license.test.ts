@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { attributionOf, licenseOf, licenseUrlOf, splitSource } from "./license";
+import {
+  attributionOf,
+  licenseOf,
+  licenseUrlOf,
+  requiresChangeNotice,
+  splitSource,
+} from "./license";
 
 /**
  * Die geprüften Fälle stammen aus echten Seed-Dateien des Bestands, nicht aus
@@ -84,8 +90,34 @@ describe("attributionOf", () => {
         sourceNote: "Datengrundlage: Stadt Freiburg, www.freiburg.de",
       }),
     ).toBe(
-      "Behindertenparkplätze in Freiburg i. Br. – Freiburg im Breisgau – Datengrundlage: Stadt Freiburg, www.freiburg.de (Datenlizenz Deutschland – Namensnennung – Version 2.0)",
+      "Behindertenparkplätze in Freiburg i. Br. – Freiburg im Breisgau – Datengrundlage: Stadt Freiburg, www.freiburg.de – Daten von wheelee.de bearbeitet (Datenlizenz Deutschland – Namensnennung – Version 2.0)",
     );
+  });
+
+  it("endet immer mit der Lizenz, weil die Quellenseite sie dort abschneidet (ToDo 22.5)", () => {
+    const attribution = attributionOf({
+      source: "Parken – Musterstadt (CC BY 4.0)",
+      license: "Creative Commons Namensnennung 4.0 International",
+    });
+    expect(attribution.endsWith(" (Creative Commons Namensnennung 4.0 International)")).toBe(true);
+    expect(attribution).toContain("Daten von wheelee.de bearbeitet");
+  });
+});
+
+describe("requiresChangeNotice (ToDo 22.5)", () => {
+  it("verlangt den Hinweis bei Lizenzen mit Namensnennung", () => {
+    expect(requiresChangeNotice("Datenlizenz Deutschland – Namensnennung – Version 2.0")).toBe(
+      true,
+    );
+    expect(requiresChangeNotice("Creative Commons Namensnennung 4.0 International")).toBe(true);
+    expect(requiresChangeNotice("Creative Commons Namensnennung 4.0 (CC BY 4.0)")).toBe(true);
+  });
+
+  it("verlangt ihn nicht, wo die Lizenz keine Bedingung stellt", () => {
+    expect(requiresChangeNotice("Datenlizenz Deutschland – Zero – Version 2.0")).toBe(false);
+    expect(requiresChangeNotice("Creative Commons Zero (CC0)")).toBe(false);
+    expect(requiresChangeNotice("Open Database License (ODbL)")).toBe(false);
+    expect(requiresChangeNotice(null)).toBe(false);
   });
 });
 

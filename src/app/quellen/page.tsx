@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalPage } from "@/components/LegalPage";
 import { licenseUrlOf } from "@/lib/parking/license";
 import { getCities } from "@/lib/parking/spots";
@@ -63,7 +64,7 @@ export default function Quellen() {
   );
 
   return (
-    <LegalPage title="Quellen und Lizenzen" updated="2026-12-19">
+    <LegalPage title="Quellen und Lizenzen" updated="2026-12-28">
       <section>
         <h2>Karte und Standorte</h2>
         <p>
@@ -71,6 +72,22 @@ export default function Quellen() {
           <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a>, Open
           Database License (ODbL). Gemeindenamen und -schlüssel: © Bundesamt für Kartographie und
           Geodäsie (2026), Datenlizenz Deutschland – Namensnennung – Version 2.0.
+        </p>
+      </section>
+
+      <section>
+        <h2>Bearbeitung der Daten</h2>
+        <p>
+          wheelee übernimmt die Daten der Städte nicht unverändert: Straße und Hausnummer werden aus
+          der Bezeichnung gelöst, fehlende Koordinaten und Straßennamen ergänzt und die Felder
+          vereinheitlicht. Wo die Lizenz es verlangt (Datenlizenz Deutschland – Namensnennung, CC
+          BY), steht deshalb im Quellenvermerk „Daten von wheelee.de bearbeitet“. Die Daten stimmen
+          nach der Bearbeitung nicht mehr in jedem Detail mit denen der Stadt überein; Fehler bitte
+          an wheelee melden, nicht an die Stadt.
+        </p>
+        <p>
+          Die Daten gibt es auch zum Herunterladen, mit Quelle, Lizenz und Vermerk je Eintrag:{" "}
+          <Link href="/daten">Daten herunterladen</Link>.
         </p>
       </section>
 
